@@ -515,6 +515,13 @@
     initTheme();
     renderCategories();
     filterCommands();
+    // 支持从主页快捷搜索框带参数 ?q= 自动检索
+    const urlQuery = new URLSearchParams(window.location.search).get('q');
+    if (urlQuery) {
+      document.getElementById('cmd-search').value = urlQuery;
+      filterCommands();
+    }
   </script>
+  
 </body>
 </html>
