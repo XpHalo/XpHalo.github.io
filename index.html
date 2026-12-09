@@ -115,6 +115,13 @@
       background-color: #eef2ff;
       color: #312e81;
     }
+    @keyframes termCursorBlink {
+   0%, 49% { opacity: 1; }
+   50%, 100% { opacity: 0; }
+ }
+ .term-cursor {
+   animation: termCursorBlink 1s infinite;
+ }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col relative">
@@ -330,21 +337,22 @@
 
               <div id="terminal-history" class="space-y-2"></div>
 
-              <div class="flex items-center gap-1.5 text-indigo-400 font-semibold pt-1">
-                <span class="select-none">$</span>
-                <input 
-                  type="text" 
-                  id="terminal-input" 
-                  class="flex-grow bg-transparent outline-none border-none text-white font-mono text-xs sm:text-[13px] p-0 m-0 focus:ring-0 font-normal" 
-                  autocomplete="off" 
-                  autocorrect="off" 
-                  autocapitalize="off" 
-                  spellcheck="false" 
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+              <div class="flex items-center gap-1.5 text-indigo-400 font-semibold pt-1 relative">
+             <span class="select-none">$</span>
+             <div class="relative flex-grow flex items-center">
+               <input 
+                 type="text" 
+                 id="terminal-input" 
+                 oninput="document.getElementById('bash-blink-cursor').style.display = this.value ? 'none' : 'inline-block'"
+                 class="w-full bg-transparent outline-none border-none text-white font-mono text-xs sm:text-[13px] p-0 m-0 focus:ring-0 font-normal caret-indigo-400" 
+                 autocomplete="off" 
+                 autocorrect="off" 
+                 autocapitalize="off" 
+                 spellcheck="false" 
+               />
+               <span id="bash-blink-cursor" class="pointer-events-none absolute left-0 inline-block w-2 h-4 bg-indigo-400 term-cursor"></span>
+             </div>
+           </div>
       </section>
     </div>
   </div>
@@ -383,7 +391,6 @@
               <span class="px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200/80 text-xs font-semibold">系统集成与研发工程师</span>
             </div>
             <div class="relative min-h-[84px] sm:min-h-[68px]">
-              <p id="bio-text" class="text-slate-600 leading-relaxed text-sm sm:text-[15px] inline"></p>
               <span id="bio-cursor" class="inline-block w-1.5 h-4 bg-indigo-600 ml-1 align-middle animate-pulse"></span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
@@ -655,7 +662,20 @@
   </main>
 
   <!-- ==================== 底部专业多栏巨型页脚（紫蓝渐变保持不变） ==================== -->
-  <footer id="contact" class="footer-banner-gradient text-white relative z-10">
+  <!-- 社交图标行（内嵌 GitHub 官方标准 SVG 图标） -->
+              <li class="pt-2 flex items-center gap-3 text-white">
+                <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                  </svg>
+                </a>
+                <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </a>
+                <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                </a>
+              </li>
     <div class="hero-pattern-overlay">
       <div class="max-w-6xl mx-auto px-6 py-16 space-y-12">
         
@@ -752,12 +772,21 @@
           </div>
         </div>
 
-        <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80 font-mono">
-          <span>© 2026 Jayden Xin (www.Jaydenxin.com). All rights reserved.</span>
-          <span>Systems Engineer & Full-stack Developer</span>
+       <!-- 标准网站底部版权声明 -->
+        <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>Copyright © 2026 Jayden Xin. All Rights Reserved.</span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <a href="https://www.jaydenxin.com" class="hover:text-white transition-colors">www.Jaydenxin.com</a>
+          </div>
+          <div class="flex items-center gap-4 text-indigo-200/75">
+            <a href="#whoami" class="hover:text-white transition-colors">关于作者</a>
+            <span class="text-white/30">·</span>
+            <a href="https://github.com/XpHalo" target="_blank" class="hover:text-white transition-colors">GitHub 开源</a>
+            <span class="text-white/30">·</span>
+            <a href="mailto:2226273411@qq.com" class="hover:text-white transition-colors">联系支持</a>
+          </div>
         </div>
-      </div>
-    </div>
   </footer>
 
   <!-- Markdown 文章阅读弹窗 Modal -->
@@ -984,7 +1013,7 @@
         }
         if (cmd === 'clear') {
           termHistory.innerHTML = '';
-          this.value = '';
+          this.value = 'document.getElementById('bash-blink-cursor').style.display = 'inline-block';
           return;
         }
         let output = '';
