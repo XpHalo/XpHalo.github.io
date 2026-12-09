@@ -46,12 +46,11 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 font-sans selection:bg-brand selection:text-black min-h-screen flex flex-col relative transition-colors duration-300">
-<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 font-sans selection:bg-brand selection:text-black min-h-screen flex flex-col relative transition-colors duration-300">
 
   <!-- 开场幕布动效 (Splash Intro Screen) -->
   <div id="splash-screen" class="fixed inset-0 z-50 bg-[#070b12] flex flex-col items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
-    <!-- 动态黑客代码雨背景 (仅暗色模式显示，透明度 25%，处于最底层) -->
-   <canvas id="matrix-bg" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-70 hidden dark:block"></canvas>
+    <!-- 动态黑客代码雨背景 (仅暗色模式显示，处于最底层) -->
+    <canvas id="matrix-bg" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-70 hidden dark:block"></canvas>
     <div class="flex flex-col items-center select-none">
       <!-- 居中发光网址 -->
       <div class="text-2xl sm:text-4xl md:text-5xl font-mono font-extrabold tracking-wider text-white flex items-center gap-1.5 drop-shadow-[0_0_25px_rgba(6,182,212,0.4)]">
@@ -67,7 +66,6 @@
     </div>
   </div>
 
-  <!-- 原本的顶部导航栏 <header> 从这里继续... -->
   <!-- 顶部导航栏 -->
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkBg/85 border-b border-slate-200 dark:border-darkBorder transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -99,7 +97,8 @@
       </div>
     </div>
   </header>
-  <!-- 页面主体容器增加了 relative 和 z-10 -->
+
+  <!-- 页面主体容器 -->
   <main class="flex-grow max-w-6xl mx-auto px-6 space-y-24 py-12 bg-grid w-full relative z-10">
 
     <!-- 1. Hero 区域：左侧自述 + 右侧全功能交互式 Linux 终端 -->
@@ -190,7 +189,7 @@
       </div>
     </section>
 
-    <!-- 2. 关于我 (Who am I) - 带专属照片排版 -->
+    <!-- 2. 关于我 (Who am I) -->
     <section id="whoami" class="space-y-8 pt-8 border-t border-slate-200 dark:border-darkBorder">
       <div class="flex items-center justify-between">
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
@@ -200,7 +199,6 @@
       </div>
 
       <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder p-6 sm:p-8 flex flex-col md:flex-row gap-8 items-center shadow-sm">
-        <!-- 个人照片栏位（上传 avatar.jpg 到仓库根目录即可自动展示你的照片） -->
         <div class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-brand/40 shadow-xl relative group">
           <img 
             src="avatar.jpg" 
@@ -213,7 +211,6 @@
           </div>
         </div>
 
-        <!-- 详细介绍 -->
         <div class="flex-grow space-y-4">
           <div class="flex flex-wrap items-center gap-3">
             <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Jayden Xin</h3>
@@ -221,12 +218,9 @@
             <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">系统研发工程师</span>
           </div>
           <div class="relative min-h-[90px] sm:min-h-[72px]">
-  <p id="bio-text" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base font-normal inline">
-    <!-- 文字将通过打字机动效自动写入 -->
-  </p>
-  <!-- 尾部跳动的青色光标 -->
-  <span id="bio-cursor" class="inline-block w-2 h-4 sm:h-5 bg-brand ml-1 align-middle animate-bounce"></span>
-</div>
+            <p id="bio-text" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base font-normal inline"></p>
+            <span id="bio-cursor" class="inline-block w-2 h-4 sm:h-5 bg-brand ml-1 align-middle animate-bounce"></span>
+          </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
             <div class="p-3 bg-slate-50 dark:bg-darkBg rounded-xl border border-slate-200 dark:border-darkBorder">
               <span class="text-slate-500 block">方向</span>
@@ -357,8 +351,23 @@
             阅读文章 &rarr;
           </span>
         </div>
+
+        <!-- 文章 3（新增：服务器 SIT 系统集成测试全栈技能指南） -->
+        <div onclick="openModal('服务器 SIT（系统集成测试）核心技能与实战指南', '服务器 SIT（System Integration Test，系统集成测试）的核心工作是验证整机在集成状态下（硬件 + BIOS + BMC + OS + 驱动）的功能完整性、性能基准以及长期压力稳定性。\n\n【一、 编程语言要求：Shell 与 Python 都要会吗？】\n两个都必须会，但分工和深度要求不同：\n• Shell（必备基础，要求熟练）：直接操作 Linux 底层命令、拉起压测工具、批量巡检、文本日志过滤（grep / awk / sed）及后台进程监控。需熟练掌握循环、条件判断、管道重定向及状态码（$?）捕获。\n• Python（自动化进阶，掌握常用库）：对接自动化测试框架（如 pytest）、解析 YAML/JSON 配置、通过 SSH / Redfish / IPMI 并发控制多台测试机并自动生成报告。重点掌握 subprocess、paramiko、requests 和 re 模块。\n\n【二、 核心测试部件与 OS 下常用诊断压测工具】\n1. CPU：关注核心/线程数、主频与睿频、功耗墙降频（Throttle）、MCE 硬件报错。\n   ↳ 工具：lscpu、dmidecode -t processor、stress-ng、linpack、turbostat、rasdaemon\n2. 内存（Memory）：关注容量与插槽拓扑、运行频率/通道数、CE（可纠正）与 UE（不可纠正）ECC 错误。\n   ↳ 工具：dmidecode -t memory、numactl --hardware、memtester、stream、edac-util\n3. 硬盘与存储：关注认盘数量、PCIe 协商速率/宽度（如 Gen4 是否降速为 Gen3）、SMART 健康度、IOPS 与读写带宽。\n   ↳ 工具：lsblk、lspci -vvv（查 LnkSta 字段）、nvme-cli、smartctl、storcli、fio（核心压测）\n4. 网卡与高速互联：关注 Link Up/Down 状态、协商速率（25G/100G/200G/400G）、光模块温光功率、丢包与误码。\n   ↳ 工具：ethtool（-i 查驱动固件，-m 查光模块，-S 查统计计数）、ip link、iperf3\n5. GPU / PCIe 扩展卡：关注 PCIe 拓扑枚举、显存与算力稳定性、温度与 ECC 计数。\n   ↳ 工具：lspci -t、nvidia-smi（及 dcgmi 诊断工具）、amd-smi\n6. 散热与电源（PSU / Fan）：关注风扇调速策略（FSC）、进出风口温度、冗余电源切换与功耗。\n   ↳ 工具：ipmitool sensor / sdr、sensors（lm-sensors）\n\n【三、 BIOS 与 BMC 必备知识】\n• BIOS 关键设置：UEFI/Legacy 启动模式、PXE 引导、Secure Boot 开关、超线程（HT/SMT）、虚拟化（VT-x / SR-IOV / IOMMU）、C-State/P-State 节能策略、PCIe 拆分（Bifurcation）、串口重定向（Console Redirection）以及开机自检 POST Code 排错。\n• BMC 带外管理：熟练使用 ipmitool 进行远程上下电（chassis power cycle）、查看系统事件日志（sel elist）、传感器监控以及 SOL 串口重定向；了解现代服务器常用的 Redfish API 与固件带外升级流程。\n\n【四、 脚本编写核心实战场景】\n1. 整机组合烤机脚本（Burn-in）：并发拉起 stress-ng（CPU/内存）+ fio（全盘读写）+ iperf3（网卡打流）运行 12~48 小时，定时采集温度、频率与硬件错误计数。\n2. 重启压力测试（Reboot / AC / DC Cycle）：循环重启 100~500 次，每次启动后自动比对 CPU 核数、内存容量、硬盘/网卡数量与 PCIe 协商速率，校验 dmesg 与 BMC SEL 是否有新增报错。\n3. 硬件配置与固件版本自动核对：一键采集整机各部件型号、SN 及固件版本（BIOS / BMC / NIC / NVMe FW），与 BOM 清单比对并输出自动化测试报告。\n\n【五、 学习路线建议】\n先在 Linux 终端把上述基础查询与压测命令逐一敲熟；再用 Shell 写出硬件巡检与 Reboot 50 次循环比对脚本；最后进阶用 Python + pytest 实现多机远程自动化与报告输出。')" 
+             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/40 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
+          <div class="space-y-1">
+            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand transition-colors">
+              服务器 SIT（系统集成测试）核心技能与实战指南
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">涵盖 Shell/Python 分工、六大硬件模块压测工具链、BIOS/BMC 排错与自动化脚本实战</p>
+          </div>
+          <span class="text-xs font-mono text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            阅读文章 &rarr;
+          </span>
+        </div>
       </div>
     </section>
+
     <!-- 留言板功能模块 (Guestbook) -->
     <section id="guestbook" class="space-y-6 pt-10 border-t border-slate-200 dark:border-darkBorder">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -422,8 +431,8 @@
         </div>
       </div>
     </section>
+
     <!-- 6. 联系方式 (Contact) -->
-    <!-- 联系方式 (Contact) - 居中卡片设计 -->
     <section id="contact" class="space-y-6 pt-12 border-t border-slate-200 dark:border-darkBorder flex flex-col items-center text-center">
       <div class="space-y-2">
         <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white flex items-center justify-center gap-3">
@@ -490,9 +499,8 @@
     <i data-lucide="arrow-up" class="w-5 h-5"></i>
   </a>
 
-  <!-- 底部页脚：滑动到底部即可见，居中社交链接 -->
+  <!-- 底部页脚 -->
   <footer class="border-t border-slate-200 dark:border-darkBorder py-10 text-center text-xs text-slate-500 relative z-10 bg-white/50 dark:bg-darkBg/50 backdrop-blur-sm space-y-4">
-    <!-- 底部居中社交图标组 -->
     <div class="flex justify-center items-center gap-6 text-slate-400 dark:text-slate-400">
       <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="hover:text-brand hover:scale-125 transition-all duration-200">
         <i data-lucide="github" class="w-5 h-5"></i>
@@ -508,7 +516,6 @@
       </a>
     </div>
 
-    <!-- 版权与致敬文字 -->
     <p class="font-mono text-[11px] text-slate-400">
       Coded with <span class="text-rose-500">❤️</span> by <strong class="text-slate-700 dark:text-slate-300">Jayden Xin</strong> · © 2026 All rights reserved.
     </p>
@@ -516,74 +523,66 @@
 
   <!-- 逻辑脚本 -->
   <script>
-    // 初始化图标
     lucide.createIcons();
-    // --- 关于我 (Who am I) 文字流式打字 + 动态跳跃特效 ---
-const bioContent = "你好！我是 Jayden Xin。主要从事服务器底层诊断、大数据集群运维与自动化测试工具链研发。平时热衷于编写高执行效率的 Shell 自动化脚本与 Python 驱动框架，对硬件底层（PCIe / NVMe / DDR / UEFI / BMC）异常定位及自动化验证具有扎实的实践经验。";
 
-// 需要加粗高亮跳动的核心技术词
-const highlightKeywords = [
-  "Jayden Xin",
-  "服务器底层诊断",
-  "大数据集群运维",
-  "Shell 自动化脚本",
-  "Python 驱动框架",
-  "硬件底层",
-  "PCIe / NVMe / DDR / UEFI / BMC"
-];
+    const bioContent = "你好！我是 Jayden Xin。主要从事服务器底层诊断、大数据集群运维与自动化测试工具链研发。平时热衷于编写高执行效率的 Shell 自动化脚本与 Python 驱动框架，对硬件底层（PCIe / NVMe / DDR / UEFI / BMC）异常定位及自动化验证具有扎实的实践经验。";
+    const highlightKeywords = [
+      "Jayden Xin",
+      "服务器底层诊断",
+      "大数据集群运维",
+      "Shell 自动化脚本",
+      "Python 驱动框架",
+      "硬件底层",
+      "PCIe / NVMe / DDR / UEFI / BMC"
+    ];
 
-let bioIndex = 0;
-let hasTyped = false;
+    let bioIndex = 0;
+    let hasTyped = false;
 
-function typeBioText() {
-  const bioElement = document.getElementById("bio-text");
-  const cursor = document.getElementById("bio-cursor");
-  if (!bioElement) return;
+    function typeBioText() {
+      const bioElement = document.getElementById("bio-text");
+      const cursor = document.getElementById("bio-cursor");
+      if (!bioElement) return;
 
-  if (bioIndex < bioContent.length) {
-    bioElement.textContent += bioContent.charAt(bioIndex);
-    bioIndex++;
-    // 打字速度间隔 (毫秒)
-    setTimeout(typeBioText, 25);
-  } else {
-    // 打字结束：为关键词添加高亮及呼吸跳动动画
-    let formattedHTML = bioContent;
-    highlightKeywords.forEach(keyword => {
-      const regex = new RegExp(keyword, "g");
-      formattedHTML = formattedHTML.replace(
-        regex, 
-        `<span class="font-bold text-cyan-600 dark:text-brand inline-block hover:-translate-y-1 transition-transform duration-200 cursor-default">${keyword}</span>`
-      );
-    });
-    bioElement.innerHTML = formattedHTML;
+      if (bioIndex < bioContent.length) {
+        bioElement.textContent += bioContent.charAt(bioIndex);
+        bioIndex++;
+        setTimeout(typeBioText, 25);
+      } else {
+        let formattedHTML = bioContent;
+        highlightKeywords.forEach(keyword => {
+          const regex = new RegExp(keyword, "g");
+          formattedHTML = formattedHTML.replace(
+            regex, 
+            `<span class="font-bold text-cyan-600 dark:text-brand inline-block hover:-translate-y-1 transition-transform duration-200 cursor-default">${keyword}</span>`
+          );
+        });
+        bioElement.innerHTML = formattedHTML;
 
-    // 光标变为微弱呼吸闪烁，随后自动淡化
-    if (cursor) {
-      cursor.classList.remove("animate-bounce");
-      cursor.classList.add("animate-pulse");
+        if (cursor) {
+          cursor.classList.remove("animate-bounce");
+          cursor.classList.add("animate-pulse");
+        }
+      }
     }
-  }
-}
 
-// 监听滚动：当滚动到“关于我”区域时触发动画
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && !hasTyped) {
-      hasTyped = true;
-      typeBioText();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasTyped) {
+          hasTyped = true;
+          typeBioText();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const whoamiSection = document.getElementById("whoami");
+    if (whoamiSection) {
+      observer.observe(whoamiSection);
     }
-  });
-}, { threshold: 0.3 });
 
-const whoamiSection = document.getElementById("whoami");
-if (whoamiSection) {
-  observer.observe(whoamiSection);
-}
-
-    // 1. 关灯/开灯主题逻辑
     function initTheme() {
       const savedTheme = localStorage.getItem('theme');
-      const isDark = savedTheme !== 'light'; // 默认暗色模式
+      const isDark = savedTheme !== 'light';
       setTheme(isDark);
     }
 
@@ -607,7 +606,6 @@ if (whoamiSection) {
     }
     initTheme();
 
-    // 2. 弹窗与复制逻辑
     function openModal(title, body) {
       document.getElementById('modal-title').innerText = title;
       document.getElementById('modal-body').innerText = body;
@@ -636,7 +634,6 @@ if (whoamiSection) {
       });
     }
 
-    // 3. 真实交互式 Linux Web 终端逻辑
     const termInput = document.getElementById('terminal-input');
     const termHistory = document.getElementById('terminal-history');
     const termScreen = document.getElementById('terminal-screen');
@@ -647,375 +644,7 @@ if (whoamiSection) {
       termInput.focus();
     }
 
-    // 可识别的命令字典与响应
     const commands = {
       'help': () => `Available commands:\r\n  <span class="text-cyan-300">whoami</span>       - Display engineer background\r\n  <span class="text-cyan-300">cat &lt;file&gt;</span>    - Read files (e.g., cat tech_focus.json)\r\n  <span class="text-cyan-300">ls</span>            - List directory files\r\n  <span class="text-cyan-300">status</span>        - Check current engineer status\r\n  <span class="text-cyan-300">contact</span>       - Display email and contact channels\r\n  <span class="text-cyan-300">date</span>          - Print system date & time\r\n  <span class="text-cyan-300">clear</span>         - Clear terminal screen\r\n  <span class="text-cyan-300">goto &lt;sec&gt;</span>     - Scroll to page section (whoami, skills, projects, blog, contact)`,
       'whoami': () => `Jayden Xin, Age: 26, System R&D Engineer\r\nSpecialized in Server Big Data, Linux Internals, Shell & Python.`,
-      'ls': () => `<span class="text-blue-400">whoami.txt</span>   <span class="text-emerald-400">tech_focus.json</span>   <span class="text-amber-400">projects.sh</span>   skills.log   contact.md`,
-      'cat tech_focus.json': () => `{\r\n  "primary": ["Server Big Data", "Python", "Shell"],\r\n  "firmware": ["UEFI / BIOS", "BMC / IPMI", "PCIe/DDR Diagnostics"]\r\n}`,
-      'cat whoami.txt': () => `Jayden Xin - 26-year-old Systems & Big Data Engineer. Focuses on automation & hardware diagnosis.`,
-      'status': () => `<span class="text-emerald-400">● Systems Nominal: Ready for Innovation & Collaboration 🚀</span>`,
-      'contact': () => `Email: <a href="mailto:2226273411@qq.com" class="text-cyan-400 underline">2226273411@qq.com</a>\r\nGitHub: <a href="https://github.com/XpHalo" target="_blank" class="text-cyan-400 underline">github.com/XpHalo</a>`,
-      'email': () => `Primary: 2226273411@qq.com`,
-      'date': () => new Date().toString(),
-      'clear': () => 'CLEAR_SCREEN',
-      'theme': () => { toggleTheme(); return `Theme toggled successfully.`; }
-    };
-
-    termInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        const fullCmd = this.value.trim();
-        const cmd = fullCmd.toLowerCase();
-        
-        if (fullCmd.length > 0) {
-          cmdHistory.push(fullCmd);
-          historyIndex = cmdHistory.length;
-        }
-
-        // 处理执行
-        if (cmd === 'clear') {
-          termHistory.innerHTML = '';
-          this.value = '';
-          return;
-        }
-
-        let output = '';
-        if (cmd.startsWith('goto ')) {
-          const target = cmd.replace('goto ', '').trim();
-          const elem = document.getElementById(target);
-          if (elem) {
-            elem.scrollIntoView({ behavior: 'smooth' });
-            output = `<span class="text-emerald-400">Navigating to #${target}...</span>`;
-          } else {
-            output = `<span class="text-rose-400">Section '#${target}' not found. Available: whoami, skills, projects, blog, contact</span>`;
-          }
-        } else if (cmd.startsWith('sudo')) {
-          output = `<span class="text-rose-400">Permission denied: You do not have sudo privileges in Jayden's realm!</span>`;
-        } else if (cmd in commands) {
-          output = typeof commands[cmd] === 'function' ? commands[cmd]() : commands[cmd];
-        } else if (cmd === '') {
-          output = '';
-        } else {
-          output = `<span class="text-rose-400">bash: ${fullCmd}: command not found.</span> Type <span class="text-cyan-300">help</span> for commands.`;
-        }
-
-        // 渲染记录
-        const line = document.createElement('div');
-        line.className = 'space-y-1';
-        line.innerHTML = `
-          <div class="flex items-center gap-1.5 text-cyan-400">
-            <span class="font-bold">$</span>
-            <span class="text-slate-100">${escapeHtml(fullCmd)}</span>
-          </div>
-          ${output ? `<div class="text-slate-300 text-xs sm:text-sm whitespace-pre-wrap">${output}</div>` : ''}
-        `;
-        termHistory.appendChild(line);
-
-        this.value = '';
-        termScreen.scrollTop = termScreen.scrollHeight;
-      } else if (e.key === 'ArrowUp') {
-        // 向上翻命令历史
-        if (historyIndex > 0) {
-          historyIndex--;
-          this.value = cmdHistory[historyIndex];
-        }
-        e.preventDefault();
-      } else if (e.key === 'ArrowDown') {
-        // 向下翻命令历史
-        if (historyIndex < cmdHistory.length - 1) {
-          historyIndex++;
-          this.value = cmdHistory[historyIndex];
-        } else {
-          historyIndex = cmdHistory.length;
-          this.value = '';
-        }
-        e.preventDefault();
-      } else if (e.key === 'Tab') {
-        // Tab 补全支持
-        e.preventDefault();
-        const current = this.value.trim().toLowerCase();
-        const match = Object.keys(commands).find(c => c.startsWith(current));
-        if (match) {
-          this.value = match;
-        }
-      }
-    });
-
-    function escapeHtml(text) {
-      return text.replace(/[&<>"']/g, function(m) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
-      });
-    }
-  </script>
- <!-- 引入 Supabase 官方客户端库 (仅 20KB) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  // 1. 填入你在第三步复制的 Supabase 参数
-  const SUPABASE_URL = "https://ybwkmznhmlyjhcdxrgyl.supabase.co"; 
-  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlid2ttem5obWx5amhjZHhyZ3lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3NzAxODgsImV4cCI6MjEwOTM0NjE4OH0.2AxYivnXd2MCQDkbiiTEl5MA_fCy-XFNykRblbiFbho";
-
-  // 2. 自定义你的管理员删除密码（只有输入这个密码才能删评论）
-  const ADMIN_DELETE_PASSWORD = "root";
-
-  // 初始化数据库客户端
-  const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-  let allCommentsCache = []; // 内存缓存，用于极速本地搜索
-
-  // 监听输入字数
-  const contentInput = document.getElementById('comment-content');
-  if (contentInput) {
-    contentInput.addEventListener('input', function() {
-      const left = 200 - this.value.length;
-      document.getElementById('comment-counter').innerText = `还可以输入 ${left} 字`;
-    });
-  }
-
-  // 获取并渲染留言列表
-  async function loadComments() {
-    const container = document.getElementById('comments-container');
-    if (!sbClient) {
-      container.innerHTML = `<div class="text-center py-6 text-xs text-rose-400">请在代码中填写有效的 Supabase URL 和 Key。</div>`;
-      return;
-    }
-
-    try {
-      const { data, error } = await sbClient
-        .from('guestbook')
-        .select('*')
-        .order('id', { ascending: false });
-
-      if (error) throw error;
-      allCommentsCache = data || [];
-      renderComments(allCommentsCache);
-    } catch (err) {
-      console.error(err);
-      container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">暂时无法加载留言，请稍后再试。</div>`;
-    }
-  }
-
-  // 渲染留言卡片
-  function renderComments(list) {
-    const container = document.getElementById('comments-container');
-    if (!list || list.length === 0) {
-      container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-slate-200 dark:border-darkBorder rounded-2xl">暂无留言，快来成为第一个留言的人吧！</div>`;
-      return;
-    }
-
-    container.innerHTML = list.map(item => {
-      const dateStr = new Date(item.created_at).toLocaleString('zh-CN', { 
-        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' 
-      });
-      const firstChar = escapeHtml(item.name).charAt(0).toUpperCase();
-
-      return `
-        <div class="bg-white dark:bg-darkCard p-4 rounded-xl border border-slate-200 dark:border-darkBorder flex items-start gap-3.5 group hover:border-brand/40 transition-all shadow-sm">
-          <!-- 随机生成首字母头像 -->
-          <div class="w-9 h-9 rounded-full bg-cyan-950 border border-brand/30 text-cyan-400 font-bold flex items-center justify-center flex-shrink-0 text-xs">
-            ${firstChar}
-          </div>
-          <!-- 留言主体 -->
-          <div class="flex-grow space-y-1 overflow-hidden">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.name)}</span>
-              <span class="text-[11px] font-mono text-slate-400">${dateStr}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.content)}</p>
-          </div>
-          <!-- 管理员一键删除按钮 (需要验证密码) -->
-          <button 
-            onclick="promptDeleteComment(${item.id})" 
-            title="删除此留言" 
-            class="text-slate-400 hover:text-rose-500 p-1 rounded transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0 cursor-pointer">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    lucide.createIcons();
-  }
-
-  // 发表新留言
-  async function submitComment() {
-    const authorEl = document.getElementById('comment-author');
-    const contentEl = document.getElementById('comment-content');
-    const name = authorEl.value.trim();
-    const content = contentEl.value.trim();
-
-    if (!name || !content) {
-      alert('请填写昵称和留言内容！');
-      return;
-    }
-
-    try {
-      const { error } = await sbClient
-        .from('guestbook')
-        .insert([{ name: name, content: content }]);
-
-      if (error) throw error;
-
-      contentEl.value = '';
-      authorEl.value = '';
-      alert('留言成功！');
-      loadComments(); // 重新拉取
-    } catch (err) {
-      alert('发表失败：' + err.message);
-    }
-  }
-
-  // 实时搜索留言（内存过滤，1毫秒内响应）
-  function handleSearchComments() {
-    const keyword = document.getElementById('comment-search').value.toLowerCase().trim();
-    if (!keyword) {
-      renderComments(allCommentsCache);
-      return;
-    }
-    const filtered = allCommentsCache.filter(item => 
-      item.name.toLowerCase().includes(keyword) || 
-      item.content.toLowerCase().includes(keyword)
-    );
-    renderComments(filtered);
-  }
-
-  // 管理员输入密码删除留言
-  async function promptDeleteComment(id) {
-    const pwd = prompt('此操作需要管理员权限，请输入删除密码：');
-    if (!pwd) return;
-
-    if (pwd !== ADMIN_DELETE_PASSWORD) {
-      alert('密码错误，无权删除！');
-      return;
-    }
-
-    if (confirm('确认删除这条留言吗？')) {
-      try {
-        const { error } = await sbClient
-          .from('guestbook')
-          .delete()
-          .eq('id', id);
-
-        if (error) throw error;
-        alert('删除成功！');
-        loadComments();
-      } catch (err) {
-        alert('删除失败：' + err.message);
-      }
-    }
-  }
-
-  // 页面加载完成后自动获取一次留言
-  window.addEventListener('DOMContentLoaded', loadComments);
-  // --- 开场进门动画：展示 www.Jaydenxin.com，1.3秒后有质感地往上一弹 ---
-  window.addEventListener('DOMContentLoaded', () => {
-    // 禁止开场动画播放时页面被误触滚动
-    document.body.style.overflow = 'hidden';
-
-    setTimeout(() => {
-      const splash = document.getElementById('splash-screen');
-      if (splash) {
-        // 触发 Tailwind 向上平移动画 (移出视口)
-        splash.style.transform = 'translateY(-100%)';
-        
-        // 恢复页面正常滚动
-        document.body.style.overflow = '';
-        
-        // 动画播完后彻底从 DOM 树移除，避免遮挡任何顶部按钮点击
-        setTimeout(() => {
-          splash.remove();
-        }, 750);
-      }
-    }, 1300); // 在屏幕中间驻留停留 1.3 秒，然后弹开
-  });
-// --- 升级版：高对比度霓虹发光代码雨 (Matrix Rain) ---
-  function initMatrixRain() {
-    const canvas = document.getElementById('matrix-bg');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    
-    // 黑客帝国混合字符集
-    const chars = '0123456789ABCDEF$#@%&*<>/\\[]{}+=0101010101010101010101010101'.split('');
-    const fontSize = 15;
-    let columns = Math.floor(width / fontSize);
-    let drops = [];
-    
-    for (let x = 0; x < columns; x++) {
-      drops[x] = Math.floor(Math.random() * -50); // 随机错开初始高度
-    }
-    
-    function draw() {
-      // 关闭发光以擦除拖尾底色（保持背景半透渐隐）
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(9, 13, 22, 0.08)'; // 拖尾更柔和持久
-      ctx.fillRect(0, 0, width, height);
-      
-      ctx.font = 'bold ' + fontSize + 'px monospace';
-      
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        const x = i * fontSize;
-        const y = drops[i] * fontSize;
-        
-        // 头部第 1 个字符亮白带发光，后面的字符为鲜艳青色
-        if (Math.random() > 0.85) {
-          ctx.fillStyle = '#ffffff'; // 头部高亮白光
-          ctx.shadowColor = '#86efac';
-          ctx.shadowBlur = 10;
-        } else {
-          ctx.fillStyle = '#22c55e'; // 主体青蓝色 (如果喜欢黑客绿可改成 #22c55e)
-          ctx.shadowColor = '#22c55e';
-          ctx.shadowBlur = 6;
-        }
-        
-        ctx.fillText(text, x, y);
-        
-        // 超出屏幕高度后按概率重置到顶部
-        if (y > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-    }
-    
-    // 约 30 FPS 平滑运行
-    let timer = setInterval(draw, 33);
-    
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / fontSize);
-      drops = [];
-      for (let x = 0; x < columns; x++) drops[x] = Math.floor(Math.random() * -50);
-    });
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    initMatrixRain();
-  });
-</script>
-  <!-- 右侧屏幕固定悬浮栏 (上下滑动固定不变，仿 SatNaing 设计) -->
-  <aside class="fixed right-6 bottom-0 z-40 hidden md:flex flex-col items-center space-y-5 text-slate-400 dark:text-slate-400">
-    <!-- GitHub -->
-    <a href="https://github.com/XpHalo" target="_blank" title="GitHub Profile" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="github" class="w-5 h-5"></i>
-    </a>
-    <!-- 邮箱 -->
-    <a href="mailto:2226273411@qq.com" title="Send Email" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="mail" class="w-5 h-5"></i>
-    </a>
-    <!-- 留言板快捷直达 -->
-    <a href="#guestbook" title="Leave a message" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="message-square" class="w-5 h-5"></i>
-    </a>
-    <!-- 终端快捷唤起 -->
-    <a href="#hero" onclick="focusTerminal()" title="Interactive Terminal" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="terminal" class="w-5 h-5"></i>
-    </a>
-    <!-- 底部竖立下垂线 -->
-    <div class="w-[1.5px] h-24 bg-slate-300 dark:bg-slate-700"></div>
-  </aside>
-</body>
-</html>
+      'ls': () => `<span class="text-blue-400">whoami.
