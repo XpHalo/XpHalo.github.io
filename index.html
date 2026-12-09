@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jayden Xin | Full-stack Developer & Systems Engineer</title>
-  <!-- Tailwind CSS & Lucide Icons -->
+  <title>Jayden Xin | Systems Engineer & Full-stack Developer</title>
+  <!-- Tailwind CSS, Lucide Icons & Marked Markdown Parser -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          brand: '#38bdf8',
-          darkBg: '#09090b',
-          darkCard: '#111114',
-          darkBorder: '#27272a'
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#38bdf8',      // 克制沉稳的 Sky-400
+            darkBg: '#09090b',     // Zinc-950 纯净深邃背景
+            darkCard: '#111114',   // 微亮炭黑卡片
+            darkBorder: '#27272a'  // Zinc-800 低调发丝边框
+          }
         }
       }
     }
-  }
-</script>
+  </script>
   <style>
     .bg-grid {
-      background-size: 32px 32px;
-      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
     }
     .dark .bg-grid {
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
     }
     .custom-glow {
-      box-shadow: 0 0 45px -10px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(56, 189, 248, 0.12);
     }
-    /* 隐藏滚动条但保留滚动能力 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -43,149 +43,225 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* 开场动画兜底：确保任何情况下 0.9s 后必定自动移除遮罩 */
+    @keyframes splashFadeOut {
+      0%, 65% { opacity: 1; transform: translateY(0); pointer-events: auto; }
+      100% { opacity: 0; transform: translateY(-100%); pointer-events: none; visibility: hidden; }
+    }
+    .splash-animate {
+      animation: splashFadeOut 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    /* Markdown 文章弹窗精细排版样式 */
+    .md-content h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+      padding-left: 0.65rem;
+      border-left: 3px solid #38bdf8;
+    }
+    .dark .md-content h2 { color: #f4f4f5; }
+    .md-content h2 { color: #18181b; }
+    .md-content p { margin-bottom: 0.75rem; line-height: 1.75; }
+    .md-content ul, .md-content ol { padding-left: 1.35rem; margin-bottom: 0.9rem; }
+    .md-content ul { list-style-type: disc; }
+    .md-content ol { list-style-type: decimal; }
+    .md-content li { margin-bottom: 0.4rem; line-height: 1.65; }
+    .md-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+    }
+    .dark .md-content code { background-color: #18181b; color: #38bdf8; border: 1px solid #27272a; }
+    .md-content code { background-color: #f4f4f5; color: #0284c7; border: 1px solid #e4e4e7; }
+    .md-content pre {
+      padding: 0.9rem 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      margin: 0.85rem 0;
+      font-size: 0.82rem;
+    }
+    .dark .md-content pre { background-color: #09090b; border: 1px solid #27272a; }
+    .md-content pre { background-color: #f8fafc; border: 1px solid #e2e8f0; }
+    .md-content pre code { border: none; padding: 0; background: transparent; }
+    .md-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+    .md-content th, .md-content td { padding: 0.55rem 0.75rem; text-align: left; border: 1px solid #27272a; }
+    .dark .md-content th { background-color: #18181b; color: #f4f4f5; }
+    .md-content th { background-color: #f4f4f5; color: #18181b; border-color: #e4e4e7; }
+    .md-content td { border-color: #e4e4e7; }
+    .dark .md-content td { border-color: #27272a; }
+    .md-content blockquote {
+      border-left: 3px solid #38bdf8;
+      padding: 0.5rem 0.9rem;
+      margin: 0.8rem 0;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .dark .md-content blockquote { background-color: rgba(56, 189, 248, 0.06); color: #d4d4d8; }
+    .md-content blockquote { background-color: #f0f9ff; color: #334155; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 font-sans selection:bg-brand selection:text-black min-h-screen flex flex-col relative transition-colors duration-300">
+<body class="bg-zinc-50 text-zinc-800 dark:bg-darkBg dark:text-zinc-200 font-sans selection:bg-brand selection:text-zinc-950 min-h-screen flex flex-col relative transition-colors duration-300">
 
-  <!-- 开场幕布动效 (Splash Intro Screen) -->
-  <div id="splash-screen" class="fixed inset-0 z-50 bg-[#070b12] flex flex-col items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
-    <!-- 动态黑客代码雨背景 (仅暗色模式显示，处于最底层) -->
-    <canvas id="matrix-bg" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-70 hidden dark:block"></canvas>
+  <!-- 低调背景代码纹理 (仅暗黑模式显示，低透明度不喧宾夺主) -->
+  <canvas id="matrix-bg" class="fixed inset-0 z-0 w-full h-full pointer-events-none opacity-25 hidden dark:block"></canvas>
+
+  <!-- 轻量化首次访问开场幕布 (sessionStorage 控制仅首次访问触发，0.85s 自动收起) -->
+  <div id="splash-screen" class="fixed inset-0 z-50 bg-[#09090b] flex flex-col items-center justify-center">
     <div class="flex flex-col items-center select-none">
-      <!-- 居中发光网址 -->
-      <div class="text-2xl sm:text-4xl md:text-5xl font-mono font-extrabold tracking-wider text-white flex items-center gap-1.5 drop-shadow-[0_0_25px_rgba(6,182,212,0.4)]">
-        <span class="text-cyan-400">&lt;</span>
-        <span class="text-slate-400">www.</span><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Jaydenxin</span><span class="text-slate-400">.com</span>
-        <span class="text-cyan-400">/&gt;</span>
+      <div class="text-2xl sm:text-4xl font-mono font-bold tracking-tight text-zinc-100 flex items-center gap-1.5">
+        <span class="text-brand">&lt;</span>
+        <span class="text-zinc-500">www.</span><span>Jaydenxin</span><span class="text-zinc-500">.com</span>
+        <span class="text-brand">/&gt;</span>
       </div>
-      <!-- 极客风格加载进度指示 -->
-      <div class="mt-4 flex items-center gap-2 text-xs font-mono text-cyan-400/80 tracking-widest">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-        <span>INITIALIZING ENVIRONMENT...</span>
+      <div class="mt-3 flex items-center gap-2 text-[11px] font-mono text-zinc-500 tracking-widest">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand animate-ping"></span>
+        <span>LOADING WORKSPACE...</span>
       </div>
     </div>
   </div>
+  <script>
+    // 若当前会话已访问过，直接隐藏开场遮罩实现秒开
+    (function() {
+      const splash = document.getElementById('splash-screen');
+      if (sessionStorage.getItem('jayden_visited')) {
+        if (splash) splash.style.display = 'none';
+      } else {
+        sessionStorage.setItem('jayden_visited', '1');
+        if (splash) {
+          splash.classList.add('splash-animate');
+          setTimeout(() => splash.remove(), 900);
+        }
+      }
+    })();
+  </script>
 
   <!-- 顶部导航栏 -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkBg/85 border-b border-slate-200 dark:border-darkBorder transition-colors duration-300">
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-darkBg/85 border-b border-zinc-200 dark:border-darkBorder transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#hero" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 group">
-        <span class="text-brand group-hover:scale-110 transition-transform">&lt;/&gt;</span> 
-        <span>Jayden<span class="text-brand">.dev</span></span>
+      <a href="#hero" class="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-2 group">
+        <span class="text-brand font-mono group-hover:scale-110 transition-transform">&lt;/&gt;</span> 
+        <span>Jayden<span class="text-zinc-400 font-normal">.dev</span></span>
       </a>
       
-      <!-- 平滑滚动导航菜单 -->
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-        <a href="#whoami" class="hover:text-brand transition-colors">Who am I?</a>
-        <a href="#skills" class="hover:text-brand transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-brand transition-colors">Projects</a>
-        <a href="#blog" class="hover:text-brand transition-colors">Blog</a>
-        <a href="linux-commands.html" target="_blank" class="text-brand font-semibold hover:underline flex items-center gap-1">
-       <span>Linux 命令</span>
-       <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-     </a>
-        <a href="#guestbook" class="hover:text-brand transition-colors">Guestbook</a>
-        <a href="#contact" class="hover:text-brand transition-colors">Contact</a>
+      <!-- 桌面端导航菜单 -->
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#whoami" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Who am I</a>
+        <a href="#skills" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#blog" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Blog</a>
+        <a href="linux-commands.html" target="_blank" class="text-brand font-semibold hover:opacity-80 transition-opacity inline-flex items-center gap-1">
+          <span>Linux 命令</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="#guestbook" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Guestbook</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <!-- 关灯/开灯主题切换按钮 -->
-        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-darkBorder bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:text-brand transition-all flex items-center justify-center cursor-pointer shadow-sm" title="切换白天/暗黑模式">
+      <div class="flex items-center gap-2.5">
+        <!-- 主题切换按钮 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-zinc-200 dark:border-darkBorder bg-zinc-100 dark:bg-darkCard text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all flex items-center justify-center cursor-pointer" title="切换白天/暗黑模式">
           <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
         </button>
-        <!-- 快速联系跳转 -->
-        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 border border-brand/40 text-brand hover:bg-brand hover:text-black rounded-xl text-sm transition-all font-semibold shadow-sm">
-          <i data-lucide="mail" class="w-4 h-4"></i>
+        <!-- 快速联系按钮 -->
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:opacity-90 rounded-lg text-xs sm:text-sm transition-all font-semibold shadow-sm">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
           <span>联系我</span>
         </a>
       </div>
+    </div>
+
+    <!-- 移动端快捷横向导航栏 -->
+    <div class="md:hidden border-t border-zinc-200/80 dark:border-darkBorder px-6 py-2 flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-zinc-600 dark:text-zinc-400">
+      <a href="#whoami" class="whitespace-nowrap hover:text-brand">Who am I</a>
+      <a href="#skills" class="whitespace-nowrap hover:text-brand">Skills</a>
+      <a href="#projects" class="whitespace-nowrap hover:text-brand">Projects</a>
+      <a href="#blog" class="whitespace-nowrap hover:text-brand">Blog</a>
+      <a href="linux-commands.html" target="_blank" class="whitespace-nowrap text-brand font-semibold inline-flex items-center gap-0.5">
+        <span>Linux 命令</span>
+        <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+      </a>
+      <a href="#guestbook" class="whitespace-nowrap hover:text-brand">Guestbook</a>
     </div>
   </header>
 
   <!-- 页面主体容器 -->
   <main class="flex-grow max-w-6xl mx-auto px-6 space-y-24 py-12 bg-grid w-full relative z-10">
 
-    <!-- 1. Hero 区域：左侧自述 + 右侧全功能交互式 Linux 终端 -->
-    <section id="hero" class="pt-6 flex flex-col-reverse lg:flex-row items-center justify-between gap-10">
+    <!-- 1. Hero 区域 -->
+    <section id="hero" class="pt-4 flex flex-col-reverse lg:flex-row items-center justify-between gap-10">
       <div class="lg:w-7/12 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/60 border border-brand/30 text-cyan-700 dark:text-brand text-xs font-mono font-medium">
-          <span class="w-2 h-2 rounded-full bg-brand animate-ping"></span>
-          Server Architecture & Big Data • Interactive Terminal Ready
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Server Architecture & SIT Automation • Ready</span>
         </div>
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-          Hi, my name is <br/>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500">Jayden Xin</span>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.12]">
+          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400">Jayden Xin</span>
         </h1>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-slate-700 dark:text-slate-300">
-          A <span class="text-brand">Full-stack Developer & Systems Engineer</span>
+        <h2 class="text-xl sm:text-2xl font-medium text-zinc-600 dark:text-zinc-400">
+          Systems Engineer & <span class="text-brand font-semibold">Full-stack Developer</span>
         </h2>
-        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
-          专注深耕于 <strong class="text-slate-900 dark:text-slate-200">服务器大数据底层运维 / Shell 自动化测试 / Python 架构开发</strong>。右侧窗口为一个真正的虚拟终端，欢迎直接敲击命令体验！
+        <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl">
+          专注深耕于 <strong class="text-zinc-900 dark:text-zinc-200 font-semibold">服务器底层集成测试 (SIT) / Linux 自动化运维 / Python 架构开发</strong>。右侧为可交互虚拟终端，支持输入命令探索或直达命令手册。
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#whoami" class="px-6 py-3 bg-zinc-100 text-zinc-950 font-semibold rounded-xl hover:bg-white transition-all shadow-sm flex items-center gap-2">
-           <span>关于我 (Who am I)</span>
-           <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#whoami" class="px-5 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold rounded-xl hover:opacity-90 transition-all shadow-sm flex items-center gap-2 text-sm">
+            <span>关于我</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
-          <a href="#projects" class="px-6 py-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-brand/50 text-slate-700 dark:text-slate-300 font-semibold rounded-xl transition-all shadow-sm">
-            浏览项目案例
+          <a href="linux-commands.html" target="_blank" class="px-5 py-2.5 bg-white dark:bg-darkCard border border-zinc-200 dark:border-darkBorder hover:border-brand text-zinc-800 dark:text-zinc-200 font-semibold rounded-xl transition-all shadow-sm flex items-center gap-2 text-sm">
+            <i data-lucide="terminal" class="w-4 h-4 text-brand"></i>
+            <span>Linux 命令检索手册</span>
           </a>
-          <a href="linux-commands.html" target="_blank" class="px-6 py-3 bg-cyan-950/70 border border-brand/40 hover:bg-brand hover:text-slate-950 text-brand font-semibold rounded-xl transition-all shadow-sm flex items-center gap-2">
-         <i data-lucide="terminal" class="w-4 h-4"></i>
-         <span>Linux 命令检索手册</span>
-       </a>
+          <a href="#projects" class="px-5 py-2.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium rounded-xl transition-colors text-sm">
+            浏览工程案例 &rarr;
+          </a>
         </div>
       </div>
 
       <!-- 右侧：真实交互式 Linux Web 终端 -->
       <div class="lg:w-5/12 w-full max-w-lg">
-        <div onclick="focusTerminal()" class="bg-[#0c121e] rounded-2xl border border-slate-800 shadow-2xl overflow-hidden custom-glow cursor-text flex flex-col h-[380px]">
-          <!-- 终端标题栏 -->
-          <div class="bg-[#080d16] px-4 py-3 border-b border-slate-800/80 flex items-center justify-between select-none">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
-              <span class="text-xs text-slate-400 font-mono ml-2">jayden@host:~</span>
+        <div onclick="focusTerminal()" class="bg-[#0c0c0e] rounded-2xl border border-zinc-800 overflow-hidden custom-glow cursor-text flex flex-col h-[370px]">
+          <div class="bg-[#121215] px-4 py-2.5 border-b border-zinc-800/90 flex items-center justify-between select-none">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block"></span>
+              <span class="text-xs text-zinc-400 font-mono ml-2">jayden@sit-lab:~</span>
             </div>
-            <span class="text-[10px] text-slate-500 font-mono tracking-wider">BASH • Interactive</span>
+            <span class="text-[10px] text-zinc-500 font-mono tracking-wider">BASH • Interactive</span>
           </div>
           
-          <!-- 终端屏幕输出与输入区域 -->
-          <div id="terminal-screen" class="p-4 font-mono text-xs sm:text-sm space-y-2.5 overflow-y-auto flex-grow no-scrollbar leading-relaxed">
-            <!-- 默认初始输出 -->
-            <div class="text-slate-500 text-[11px] border-b border-slate-800 pb-2">
-              Type <span class="text-cyan-400 font-bold">help</span> to view all commands. Click anywhere to type.
+          <div id="terminal-screen" class="p-4 font-mono text-xs sm:text-[13px] space-y-2.5 overflow-y-auto flex-grow no-scrollbar leading-relaxed">
+            <div class="text-zinc-500 text-[11px] border-b border-zinc-800/80 pb-2">
+              Type <span class="text-brand font-semibold">help</span> for commands, or <span class="text-brand font-semibold">linux</span> to open cheat sheet.
             </div>
             
             <div class="space-y-1">
-              <p class="text-cyan-400">$ whoami</p>
-              <p class="text-slate-300">Jayden Xin, Age: 26, Systems & Full-stack Engineer</p>
+              <p class="text-brand">$ whoami</p>
+              <p class="text-zinc-300">Jayden Xin • 26 • Server SIT & Systems Engineer</p>
             </div>
             
             <div class="space-y-1">
-              <p class="text-cyan-400">$ cat tech_focus.json</p>
-              <pre class="text-slate-400 font-mono text-xs">{
-  "primary": ["Server Big Data", "Python", "Shell"],
-  "firmware": ["UEFI / BIOS", "BMC / IPMI", "PCIe/DDR Diagnostics"]
+              <p class="text-brand">$ cat tech_focus.json</p>
+              <pre class="text-zinc-400 font-mono text-xs">{
+  "stack": ["Python", "Shell", "Linux Internals"],
+  "hardware": ["UEFI/BIOS", "OpenBMC", "PCIe/NVMe/DDR"]
 }</pre>
             </div>
             
             <div class="space-y-1">
-              <p class="text-cyan-400">$ status</p>
-              <p class="text-emerald-400">Ready for Innovation & Collaboration 🚀</p>
+              <p class="text-brand">$ status</p>
+              <p class="text-emerald-400">● Systems Nominal: Ready for Collaboration</p>
             </div>
 
-            <!-- 动态命令执行输出容器 -->
             <div id="terminal-history" class="space-y-2"></div>
 
-            <!-- 活跃输入行 -->
-            <div class="flex items-center gap-1.5 text-cyan-400 pt-1">
+            <div class="flex items-center gap-1.5 text-brand pt-1">
               <span class="select-none font-bold">$</span>
               <input 
                 type="text" 
                 id="terminal-input" 
-                class="flex-grow bg-transparent outline-none border-none text-slate-100 font-mono text-xs sm:text-sm p-0 m-0 focus:ring-0" 
+                class="flex-grow bg-transparent outline-none border-none text-zinc-100 font-mono text-xs sm:text-[13px] p-0 m-0 focus:ring-0" 
                 autocomplete="off" 
                 autocorrect="off" 
                 autocapitalize="off" 
@@ -198,49 +274,49 @@
     </section>
 
     <!-- 2. 关于我 (Who am I) -->
-    <section id="whoami" class="space-y-8 pt-8 border-t border-slate-200 dark:border-darkBorder">
+    <section id="whoami" class="space-y-6 pt-8 border-t border-zinc-200 dark:border-darkBorder">
       <div class="flex items-center justify-between">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <i data-lucide="user-check" class="text-brand"></i> 关于我 (Who am I?)
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+          <i data-lucide="user-check" class="w-5 h-5 text-zinc-400"></i> 关于我 (Who am I)
         </h2>
-        <span class="text-xs font-mono text-slate-500">Profile / Bio</span>
+        <span class="text-xs font-mono text-zinc-500">Profile / Bio</span>
       </div>
 
-      <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder p-6 sm:p-8 flex flex-col md:flex-row gap-8 items-center shadow-sm">
-        <div class="w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-brand/40 shadow-xl relative group">
+      <div class="bg-white dark:bg-darkCard rounded-2xl border border-zinc-200 dark:border-darkBorder p-6 sm:p-8 flex flex-col md:flex-row gap-8 items-center shadow-sm">
+        <div class="w-44 h-44 sm:w-52 sm:h-52 flex-shrink-0 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-md relative group">
           <img 
             src="avatar.jpg" 
             alt="Jayden Xin" 
             onerror="this.src='https://images.unsplash.com/photo-1534972195531-a756b1126f24?auto=format&fit=crop&w=600&q=80'" 
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
-            <span class="text-[11px] font-mono text-cyan-300">Jayden Xin @ 26</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-3">
+            <span class="text-[11px] font-mono text-zinc-300">Jayden Xin @ 26</span>
           </div>
         </div>
 
         <div class="flex-grow space-y-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Jayden Xin</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-brand border border-brand/30 text-xs font-semibold">26 岁</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">系统研发工程师</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">Jayden Xin</h3>
+            <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 text-xs font-mono">26 岁</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-brand border border-brand/20 text-xs font-medium">系统集成与研发工程师</span>
           </div>
-          <div class="relative min-h-[90px] sm:min-h-[72px]">
-            <p id="bio-text" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base font-normal inline"></p>
-            <span id="bio-cursor" class="inline-block w-2 h-4 sm:h-5 bg-brand ml-1 align-middle animate-bounce"></span>
+          <div class="relative min-h-[84px] sm:min-h-[68px]">
+            <p id="bio-text" class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm sm:text-[15px] inline"></p>
+            <span id="bio-cursor" class="inline-block w-1.5 h-4 bg-brand ml-1 align-middle animate-pulse"></span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
-            <div class="p-3 bg-slate-50 dark:bg-darkBg rounded-xl border border-slate-200 dark:border-darkBorder">
-              <span class="text-slate-500 block">方向</span>
-              <span class="text-slate-900 dark:text-slate-200 font-bold">服务器大数据 / Linux</span>
+            <div class="p-3 bg-zinc-50 dark:bg-darkBg rounded-xl border border-zinc-200/80 dark:border-darkBorder">
+              <span class="text-zinc-500 block mb-0.5">专注领域</span>
+              <span class="text-zinc-900 dark:text-zinc-200 font-semibold">服务器 SIT / Linux</span>
             </div>
-            <div class="p-3 bg-slate-50 dark:bg-darkBg rounded-xl border border-slate-200 dark:border-darkBorder">
-              <span class="text-slate-500 block">主力语言</span>
-              <span class="text-brand font-bold">Shell / Python / TS</span>
+            <div class="p-3 bg-zinc-50 dark:bg-darkBg rounded-xl border border-zinc-200/80 dark:border-darkBorder">
+              <span class="text-zinc-500 block mb-0.5">主力技术栈</span>
+              <span class="text-brand font-semibold">Shell / Python / TS</span>
             </div>
-            <div class="p-3 bg-slate-50 dark:bg-darkBg rounded-xl border border-slate-200 dark:border-darkBorder col-span-2 sm:col-span-1">
-              <span class="text-slate-500 block">邮箱联络</span>
-              <span class="text-slate-900 dark:text-slate-200 font-bold truncate block">2226273411@qq.com</span>
+            <div class="p-3 bg-zinc-50 dark:bg-darkBg rounded-xl border border-zinc-200/80 dark:border-darkBorder col-span-2 sm:col-span-1">
+              <span class="text-zinc-500 block mb-0.5">电子邮箱</span>
+              <span class="text-zinc-900 dark:text-zinc-200 font-semibold truncate block">2226273411@qq.com</span>
             </div>
           </div>
         </div>
@@ -248,183 +324,223 @@
     </section>
 
     <!-- 3. 技术栈 (Skills) -->
-    <section id="skills" class="space-y-6 pt-8 border-t border-slate-200 dark:border-darkBorder">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-        <i data-lucide="cpu" class="text-brand"></i> 技术能力矩阵 (Skills)
-      </h2>
+    <section id="skills" class="space-y-6 pt-8 border-t border-zinc-200 dark:border-darkBorder">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+          <i data-lucide="cpu" class="w-5 h-5 text-zinc-400"></i> 技术能力矩阵 (Skills)
+        </h2>
+        <span class="text-xs font-mono text-zinc-500">Core Stack</span>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder space-y-2 shadow-sm">
-          <div class="flex items-center gap-2 text-brand font-bold text-sm">
-            <i data-lucide="terminal" class="w-4 h-4"></i> 自动化与脚本
+        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors space-y-2.5 shadow-sm">
+          <div class="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm">
+            <i data-lucide="terminal" class="w-4 h-4 text-brand"></i> 自动化与脚本
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">精通 Bash/Shell 脚本自动化、Linux 批量并发巡检、Python 自动化测试工具编写。</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">精通 Bash/Shell 脚本自动化、Linux 批量并发巡检、Python + pytest 自动化测试框架编写。</p>
         </div>
-        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder space-y-2 shadow-sm">
-          <div class="flex items-center gap-2 text-brand font-bold text-sm">
-            <i data-lucide="server" class="w-4 h-4"></i> 服务器与底层
+        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors space-y-2.5 shadow-sm">
+          <div class="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm">
+            <i data-lucide="server" class="w-4 h-4 text-brand"></i> 服务器与底层
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">熟悉 x86/ARM 服务器架构、UEFI/BIOS 固件诊断、BMC/IPMI、DDR/PCIe 硬件测试。</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">熟悉 x86/ARM 服务器架构、UEFI/BIOS 固件诊断、OpenBMC/IPMI、DDR/PCIe/NVMe 硬件测试。</p>
         </div>
-        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder space-y-2 shadow-sm">
-          <div class="flex items-center gap-2 text-brand font-bold text-sm">
-            <i data-lucide="database" class="w-4 h-4"></i> 大数据与系统运维
+        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors space-y-2.5 shadow-sm">
+          <div class="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm">
+            <i data-lucide="database" class="w-4 h-4 text-brand"></i> 集群与系统运维
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">面向数据中心的高吞吐数据处理、集群监控、网络故障排查与性能调优。</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">面向数据中心的高吞吐数据处理、多子网环境搭建、链路压测与系统级性能调优。</p>
         </div>
-        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder space-y-2 shadow-sm">
-          <div class="flex items-center gap-2 text-brand font-bold text-sm">
-            <i data-lucide="layout" class="w-4 h-4"></i> 现代全栈应用
+        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors space-y-2.5 shadow-sm">
+          <div class="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-semibold text-sm">
+            <i data-lucide="layout" class="w-4 h-4 text-brand"></i> 现代全栈应用
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">结合 React、Tailwind CSS、Node.js 快速搭建直观高效的业务运维看板与管理系统。</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">结合 React、Tailwind CSS、Django/Node.js 快速搭建直观高效的业务运维看板与测试平台。</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. 精选项目 (Projects) -->
-    <section id="projects" class="space-y-6 pt-8 border-t border-slate-200 dark:border-darkBorder">
+    <!-- 4. 精选项目 (Projects - 带量化指标徽章) -->
+    <section id="projects" class="space-y-6 pt-8 border-t border-zinc-200 dark:border-darkBorder">
       <div class="flex justify-between items-end">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <i data-lucide="folder-git-2" class="text-brand"></i> 精选工程 (Projects)
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+          <i data-lucide="folder-git-2" class="w-5 h-5 text-zinc-400"></i> 精选工程 (Projects)
         </h2>
-        <span class="text-xs text-slate-500 font-mono">点击卡片弹窗详情</span>
+        <span class="text-xs text-zinc-500 font-mono">点击卡片查看架构详情</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- 项目 1 -->
-        <div onclick="openModal('UniDiag: 服务器软硬件自动化诊断框架', '项目定位：专为数据中心高并发设计的硬件测试框架。\n\n• 技术架构：Python + YAML 配置引擎 + Paramiko SSH / 嵌套串口\n• 核心功能：支持针对 CPU、内存 (DDR 插槽容量/频率)、PCIe Switch、NVMe 固态硬盘的自动化状态比对与固件刷新。\n• 成果：使硬件产测与实验室验机效率提升 80% 以上，支持多层级嵌套带外诊断。')" 
-             class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand dark:hover:border-brand transition-all cursor-pointer space-y-3 group shadow-sm">
-          <div class="flex justify-between items-start">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand transition-colors">UniDiag 服务器全模块自动诊断套件</h3>
-            <i data-lucide="external-link" class="w-5 h-5 text-slate-400 group-hover:text-brand transition-colors"></i>
+        <div onclick="openArticleCard(this)" 
+             data-title="UniDiag: 服务器软硬件自动化诊断框架"
+             data-body="### 项目定位
+专为数据中心与交换机/服务器高并发产测设计的硬件底层自动化诊断框架。
+
+### 核心技术架构
+* **配置驱动引擎**：基于 \`Python\` + \`YAML\` 实现测试用例解耦，支持多台 DUT 独立配置与并行调度。
+* **带内与带外打通**：集成 \`Paramiko SSH\` 与嵌套串口链路，直接穿透控制 CPU 端与 OpenBMC 端。
+* **全模块覆盖**：支持针对 CPU、内存（DDR 容量/频率/ECC）、PCIe Switch、SerDes 链路 SNR 质量及 NVMe 固态硬盘的自动化状态比对与固件刷新。
+
+### 落地成果
+使硬件实验室验机与固件回归效率提升 **80% 以上**，支持多机无人值守批量执行。"
+             class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-brand/60 transition-all cursor-pointer flex flex-col justify-between space-y-4 group shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-medium">效率提升 80%+</span>
+                <span class="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono">多机并发</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-brand transition-colors">
+              UniDiag 服务器全模块自动诊断套件
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              基于 Python 与 YAML 驱动的服务器底层自动化测试套件，打通 CPU 直连与 OpenBMC 带外调试链路。
+            </p>
           </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            基于 Python 与 YAML 驱动的服务器底层自动化测试套件，打通 CPU 直连与 BMC 嵌套 USB 调试链路。
-          </p>
-          <div class="flex gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400 pt-2">
-            <span>#Python</span> <span>#Linux</span> <span>#Hardware-Diag</span>
+          <div class="flex gap-2.5 text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+            <span>#Python</span> <span>#YAML</span> <span>#OpenBMC</span> <span>#Hardware-Diag</span>
           </div>
         </div>
 
         <!-- 项目 2 -->
-        <div onclick="openModal('自动化网络与固件部署流水线', '项目定位：解决大批量服务器交付过程中的固件刷写与测试环境初始化。\n\n• 涵盖技术：TFTP/PXE 无盘引导网络搭建、Shell 批量部署脚本、Ubuntu 内网源镜像加速。\n• 解决难点：化解跨子网文件传输权限异常（tftpd-hpa 配置加固）与 UEFI 刷写失败后的断言自救。')" 
-             class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand dark:hover:border-brand transition-all cursor-pointer space-y-3 group shadow-sm">
-          <div class="flex justify-between items-start">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand transition-colors">数据中心无盘网络与快速部署系统</h3>
-            <i data-lucide="external-link" class="w-5 h-5 text-slate-400 group-hover:text-brand transition-colors"></i>
+        <div onclick="openArticleCard(this)" 
+             data-title="自动化网络与固件部署流水线"
+             data-body="### 项目定位
+解决大批量服务器/交换机交付过程中的固件（BIOS / Kernel / BSP / DiagOS）刷写与测试环境初始化。
+
+### 核心技术要点
+* **无盘引导与分发**：搭建 \`TFTP/PXE\` 无盘引导网络，配合 \`Shell\` 批量部署脚本实现一键系统与内核升级。
+* **跨子网调度**：打通 \`10.x\` 管理网段与 \`192.x\` 测试网段，解决 Django 自动化平台跨网段并发连接与文件传输校验问题。
+* **自愈机制**：针对 UEFI/ABL 刷写异常，集成 BMC \`wedge_power.sh\` 彻底断电冷重启与 SPI 固件恢复流程。"
+             class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-brand/60 transition-all cursor-pointer flex flex-col justify-between space-y-4 group shadow-sm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-brand text-[11px] font-mono font-medium">无人值守部署</span>
+                <span class="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 text-[11px] font-mono">跨子网调度</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-brand transition-colors">
+              数据中心无盘网络与快速部署系统
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              用于集群生产环境初始化的自动化流水线，整合 PXE/TFTP 镜像分发、内核更新与健康自动巡检。
+            </p>
           </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            用于集群生产环境初始化的自动化流水线，整合 PXE/TFTP 镜像分发与健康自动巡检。
-          </p>
-          <div class="flex gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400 pt-2">
-            <span>#Shell</span> <span>#TFTP</span> <span>#BigData</span>
+          <div class="flex gap-2.5 text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+            <span>#Shell</span> <span>#PXE/TFTP</span> <span>#Kernel</span> <span>#Automation</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 博客文章 (Blog) -->
-    <section id="blog" class="space-y-6 pt-8 border-t border-slate-200 dark:border-darkBorder">
+    <!-- 5. 博客文章 (Blog - 支持 Markdown 富文本渲染) -->
+    <section id="blog" class="space-y-6 pt-8 border-t border-zinc-200 dark:border-darkBorder">
       <div class="flex justify-between items-end">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-          <i data-lucide="book-open" class="text-brand"></i> 技术随笔 (Blog)
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+          <i data-lucide="book-open" class="w-5 h-5 text-zinc-400"></i> 技术随笔 (Blog)
         </h2>
-        <span class="text-xs text-slate-500 font-mono">点击即可弹出全文</span>
+        <span class="text-xs text-zinc-500 font-mono">Markdown 渲染 • 点击阅读全文</span>
       </div>
 
-      <div class="space-y-4">
+      <div class="space-y-3.5">
         <!-- 文章 1 -->
-        <div onclick="openModal('服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查', '在更新 AMD 或 Intel 架构服务器 BIOS 固件时，自检通过后系统若卡死在：\n\n[PcdDxe]: ASSERT: (GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)\n\n【核心原因分析】：\n1. SPI Flash 中的 NVRAM 区域残留了旧版固件变量，新 BIOS 的 PCD 数据结构与旧数据发生偏移冲突。\n2. 刷机脚本中勾选了“保留 NVRAM”导致旧参数未被擦除。\n\n【自救恢复方法】：\n• 主板完全断电，短接 CLR_CMOS 跳线或抠电池放电 3 分钟。\n• 在 BMC 界面刷写时务必取消勾选 Preserve NVRAM，或者使用强制覆盖参数 /P /B /N /RLC:E。')" 
-             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/40 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
-          <div class="space-y-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand transition-colors">
-              服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查
-            </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">深度解析固件刷写后 NVRAM 变量残留与 CMOS 恢复方案</p>
+        <div onclick="openArticleById('sit-guide')" 
+             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-brand/60 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
+          <div class="space-y-1.5 pr-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-brand/10 text-brand text-[10px] font-mono font-semibold">NEW</span>
+              <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-brand transition-colors">
+                服务器 SIT（系统集成测试）核心技能与实战指南
+              </h3>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">涵盖 Shell/Python 分工、六大硬件模块压测工具链、BIOS/BMC 排错与自动化脚本实战</p>
           </div>
-          <span class="text-xs font-mono text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            阅读文章 &rarr;
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-brand flex items-center gap-1 flex-shrink-0 transition-colors">
+            阅读 &rarr;
           </span>
         </div>
 
         <!-- 文章 2 -->
-        <div onclick="openModal('在 Ubuntu 系统规范配置与排查 TFTP 服务的要点', 'TFTP (Trivial File Transfer Protocol) 协议运行于 UDP 69 端口，对权限与根目录配置极其严苛。\n\n【排错避坑要点】：\n1. 配置文件 /etc/default/tftpd-hpa 中，TFTP_OPTIONS 务必加入 `--secure --create`。\n2. 客户端下载时切忌拼接服务端根路径：例如若根目录为 /srv/tftp，下载文件应执行 get test.bin，若写成 get /srv/tftp/test.bin 则必然抛出 File not found。\n3. 权限必须递归设置为 777 (chmod -R 777 /srv/tftp)，因为 tftp 服务是以专用系统用户身份运行。')" 
-             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/40 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
-          <div class="space-y-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand transition-colors">
-              在 Ubuntu 系统规范配置与排查 TFTP 服务的要点
+        <div onclick="openArticleById('uefi-pcddxe')" 
+             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-brand/60 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
+          <div class="space-y-1.5 pr-4">
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-brand transition-colors">
+              服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">详解 tftpd-hpa 权限陷阱、锁定根目录机制与跨网段传输</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">深度解析固件刷写后 NVRAM 变量残留、ABL 交接卡死与 CMOS 恢复方案</p>
           </div>
-          <span class="text-xs font-mono text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            阅读文章 &rarr;
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-brand flex items-center gap-1 flex-shrink-0 transition-colors">
+            阅读 &rarr;
           </span>
         </div>
 
-        <!-- 文章 3（新增：服务器 SIT 系统集成测试全栈技能指南） -->
-        <div onclick="openModal('服务器 SIT（系统集成测试）核心技能与实战指南', '服务器 SIT（System Integration Test，系统集成测试）的核心工作是验证整机在集成状态下（硬件 + BIOS + BMC + OS + 驱动）的功能完整性、性能基准以及长期压力稳定性。\n\n【一、 编程语言要求：Shell 与 Python 都要会吗？】\n两个都必须会，但分工和深度要求不同：\n• Shell（必备基础，要求熟练）：直接操作 Linux 底层命令、拉起压测工具、批量巡检、文本日志过滤（grep / awk / sed）及后台进程监控。需熟练掌握循环、条件判断、管道重定向及状态码（$?）捕获。\n• Python（自动化进阶，掌握常用库）：对接自动化测试框架（如 pytest）、解析 YAML/JSON 配置、通过 SSH / Redfish / IPMI 并发控制多台测试机并自动生成报告。重点掌握 subprocess、paramiko、requests 和 re 模块。\n\n【二、 核心测试部件与 OS 下常用诊断压测工具】\n1. CPU：关注核心/线程数、主频与睿频、功耗墙降频（Throttle）、MCE 硬件报错。\n   ↳ 工具：lscpu、dmidecode -t processor、stress-ng、linpack、turbostat、rasdaemon\n2. 内存（Memory）：关注容量与插槽拓扑、运行频率/通道数、CE（可纠正）与 UE（不可纠正）ECC 错误。\n   ↳ 工具：dmidecode -t memory、numactl --hardware、memtester、stream、edac-util\n3. 硬盘与存储：关注认盘数量、PCIe 协商速率/宽度（如 Gen4 是否降速为 Gen3）、SMART 健康度、IOPS 与读写带宽。\n   ↳ 工具：lsblk、lspci -vvv（查 LnkSta 字段）、nvme-cli、smartctl、storcli、fio（核心压测）\n4. 网卡与高速互联：关注 Link Up/Down 状态、协商速率（25G/100G/200G/400G）、光模块温光功率、丢包与误码。\n   ↳ 工具：ethtool（-i 查驱动固件，-m 查光模块，-S 查统计计数）、ip link、iperf3\n5. GPU / PCIe 扩展卡：关注 PCIe 拓扑枚举、显存与算力稳定性、温度与 ECC 计数。\n   ↳ 工具：lspci -t、nvidia-smi（及 dcgmi 诊断工具）、amd-smi\n6. 散热与电源（PSU / Fan）：关注风扇调速策略（FSC）、进出风口温度、冗余电源切换与功耗。\n   ↳ 工具：ipmitool sensor / sdr、sensors（lm-sensors）\n\n【三、 BIOS 与 BMC 必备知识】\n• BIOS 关键设置：UEFI/Legacy 启动模式、PXE 引导、Secure Boot 开关、超线程（HT/SMT）、虚拟化（VT-x / SR-IOV / IOMMU）、C-State/P-State 节能策略、PCIe 拆分（Bifurcation）、串口重定向（Console Redirection）以及开机自检 POST Code 排错。\n• BMC 带外管理：熟练使用 ipmitool 进行远程上下电（chassis power cycle）、查看系统事件日志（sel elist）、传感器监控以及 SOL 串口重定向；了解现代服务器常用的 Redfish API 与固件带外升级流程。\n\n【四、 脚本编写核心实战场景】\n1. 整机组合烤机脚本（Burn-in）：并发拉起 stress-ng（CPU/内存）+ fio（全盘读写）+ iperf3（网卡打流）运行 12~48 小时，定时采集温度、频率与硬件错误计数。\n2. 重启压力测试（Reboot / AC / DC Cycle）：循环重启 100~500 次，每次启动后自动比对 CPU 核数、内存容量、硬盘/网卡数量与 PCIe 协商速率，校验 dmesg 与 BMC SEL 是否有新增报错。\n3. 硬件配置与固件版本自动核对：一键采集整机各部件型号、SN 及固件版本（BIOS / BMC / NIC / NVMe FW），与 BOM 清单比对并输出自动化测试报告。\n\n【五、 学习路线建议】\n先在 Linux 终端把上述基础查询与压测命令逐一敲熟；再用 Shell 写出硬件巡检与 Reboot 50 次循环比对脚本；最后进阶用 Python + pytest 实现多机远程自动化与报告输出。')" 
-             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/40 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
-          <div class="space-y-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand transition-colors">
-              服务器 SIT（系统集成测试）核心技能与实战指南
+        <!-- 文章 3 -->
+        <div onclick="openArticleById('ubuntu-tftp')" 
+             class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-zinc-200 dark:border-darkBorder hover:border-brand/60 transition-all flex justify-between items-center cursor-pointer group shadow-sm">
+          <div class="space-y-1.5 pr-4">
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-brand transition-colors">
+              在 Ubuntu 系统规范配置与排查 TFTP 服务的要点
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">涵盖 Shell/Python 分工、六大硬件模块压测工具链、BIOS/BMC 排错与自动化脚本实战</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">详解 tftpd-hpa 权限陷阱、锁定根目录机制与跨网段传输排错</p>
           </div>
-          <span class="text-xs font-mono text-brand flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            阅读文章 &rarr;
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-brand flex items-center gap-1 flex-shrink-0 transition-colors">
+            阅读 &rarr;
           </span>
         </div>
       </div>
     </section>
 
-    <!-- 留言板功能模块 (Guestbook) -->
-    <section id="guestbook" class="space-y-6 pt-10 border-t border-slate-200 dark:border-darkBorder">
+    <!-- 6. 留言板功能模块 (Guestbook - 无 alert/prompt 体验升级) -->
+    <section id="guestbook" class="space-y-6 pt-10 border-t border-zinc-200 dark:border-darkBorder">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-            <i data-lucide="message-square" class="text-brand"></i> 访客留言板 (Guestbook)
+          <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+            <i data-lucide="message-square" class="w-5 h-5 text-zinc-400"></i> 访客留言板 (Guestbook)
           </h2>
-          <p class="text-xs text-slate-500 mt-1">欢迎留下你的想法或建议，所有人均可见。</p>
+          <p class="text-xs text-zinc-500 mt-1">欢迎留下你的技术交流想法或建议。</p>
         </div>
 
-        <!-- 实时搜索输入框 -->
         <div class="relative w-full sm:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
           <input 
             type="text" 
             id="comment-search" 
             placeholder="搜索留言内容或作者..." 
             oninput="handleSearchComments()"
-            class="w-full bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-brand transition-all"
+            class="w-full bg-white dark:bg-darkCard border border-zinc-200 dark:border-darkBorder rounded-xl pl-9 pr-3 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 outline-none focus:border-brand transition-all"
           />
         </div>
       </div>
 
       <!-- 提交留言卡片 -->
-      <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder shadow-sm space-y-4">
+      <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-zinc-200 dark:border-darkBorder shadow-sm space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input 
             type="text" 
             id="comment-author" 
-            placeholder="你的名字/昵称 *" 
-            class="bg-slate-50 dark:bg-darkBg border border-slate-200 dark:border-darkBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-brand"
+            placeholder="你的名字 / 昵称 *" 
+            class="bg-zinc-50 dark:bg-darkBg border border-zinc-200 dark:border-darkBorder rounded-xl px-3.5 py-2 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 outline-none focus:border-brand"
             maxlength="20"
           />
-          <div class="sm:col-span-2 text-xs text-slate-400 flex items-center">
-            💡 支持中文，提交后全网访客实时刷新可见。
+          <div class="sm:col-span-2 text-xs text-zinc-500 flex items-center">
+            支持中文，提交后实时同步至云端数据库。
           </div>
         </div>
         <textarea 
           id="comment-content" 
           rows="3" 
-          placeholder="写下你想说的话... (文明发言，广告自动拦截)" 
-          class="w-full bg-slate-50 dark:bg-darkBg border border-slate-200 dark:border-darkBorder rounded-xl p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-brand resize-none"
+          placeholder="写下你想说的话..." 
+          class="w-full bg-zinc-50 dark:bg-darkBg border border-zinc-200 dark:border-darkBorder rounded-xl p-3 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 outline-none focus:border-brand resize-none"
           maxlength="200"
         ></textarea>
         <div class="flex justify-between items-center pt-1">
-          <span class="text-xs text-slate-400" id="comment-counter">还可以输入 200 字</span>
+          <span class="text-xs text-zinc-500" id="comment-counter">还可以输入 200 字</span>
           <button 
             onclick="submitComment()" 
-            class="px-5 py-2 bg-brand text-slate-950 font-bold rounded-xl text-xs hover:bg-cyan-400 transition-all flex items-center gap-1.5 cursor-pointer shadow-md shadow-cyan-500/10">
+            class="px-5 py-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold rounded-xl text-xs hover:opacity-90 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm">
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
             <span>发表留言</span>
           </button>
@@ -433,46 +549,44 @@
 
       <!-- 留言列表展示区 -->
       <div id="comments-container" class="space-y-3 pt-2">
-        <div class="text-center py-8 text-xs text-slate-500">
+        <div class="text-center py-8 text-xs text-zinc-500">
           <i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto mb-2 text-brand"></i>
           正在拉取云端留言...
         </div>
       </div>
     </section>
 
-    <!-- 6. 联系方式 (Contact) -->
-    <section id="contact" class="space-y-6 pt-12 border-t border-slate-200 dark:border-darkBorder flex flex-col items-center text-center">
+    <!-- 7. 联系方式 (Contact) -->
+    <section id="contact" class="space-y-6 pt-12 border-t border-zinc-200 dark:border-darkBorder flex flex-col items-center text-center">
       <div class="space-y-2">
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white flex items-center justify-center gap-3">
-          <i data-lucide="send" class="text-brand"></i> 联系我 (Contact)
+        <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-2.5">
+          <i data-lucide="send" class="w-5 h-5 text-zinc-400"></i> 联系我 (Contact)
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500">Have a question or want to work together?</p>
+        <p class="text-xs sm:text-sm text-zinc-500">Have a question or want to work together?</p>
       </div>
 
-      <div class="bg-white/90 dark:bg-darkCard/90 backdrop-blur-sm p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-darkBorder max-w-xl w-full space-y-6 shadow-sm mx-auto">
-        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-          如果你想探讨服务器底层架构、大数据处理脚本开发或进行项目交流，随时欢迎联系：
+      <div class="bg-white dark:bg-darkCard p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-darkBorder max-w-xl w-full space-y-5 shadow-sm mx-auto">
+        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+          如果你想探讨服务器底层架构、SIT 自动化测试框架或进行项目交流，随时欢迎联系：
         </p>
         
-        <!-- 邮箱展示与复制按钮 -->
-        <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-darkBg border border-slate-200 dark:border-darkBorder rounded-xl font-mono text-sm text-slate-800 dark:text-slate-200">
-          <i data-lucide="mail" class="text-brand w-5 h-5 ml-1"></i>
-          <span id="email-address" class="flex-grow select-all font-semibold">2226273411@qq.com</span>
-          <button onclick="copyEmail()" class="px-4 py-2 bg-brand text-slate-950 font-bold rounded-lg text-xs hover:bg-cyan-400 transition-all flex items-center gap-1.5 cursor-pointer shadow-md shadow-cyan-500/20">
+        <div class="flex items-center gap-3 p-3 bg-zinc-50 dark:bg-darkBg border border-zinc-200 dark:border-darkBorder rounded-xl font-mono text-sm text-zinc-800 dark:text-zinc-200">
+          <i data-lucide="mail" class="text-brand w-4 h-4 ml-1"></i>
+          <span id="email-address" class="flex-grow select-all font-semibold text-left">2226273411@qq.com</span>
+          <button onclick="copyEmail()" class="px-3.5 py-1.5 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-semibold rounded-lg text-xs hover:opacity-90 transition-all flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>复制邮箱</span>
+            <span>复制</span>
           </button>
         </div>
 
-        <!-- 外部跳转链接 -->
-        <div class="flex items-center justify-center gap-6 pt-2 text-xs">
-          <a href="mailto:2226273411@qq.com" class="text-brand hover:underline flex items-center gap-1 font-medium">
+        <div class="flex items-center justify-center gap-6 pt-1 text-xs">
+          <a href="mailto:2226273411@qq.com" class="text-zinc-600 dark:text-zinc-400 hover:text-brand flex items-center gap-1 font-medium transition-colors">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>唤起本地邮件客户端</span>
+            <span>发送邮件</span>
           </a>
-          <a href="https://github.com/XpHalo" target="_blank" class="text-slate-500 dark:text-slate-400 hover:text-brand flex items-center gap-1 transition-colors">
+          <a href="https://github.com/XpHalo" target="_blank" class="text-zinc-600 dark:text-zinc-400 hover:text-brand flex items-center gap-1 transition-colors">
             <i data-lucide="github" class="w-3.5 h-3.5"></i>
-            <span>访问我的 GitHub</span>
+            <span>GitHub 主页</span>
           </a>
         </div>
       </div>
@@ -480,100 +594,183 @@
 
   </main>
 
-  <!-- 文章阅读弹窗 Modal -->
-  <div id="article-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder max-w-2xl w-full rounded-2xl p-6 sm:p-8 space-y-5 relative shadow-2xl">
-      <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-800 dark:hover:text-white p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer">
+  <!-- Markdown 文章阅读弹窗 Modal -->
+  <div id="article-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkCard border border-zinc-200 dark:border-darkBorder max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-5 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white pr-10"></h3>
-      <div id="modal-body" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed py-3 border-t border-slate-200 dark:border-darkBorder max-h-[60vh] overflow-y-auto whitespace-pre-wrap font-sans"></div>
+      <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 pr-10"></h3>
+      <div id="modal-body" class="md-content text-zinc-600 dark:text-zinc-300 text-sm leading-relaxed py-4 border-t border-zinc-200 dark:border-darkBorder max-h-[65vh] overflow-y-auto font-sans"></div>
       <div class="pt-2 flex justify-end">
-        <button onclick="closeModal()" class="px-5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-lg transition-all cursor-pointer">
+        <button onclick="closeModal()" class="px-5 py-2 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
           关闭阅读
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast 提示框 -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-brand text-slate-950 font-bold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm flex items-center gap-2">
-    <i data-lucide="check-circle" class="w-4 h-4"></i>
-    <span>邮箱地址已复制到剪贴板！</span>
+  <!-- 管理员删除确认弹窗 (替代原生 prompt/confirm) -->
+  <div id="delete-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkCard border border-zinc-200 dark:border-darkBorder max-w-sm w-full rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100 font-bold text-base">
+        <i data-lucide="shield-alert" class="w-5 h-5 text-rose-500"></i>
+        <span>管理员权限验证</span>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400">请输入管理员密码以确认删除该条访客留言：</p>
+      <input 
+        type="password" 
+        id="admin-pwd-input" 
+        placeholder="输入管理员密码..." 
+        class="w-full bg-zinc-50 dark:bg-darkBg border border-zinc-200 dark:border-darkBorder rounded-xl px-3.5 py-2 text-sm text-zinc-900 dark:text-zinc-100 outline-none focus:border-brand"
+      />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg cursor-pointer">取消</button>
+        <button onclick="confirmDeleteComment()" class="px-4 py-2 text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white rounded-lg cursor-pointer">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统一优雅 Toast 提示框 -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 font-medium px-4 py-2.5 rounded-xl shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 text-xs sm:text-sm flex items-center gap-2">
+    <i data-lucide="check-circle" id="toast-icon" class="w-4 h-4 text-emerald-500"></i>
+    <span id="toast-message">操作成功</span>
   </div>
 
   <!-- 浮动返回顶部按钮 -->
-  <a href="#hero" class="fixed bottom-6 left-6 p-3 rounded-xl bg-white/90 dark:bg-darkCard/90 border border-slate-200 dark:border-darkBorder text-slate-600 dark:text-slate-400 hover:text-brand hover:border-brand transition-all shadow-lg backdrop-blur-md" title="回到顶部">
-    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  <a href="#hero" class="fixed bottom-6 left-6 p-2.5 rounded-xl bg-white/90 dark:bg-darkCard/90 border border-zinc-200 dark:border-darkBorder text-zinc-500 hover:text-brand hover:border-brand transition-all shadow-md backdrop-blur-md" title="回到顶部">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </a>
 
   <!-- 底部页脚 -->
-  <footer class="border-t border-slate-200 dark:border-darkBorder py-10 text-center text-xs text-slate-500 relative z-10 bg-white/50 dark:bg-darkBg/50 backdrop-blur-sm space-y-4">
-    <div class="flex justify-center items-center gap-6 text-slate-400 dark:text-slate-400">
-      <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="hover:text-brand hover:scale-125 transition-all duration-200">
-        <i data-lucide="github" class="w-5 h-5"></i>
+  <footer class="border-t border-zinc-200 dark:border-darkBorder py-10 text-center text-xs text-zinc-500 relative z-10 bg-white/50 dark:bg-darkBg/50 backdrop-blur-sm space-y-4">
+    <div class="flex justify-center items-center gap-6 text-zinc-400">
+      <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+        <i data-lucide="github" class="w-4 h-4"></i>
       </a>
-      <a href="mailto:2226273411@qq.com" title="Mail" class="hover:text-brand hover:scale-125 transition-all duration-200">
-        <i data-lucide="mail" class="w-5 h-5"></i>
+      <a href="mailto:2226273411@qq.com" title="Mail" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+        <i data-lucide="mail" class="w-4 h-4"></i>
       </a>
-      <a href="#guestbook" title="Guestbook" class="hover:text-brand hover:scale-125 transition-all duration-200">
-        <i data-lucide="message-square" class="w-5 h-5"></i>
+      <a href="linux-commands.html" target="_blank" title="Linux 命令手册" class="hover:text-brand transition-colors">
+        <i data-lucide="terminal" class="w-4 h-4"></i>
       </a>
-      <a href="#hero" title="Back to top" class="hover:text-brand hover:scale-125 transition-all duration-200">
-        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+      <a href="#guestbook" title="Guestbook" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+        <i data-lucide="message-square" class="w-4 h-4"></i>
       </a>
-      <a href="linux-commands.html" target="_blank" title="Linux 命令手册" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-   <i data-lucide="book-marked" class="w-5 h-5"></i>
- </a>
     </div>
-
-    <p class="font-mono text-[11px] text-slate-400">
-      Coded with <span class="text-rose-500">❤️</span> by <strong class="text-slate-700 dark:text-slate-300">Jayden Xin</strong> · © 2026 All rights reserved.
+    <p class="font-mono text-[11px] text-zinc-500">
+      Built by <strong class="text-zinc-700 dark:text-zinc-300">Jayden Xin</strong> · © 2026 All rights reserved.
     </p>
   </footer>
 
-  <!-- 逻辑脚本 -->
+  <!-- 结构化 JSON 文章库（彻底杜绝 onclick 引号与换行报错） -->
+  <script id="blog-data" type="application/json">
+  {
+    "sit-guide": {
+      "title": "服务器 SIT（系统集成测试）核心技能与实战指南",
+      "markdown": "服务器 **SIT（System Integration Test，系统集成测试）** 的核心工作是验证整机在集成状态下（硬件 + BIOS + BMC + OS + 驱动）的功能完整性、性能基准以及长期压力稳定性。\n\n## 一、 编程语言要求：Shell 与 Python 都要会吗？\n\n**结论：两个都必须会，但分工和深度要求不同。**\n\n* **Shell（必备基础，要求熟练）**：直接操作 Linux 底层命令、拉起压测工具、批量巡检、文本日志过滤（`grep` / `awk` / `sed`）及后台进程监控。需熟练掌握循环、条件判断、管道重定向及状态码（`$?`）捕获。\n* **Python（自动化进阶，掌握常用库）**：对接自动化测试框架（如 `pytest`）、解析 YAML/JSON 配置、通过 SSH / Redfish / IPMI 并发控制多台测试机并自动生成报告。重点掌握 `subprocess`、`paramiko`、`requests` 和 `re` 模块。\n\n## 二、 核心测试部件与 OS 下常用诊断压测工具\n\n| 测试模块 | 重点关注指标与异常现象 | OS 下常用诊断与压测工具 |\n| :--- | :--- | :--- |\n| **CPU** | 核心/线程数、主频与睿频、功耗墙降频（Throttle）、MCE 硬件报错 | `lscpu`、`dmidecode -t processor`、`stress-ng`、`linpack`、`turbostat`、`rasdaemon` |\n| **内存（Memory）** | 容量与插槽拓扑、运行频率/通道数、CE 与 UE ECC 错误 | `dmidecode -t memory`、`numactl --hardware`、`memtester`、`stream`、`edac-util` |\n| **硬盘与存储** | 认盘数量、PCIe 协商速率/宽度（是否降速）、SMART 健康度、IOPS 带宽 | `lsblk`、`lspci -vvv`（查 `LnkSta`）、`nvme-cli`、`smartctl`、`storcli`、**`fio`** |\n| **网卡与互联** | Link Up/Down 状态、协商速率（25G/100G/400G）、光模块温光功率 | `ethtool`（`-i` / `-m` / `-S`）、`ip link`、**`iperf3`** |\n| **GPU / PCIe 卡** | PCIe 拓扑枚举、显存与算力稳定性、温度与 ECC 计数 | `lspci -t`、`nvidia-smi`（及 `dcgmi`）、`amd-smi` |\n| **散热与电源** | 风扇调速策略（FSC）、进出风口温度、冗余电源切换与功耗 | `ipmitool sensor` / `sdr`、`sensors`（`lm-sensors`） |\n\n## 三、 BIOS 与 BMC 必备知识\n\n* **BIOS 关键设置**：UEFI/Legacy 启动模式、PXE 引导、Secure Boot 开关、超线程（HT/SMT）、虚拟化（VT-x / SR-IOV / IOMMU）、C-State/P-State 节能策略、PCIe 拆分（Bifurcation）、串口重定向（Console Redirection）以及开机自检 POST Code 排错。\n* **BMC 带外管理**：熟练使用 `ipmitool` 进行远程上下电（`chassis power cycle`）、查看系统事件日志（`sel elist`）、传感器监控以及 SOL 串口重定向；了解现代服务器常用的 **Redfish API** 与固件带外升级流程。\n\n## 四、 脚本编写核心实战场景\n\n1. **整机组合烤机脚本（Burn-in）**：并发拉起 `stress-ng`（CPU/内存）+ `fio`（全盘读写）+ `iperf3`（网卡打流）运行 12~48 小时，定时采集温度、频率与硬件错误计数。\n2. **重启压力测试（Reboot / AC / DC Cycle）**：循环重启 100~500 次，每次启动后自动比对 CPU 核数、内存容量、硬盘/网卡数量与 PCIe 协商速率，校验 `dmesg` 与 BMC SEL 是否存在新增报错。\n3. **硬件配置与固件版本自动核对**：一键收集整机各部件型号、SN 及固件版本（BIOS / BMC / NIC / NVMe FW），与 BOM 清单比对并输出自动化测试报告。\n\n> **学习路线建议**：先在 Linux 终端把上述基础查询与压测命令逐一敲熟；再用 Shell 写出硬件巡检与 Reboot 50 次循环比对脚本；最后进阶用 Python + pytest 实现多机远程自动化与报告输出。"
+    },
+    "uefi-pcddxe": {
+      "title": "服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查",
+      "markdown": "在更新 AMD 或 Intel 架构服务器 BIOS 固件时，若底层 ABL 初始化（如 `ABL General ABL Complete Completed`）通过后系统卡死在 DXE 阶段并输出如下断言：\n\n```\n[PcdDxe]: ASSERT: (GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)\n```\n\n## 核心原因分析\n\n1. **NVRAM 变量偏移冲突**：SPI Flash 中的 NVRAM 区域残留了旧版固件变量，新版本 BIOS 的 PCD 数据结构与旧变量发生偏移冲突，导致 DXE 驱动断言失败。\n2. **刷机参数未清除配置**：使用刷写工具时勾选了“保留 NVRAM（Preserve NVRAM）”导致旧参数未被擦除。\n\n## 自救与恢复方法\n\n* **整机完全断电冷重启**：执行整机完全掉电（如 OpenBMC 下的 `wedge_power.sh reset -s` 或拔掉电源线放电），短接主板 `CLR_CMOS` 跳线。\n* **强制覆盖重刷 BIOS**：通过 BMC 带外工具（如 `flashrom` 或带外升级接口）重刷完整 BIOS 镜像，刷写时务必取消勾选保留配置选项。"
+    },
+    "ubuntu-tftp": {
+      "title": "在 Ubuntu 系统规范配置与排查 TFTP 服务的要点",
+      "markdown": "TFTP（Trivial File Transfer Protocol）协议运行于 **UDP 69** 端口，对目录权限与根路径映射配置极其严苛。\n\n## 排错与配置避坑要点\n\n1. **服务参数配置**：编辑 `/etc/default/tftpd-hpa`，确保 `TFTP_OPTIONS` 包含 `--secure --create` 参数，允许客户端上传与安全访问。\n2. **切勿拼接服务端根路径**：若服务端根目录配置为 `/srv/tftp`，客户端下载文件应执行 `get test.bin`；若误写成 `get /srv/tftp/test.bin` 则会拼接成 `/srv/tftp/srv/tftp/test.bin` 并抛出 `File not found`。\n3. **目录权限与防火墙放行**：递归授予目录读写权限并放行 UDP 69 端口：\n\n```bash\nchmod -R 777 /srv/tftp\nsystemctl restart tftpd-hpa\n```"
+    }
+  }
+  </script>
+
+  <!-- 核心交互逻辑脚本 -->
   <script>
     lucide.createIcons();
 
-    const bioContent = "你好！我是 Jayden Xin。主要从事服务器底层诊断、大数据集群运维与自动化测试工具链研发。平时热衷于编写高执行效率的 Shell 自动化脚本与 Python 驱动框架，对硬件底层（PCIe / NVMe / DDR / UEFI / BMC）异常定位及自动化验证具有扎实的实践经验。";
-    const highlightKeywords = [
-      "Jayden Xin",
-      "服务器底层诊断",
-      "大数据集群运维",
-      "Shell 自动化脚本",
-      "Python 驱动框架",
-      "硬件底层",
-      "PCIe / NVMe / DDR / UEFI / BMC"
-    ];
+    // 统一优雅 Toast 提示函数 (替代所有原生 alert)
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
 
+      text.innerText = msg;
+      if (type === 'error') {
+        icon.setAttribute('data-lucide', 'alert-circle');
+        icon.className = 'w-4 h-4 text-rose-500';
+      } else {
+        icon.setAttribute('data-lucide', 'check-circle');
+        icon.className = 'w-4 h-4 text-emerald-500';
+      }
+      lucide.createIcons();
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2400);
+    }
+
+    // Markdown 文章弹窗逻辑
+    const blogDatabase = JSON.parse(document.getElementById('blog-data').textContent);
+
+    function openArticleById(id) {
+      const article = blogDatabase[id];
+      if (!article) return;
+      openMarkdownModal(article.title, article.markdown);
+    }
+
+    function openArticleCard(el) {
+      openMarkdownModal(el.getAttribute('data-title'), el.getAttribute('data-body'));
+    }
+
+    function openMarkdownModal(title, markdownText) {
+      document.getElementById('modal-title').innerText = title;
+      const bodyEl = document.getElementById('modal-body');
+      if (window.marked) {
+        bodyEl.innerHTML = marked.parse(markdownText);
+      } else {
+        bodyEl.innerText = markdownText;
+      }
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    document.getElementById('article-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDeleteModal();
+      }
+    });
+
+    // 关于我打字机动效
+    const bioContent = "你好！我是 Jayden Xin。主要从事服务器系统集成测试 (SIT)、Linux 集群运维与自动化测试工具链研发。平时专注于编写高执行效率的 Shell 自动化脚本与 Python 测试框架，对硬件底层（PCIe / NVMe / DDR / UEFI / OpenBMC）异常定位及自动化验证具有扎实的实战经验。";
+    const highlightKeywords = ["Jayden Xin", "服务器系统集成测试 (SIT)", "Linux 集群运维", "Shell 自动化脚本", "Python 测试框架", "PCIe / NVMe / DDR / UEFI / OpenBMC"];
     let bioIndex = 0;
     let hasTyped = false;
 
     function typeBioText() {
       const bioElement = document.getElementById("bio-text");
-      const cursor = document.getElementById("bio-cursor");
       if (!bioElement) return;
-
       if (bioIndex < bioContent.length) {
         bioElement.textContent += bioContent.charAt(bioIndex);
         bioIndex++;
-        setTimeout(typeBioText, 25);
+        setTimeout(typeBioText, 20);
       } else {
         let formattedHTML = bioContent;
         highlightKeywords.forEach(keyword => {
-          const regex = new RegExp(keyword, "g");
+          const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           formattedHTML = formattedHTML.replace(
-            regex, 
-            `<span class="font-bold text-cyan-600 dark:text-brand inline-block hover:-translate-y-1 transition-transform duration-200 cursor-default">${keyword}</span>`
+            new RegExp(escaped, "g"),
+            `<span class="font-semibold text-zinc-900 dark:text-zinc-100 underline decoration-brand/50 decoration-2 underline-offset-4">${keyword}</span>`
           );
         });
         bioElement.innerHTML = formattedHTML;
-
-        if (cursor) {
-          cursor.classList.remove("animate-bounce");
-          cursor.classList.add("animate-pulse");
-        }
       }
     }
 
@@ -584,24 +781,18 @@
           typeBioText();
         }
       });
-    }, { threshold: 0.3 });
-
+    }, { threshold: 0.25 });
     const whoamiSection = document.getElementById("whoami");
-    if (whoamiSection) {
-      observer.observe(whoamiSection);
-    }
+    if (whoamiSection) observer.observe(whoamiSection);
 
+    // 主题切换
     function initTheme() {
       const savedTheme = localStorage.getItem('theme');
-      const isDark = savedTheme !== 'light';
-      setTheme(isDark);
+      setTheme(savedTheme !== 'light');
     }
-
     function toggleTheme() {
-      const isCurrentlyDark = document.documentElement.classList.contains('dark');
-      setTheme(!isCurrentlyDark);
+      setTheme(!document.documentElement.classList.contains('dark'));
     }
-
     function setTheme(isDark) {
       const icon = document.getElementById('theme-icon');
       if (isDark) {
@@ -617,34 +808,14 @@
     }
     initTheme();
 
-    function openModal(title, body) {
-      document.getElementById('modal-title').innerText = title;
-      document.getElementById('modal-body').innerText = body;
-      document.getElementById('article-modal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('article-modal').classList.add('hidden');
-    }
-
-    document.getElementById('article-modal').addEventListener('click', function(e) {
-      if (e.target === this) closeModal();
-    });
-    window.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeModal();
-    });
-
     function copyEmail() {
       const email = document.getElementById('email-address').innerText;
       navigator.clipboard.writeText(email).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.remove('translate-y-20', 'opacity-0');
-        setTimeout(() => {
-          toast.classList.add('translate-y-20', 'opacity-0');
-        }, 2200);
+        showToast('邮箱地址已复制到剪贴板！');
       });
     }
 
+    // 虚拟终端交互
     const termInput = document.getElementById('terminal-input');
     const termHistory = document.getElementById('terminal-history');
     const termScreen = document.getElementById('terminal-screen');
@@ -656,35 +827,29 @@
     }
 
     const commands = {
-      'help': () => `Available commands:\r\n  <span class="text-cyan-300">whoami</span>       - Display engineer background\r\n  <span class="text-cyan-300">cat &lt;file&gt;</span>    - Read files (e.g., cat tech_focus.json)\r\n  <span class="text-cyan-300">ls</span>            - List directory files\r\n  <span class="text-cyan-300">status</span>        - Check current engineer status\r\n  <span class="text-cyan-300">contact</span>       - Display email and contact channels\r\n  <span class="text-cyan-300">date</span>          - Print system date & time\r\n  <span class="text-cyan-300">clear</span>         - Clear terminal screen\r\n  <span class="text-cyan-300">goto &lt;sec&gt;</span>     - Scroll to page section (whoami, skills, projects, blog, contact)`,
-      'whoami': () => `Jayden Xin, Age: 26, System R&D Engineer\r\nSpecialized in Server Big Data, Linux Internals, Shell & Python.`,
-      'ls': () => `<span class="text-blue-400">whoami.txt</span>   <span class="text-emerald-400">tech_focus.json</span>   <span class="text-amber-400">projects.sh</span>   skills.log   contact.md`,
-      'cat tech_focus.json': () => `{\r\n  "primary": ["Server Big Data", "Python", "Shell"],\r\n  "firmware": ["UEFI / BIOS", "BMC / IPMI", "PCIe/DDR Diagnostics"]\r\n}`,
-      'cat whoami.txt': () => `Jayden Xin - 26-year-old Systems & Big Data Engineer. Focuses on automation & hardware diagnosis.`,
-      'status': () => `<span class="text-emerald-400">● Systems Nominal: Ready for Innovation & Collaboration 🚀</span>`,
-      'contact': () => `Email: <a href="mailto:2226273411@qq.com" class="text-cyan-400 underline">2226273411@qq.com</a>\r\nGitHub: <a href="https://github.com/XpHalo" target="_blank" class="text-cyan-400 underline">github.com/XpHalo</a>`,
-      'email': () => `Primary: 2226273411@qq.com`,
-      'date': () => new Date().toString(),
-      'clear': () => 'CLEAR_SCREEN',
-      'theme': () => { toggleTheme(); return `Theme toggled successfully.`; }
+      'help': () => `Available commands:\n  <span class="text-brand">whoami</span>       - Engineer profile\n  <span class="text-brand">linux</span>        - Open Linux & SIT command cheat sheet\n  <span class="text-brand">ls</span>           - List workspace files\n  <span class="text-brand">cat &lt;file&gt;</span>   - Read file (tech_focus.json)\n  <span class="text-brand">status</span>       - System status\n  <span class="text-brand">contact</span>      - Contact info\n  <span class="text-brand">goto &lt;sec&gt;</span>   - Jump to section (whoami, skills, projects, blog, guestbook)\n  <span class="text-brand">clear</span>        - Clear terminal`,
+      'whoami': () => `Jayden Xin • 26 • Server SIT & Systems Engineer`,
+      'linux': () => { window.open('linux-commands.html', '_blank'); return `<span class="text-emerald-400">Opening linux-commands.html in new tab...</span>`; },
+      'ls': () => `<span class="text-sky-400">linux-commands.html</span>   <span class="text-emerald-400">tech_focus.json</span>   sit_runner.py   deploy.sh`,
+      'cat tech_focus.json': () => `{\n  "stack": ["Python", "Shell", "Linux Internals"],\n  "hardware": ["UEFI/BIOS", "OpenBMC", "PCIe/NVMe/DDR"]\n}`,
+      'status': () => `<span class="text-emerald-400">● Systems Nominal: Ready for Collaboration</span>`,
+      'contact': () => `Email: 2226273411@qq.com | GitHub: github.com/XpHalo`,
+      'clear': () => 'CLEAR_SCREEN'
     };
 
     termInput.addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         const fullCmd = this.value.trim();
         const cmd = fullCmd.toLowerCase();
-        
         if (fullCmd.length > 0) {
           cmdHistory.push(fullCmd);
           historyIndex = cmdHistory.length;
         }
-
         if (cmd === 'clear') {
           termHistory.innerHTML = '';
           this.value = '';
           return;
         }
-
         let output = '';
         if (cmd.startsWith('goto ')) {
           const target = cmd.replace('goto ', '').trim();
@@ -693,36 +858,29 @@
             elem.scrollIntoView({ behavior: 'smooth' });
             output = `<span class="text-emerald-400">Navigating to #${target}...</span>`;
           } else {
-            output = `<span class="text-rose-400">Section '#${target}' not found. Available: whoami, skills, projects, blog, contact</span>`;
+            output = `<span class="text-rose-400">Section '#${target}' not found.</span>`;
           }
-        } else if (cmd.startsWith('sudo')) {
-          output = `<span class="text-rose-400">Permission denied: You do not have sudo privileges in Jayden's realm!</span>`;
         } else if (cmd in commands) {
           output = typeof commands[cmd] === 'function' ? commands[cmd]() : commands[cmd];
-        } else if (cmd === '') {
-          output = '';
-        } else {
-          output = `<span class="text-rose-400">bash: ${fullCmd}: command not found.</span> Type <span class="text-cyan-300">help</span> for commands.`;
+        } else if (cmd !== '') {
+          output = `<span class="text-rose-400">bash: ${escapeHtml(fullCmd)}: command not found.</span> Type <span class="text-brand">help</span>.`;
         }
 
         const line = document.createElement('div');
         line.className = 'space-y-1';
         line.innerHTML = `
-          <div class="flex items-center gap-1.5 text-cyan-400">
+          <div class="flex items-center gap-1.5 text-brand">
             <span class="font-bold">$</span>
-            <span class="text-slate-100">${escapeHtml(fullCmd)}</span>
+            <span class="text-zinc-100">${escapeHtml(fullCmd)}</span>
           </div>
-          ${output ? `<div class="text-slate-300 text-xs sm:text-sm whitespace-pre-wrap">${output}</div>` : ''}
+          ${output ? `<div class="text-zinc-300 text-xs sm:text-[13px] whitespace-pre-wrap">${output}</div>` : ''}
         `;
         termHistory.appendChild(line);
-
         this.value = '';
         termScreen.scrollTop = termScreen.scrollHeight;
-      } else if (e.key === 'ArrowUp') {
-        if (historyIndex > 0) {
-          historyIndex--;
-          this.value = cmdHistory[historyIndex];
-        }
+      } else if (e.key === 'ArrowUp' && historyIndex > 0) {
+        historyIndex--;
+        this.value = cmdHistory[historyIndex];
         e.preventDefault();
       } else if (e.key === 'ArrowDown') {
         if (historyIndex < cmdHistory.length - 1) {
@@ -737,22 +895,19 @@
         e.preventDefault();
         const current = this.value.trim().toLowerCase();
         const match = Object.keys(commands).find(c => c.startsWith(current));
-        if (match) {
-          this.value = match;
-        }
+        if (match) this.value = match;
       }
     });
 
     function escapeHtml(text) {
-      return text.replace(/[&<>"']/g, function(m) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
-      });
+      return String(text).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[m]));
     }
   </script>
 
-  <!-- 引入 Supabase 官方客户端库 -->
+  <!-- Supabase 留言板逻辑 (无 alert/prompt) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script>
     const SUPABASE_URL = "https://ybwkmznhmlyjhcdxrgyl.supabase.co"; 
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlid2ttem5obWx5amhjZHhyZ3lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3NzAxODgsImV4cCI6MjEwOTM0NjE4OH0.2AxYivnXd2MCQDkbiiTEl5MA_fCy-XFNykRblbiFbho";
@@ -760,41 +915,32 @@
 
     const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
     let allCommentsCache = [];
+    let pendingDeleteId = null;
 
     const contentInput = document.getElementById('comment-content');
     if (contentInput) {
       contentInput.addEventListener('input', function() {
-        const left = 200 - this.value.length;
-        document.getElementById('comment-counter').innerText = `还可以输入 ${left} 字`;
+        document.getElementById('comment-counter').innerText = `还可以输入 ${200 - this.value.length} 字`;
       });
     }
 
     async function loadComments() {
       const container = document.getElementById('comments-container');
-      if (!sbClient) {
-        container.innerHTML = `<div class="text-center py-6 text-xs text-rose-400">请在代码中填写有效的 Supabase URL 和 Key。</div>`;
-        return;
-      }
-
+      if (!sbClient) return;
       try {
-        const { data, error } = await sbClient
-          .from('guestbook')
-          .select('*')
-          .order('id', { ascending: false });
-
+        const { data, error } = await sbClient.from('guestbook').select('*').order('id', { ascending: false });
         if (error) throw error;
         allCommentsCache = data || [];
         renderComments(allCommentsCache);
       } catch (err) {
-        console.error(err);
-        container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">暂时无法加载留言，请稍后再试。</div>`;
+        container.innerHTML = `<div class="text-center py-6 text-xs text-zinc-500">暂时无法加载留言，请稍后再试。</div>`;
       }
     }
 
     function renderComments(list) {
       const container = document.getElementById('comments-container');
       if (!list || list.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500 border border-dashed border-slate-200 dark:border-darkBorder rounded-2xl">暂无留言，快来成为第一个留言的人吧！</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-xs text-zinc-500 border border-dashed border-zinc-200 dark:border-darkBorder rounded-2xl">暂无留言，欢迎留下第一条交流记录。</div>`;
         return;
       }
 
@@ -803,29 +949,24 @@
           year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' 
         });
         const firstChar = escapeHtml(item.name).charAt(0).toUpperCase();
-
         return `
-          <div class="bg-white dark:bg-darkCard p-4 rounded-xl border border-slate-200 dark:border-darkBorder flex items-start gap-3.5 group hover:border-brand/40 transition-all shadow-sm">
-            <div class="w-9 h-9 rounded-full bg-cyan-950 border border-brand/30 text-cyan-400 font-bold flex items-center justify-center flex-shrink-0 text-xs">
+          <div class="bg-white dark:bg-darkCard p-4 rounded-xl border border-zinc-200 dark:border-darkBorder flex items-start gap-3.5 group hover:border-zinc-400 dark:hover:border-zinc-700 transition-all shadow-sm">
+            <div class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-brand font-bold flex items-center justify-center flex-shrink-0 text-xs">
               ${firstChar}
             </div>
             <div class="flex-grow space-y-1 overflow-hidden">
               <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(item.name)}</span>
-                <span class="text-[11px] font-mono text-slate-400">${dateStr}</span>
+                <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">${escapeHtml(item.name)}</span>
+                <span class="text-[11px] font-mono text-zinc-400">${dateStr}</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.content)}</p>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.content)}</p>
             </div>
-            <button 
-              onclick="promptDeleteComment(${item.id})" 
-              title="删除此留言" 
-              class="text-slate-400 hover:text-rose-500 p-1 rounded transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0 cursor-pointer">
+            <button onclick="openDeleteModal(${item.id})" title="删除留言" class="text-zinc-400 hover:text-rose-500 p-1 rounded transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0 cursor-pointer">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
         `;
       }).join('');
-
       lucide.createIcons();
     }
 
@@ -836,160 +977,114 @@
       const content = contentEl.value.trim();
 
       if (!name || !content) {
-        alert('请填写昵称和留言内容！');
+        showToast('请填写昵称和留言内容！', 'error');
         return;
       }
 
       try {
-        const { error } = await sbClient
-          .from('guestbook')
-          .insert([{ name: name, content: content }]);
-
+        const { error } = await sbClient.from('guestbook').insert([{ name, content }]);
         if (error) throw error;
-
         contentEl.value = '';
         authorEl.value = '';
-        alert('留言成功！');
+        document.getElementById('comment-counter').innerText = '还可以输入 200 字';
+        showToast('留言发表成功！');
         loadComments();
       } catch (err) {
-        alert('发表失败：' + err.message);
+        showToast('发表失败：' + err.message, 'error');
       }
     }
 
     function handleSearchComments() {
       const keyword = document.getElementById('comment-search').value.toLowerCase().trim();
-      if (!keyword) {
-        renderComments(allCommentsCache);
-        return;
-      }
-      const filtered = allCommentsCache.filter(item => 
-        item.name.toLowerCase().includes(keyword) || 
-        item.content.toLowerCase().includes(keyword)
-      );
-      renderComments(filtered);
+      if (!keyword) return renderComments(allCommentsCache);
+      renderComments(allCommentsCache.filter(i => i.name.toLowerCase().includes(keyword) || i.content.toLowerCase().includes(keyword)));
     }
 
-    async function promptDeleteComment(id) {
-      const pwd = prompt('此操作需要管理员权限，请输入删除密码：');
-      if (!pwd) return;
+    function openDeleteModal(id) {
+      pendingDeleteId = id;
+      const input = document.getElementById('admin-pwd-input');
+      input.value = '';
+      document.getElementById('delete-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
 
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    async function confirmDeleteComment() {
+      const pwd = document.getElementById('admin-pwd-input').value;
       if (pwd !== ADMIN_DELETE_PASSWORD) {
-        alert('密码错误，无权删除！');
+        showToast('管理员密码错误，无权删除！', 'error');
         return;
       }
-
-      if (confirm('确认删除这条留言吗？')) {
-        try {
-          const { error } = await sbClient
-            .from('guestbook')
-            .delete()
-            .eq('id', id);
-
-          if (error) throw error;
-          alert('删除成功！');
-          loadComments();
-        } catch (err) {
-          alert('删除失败：' + err.message);
-        }
+      if (!pendingDeleteId) return;
+      try {
+        const { error } = await sbClient.from('guestbook').delete().eq('id', pendingDeleteId);
+        if (error) throw error;
+        closeDeleteModal();
+        showToast('留言已删除');
+        loadComments();
+      } catch (err) {
+        showToast('删除失败：' + err.message, 'error');
       }
     }
 
-    window.addEventListener('DOMContentLoaded', loadComments);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      document.body.style.overflow = 'hidden';
-
-      setTimeout(() => {
-        const splash = document.getElementById('splash-screen');
-        if (splash) {
-          splash.style.transform = 'translateY(-100%)';
-          document.body.style.overflow = '';
-          setTimeout(() => {
-            splash.remove();
-          }, 750);
-        }
-      }, 1300);
-    });
-
+    // 低调克制的微弱天青代码雨背景
     function initMatrixRain() {
       const canvas = document.getElementById('matrix-bg');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
-      
-      const chars = '0123456789ABCDEF$#@%&*<>/\\[]{}+=0101010101010101010101010101'.split('');
-      const fontSize = 15;
+      const chars = '0123456789ABCDEF$#@<>/\\[]{}+='.split('');
+      const fontSize = 14;
       let columns = Math.floor(width / fontSize);
-      let drops = [];
-      
-      for (let x = 0; x < columns; x++) {
-        drops[x] = Math.floor(Math.random() * -50);
-      }
-      
+      let drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
+
       function draw() {
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(9, 13, 22, 0.08)';
+        ctx.fillStyle = 'rgba(9, 9, 11, 0.1)';
         ctx.fillRect(0, 0, width, height);
-        
-        ctx.font = 'bold ' + fontSize + 'px monospace';
-        
+        ctx.font = fontSize + 'px monospace';
         for (let i = 0; i < drops.length; i++) {
           const text = chars[Math.floor(Math.random() * chars.length)];
-          const x = i * fontSize;
-          const y = drops[i] * fontSize;
-          
-          if (Math.random() > 0.85) {
-            ctx.fillStyle = '#ffffff';
-            ctx.shadowColor = '#86efac';
-            ctx.shadowBlur = 10;
-          } else {
-            ctx.fillStyle = '#22c55e';
-            ctx.shadowColor = '#22c55e';
-            ctx.shadowBlur = 6;
-          }
-          
-          ctx.fillText(text, x, y);
-          
-          if (y > height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
+          ctx.fillStyle = Math.random() > 0.9 ? '#7dd3fc' : '#38bdf8';
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
           drops[i]++;
         }
       }
-      
-      let timer = setInterval(draw, 33);
-      
+      setInterval(draw, 40);
       window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         columns = Math.floor(width / fontSize);
-        drops = [];
-        for (let x = 0; x < columns; x++) drops[x] = Math.floor(Math.random() * -50);
+        drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -40));
       });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadComments();
       initMatrixRain();
     });
   </script>
 
-  <!-- 右侧屏幕固定悬浮栏 -->
-  <aside class="fixed right-6 bottom-0 z-40 hidden md:flex flex-col items-center space-y-5 text-slate-400 dark:text-slate-400">
-    <a href="https://github.com/XpHalo" target="_blank" title="GitHub Profile" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="github" class="w-5 h-5"></i>
+  <!-- 右侧固定社交悬浮栏 -->
+  <aside class="fixed right-6 bottom-0 z-40 hidden md:flex flex-col items-center space-y-5 text-zinc-500">
+    <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="hover:text-zinc-900 dark:hover:text-zinc-100 hover:-translate-y-1 transition-all">
+      <i data-lucide="github" class="w-4 h-4"></i>
     </a>
-    <a href="mailto:2226273411@qq.com" title="Send Email" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="mail" class="w-5 h-5"></i>
+    <a href="linux-commands.html" target="_blank" title="Linux 命令手册" class="hover:text-brand hover:-translate-y-1 transition-all">
+      <i data-lucide="terminal" class="w-4 h-4"></i>
     </a>
-    <a href="#guestbook" title="Leave a message" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="message-square" class="w-5 h-5"></i>
+    <a href="mailto:2226273411@qq.com" title="Email" class="hover:text-zinc-900 dark:hover:text-zinc-100 hover:-translate-y-1 transition-all">
+      <i data-lucide="mail" class="w-4 h-4"></i>
     </a>
-    <a href="#hero" onclick="focusTerminal()" title="Interactive Terminal" class="hover:text-brand hover:-translate-y-1 transition-all duration-200">
-      <i data-lucide="terminal" class="w-5 h-5"></i>
+    <a href="#guestbook" title="Guestbook" class="hover:text-zinc-900 dark:hover:text-zinc-100 hover:-translate-y-1 transition-all">
+      <i data-lucide="message-square" class="w-4 h-4"></i>
     </a>
-    <div class="w-[1.5px] h-24 bg-slate-300 dark:bg-slate-700"></div>
+    <div class="w-[1px] h-20 bg-zinc-300 dark:bg-zinc-800"></div>
   </aside>
 </body>
 </html>
