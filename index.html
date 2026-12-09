@@ -12,15 +12,14 @@
       theme: {
         extend: {
           colors: {
-            brand: '#4f46e5',      // Indigo-600 品牌主色
-            brandViolet: '#7c3aed' // Violet-600 紫罗兰渐变色
+            brand: '#4f46e5',
+            brandViolet: '#7c3aed'
           }
         }
       }
     }
   </script>
   <style>
-    /* 1. 顶部紫罗兰-靛蓝品牌渐变 + 科技圆点底纹 + 底部 V 型斜切 */
     .hero-banner-gradient {
       background: linear-gradient(135deg, #4338ca 0%, #5b21b6 48%, #3b82f6 100%);
       position: relative;
@@ -30,21 +29,15 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-
-    /* 2. 底部专业多栏页脚紫蓝渐变背景 */
     .footer-banner-gradient {
       background: linear-gradient(135deg, #3730a3 0%, #581c87 55%, #1d4ed8 100%);
     }
-
-    /* 3. 右侧立体叠层卡片阴影 */
     .showcase-card-shadow {
       box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 首次访问轻量化开场动画 */
     @keyframes splashFadeOut {
       0%, 65% { opacity: 1; transform: translateY(0); pointer-events: auto; }
       100% { opacity: 0; transform: translateY(-100%); pointer-events: none; visibility: hidden; }
@@ -53,7 +46,6 @@
       animation: splashFadeOut 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
     }
 
-    /* NEW 徽章一闪一闪动效 */
     @keyframes newBadgeFlash {
       0%, 100% {
         opacity: 1;
@@ -70,7 +62,14 @@
       animation: newBadgeFlash 1.4s ease-in-out infinite;
     }
 
-    /* Markdown 文章弹窗纯白优雅排版 */
+    @keyframes termCursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .term-cursor {
+      animation: termCursorBlink 1s infinite;
+    }
+
     .md-content h2 {
       font-size: 1.15rem;
       font-weight: 700;
@@ -115,24 +114,16 @@
       background-color: #eef2ff;
       color: #312e81;
     }
-    @keyframes termCursorBlink {
-   0%, 49% { opacity: 1; }
-   50%, 100% { opacity: 0; }
- }
- .term-cursor {
-   animation: termCursorBlink 1s infinite;
- }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col relative">
 
-  <!-- 清除旧版遗留的暗黑模式缓存，确保中间区域始终纯白清爽 -->
   <script>
     localStorage.removeItem('theme');
     document.documentElement.classList.remove('dark');
   </script>
 
-  <!-- 首次访问开场幕布 (0.85s 自动滑走) -->
+  <!-- 首次访问开场幕布 -->
   <div id="splash-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 flex flex-col items-center justify-center">
     <div class="flex flex-col items-center select-none">
       <div class="text-2xl sm:text-4xl font-mono font-bold tracking-tight text-white flex items-center gap-1.5">
@@ -161,7 +152,7 @@
     })();
   </script>
 
-  <!-- ==================== 滚动下拉时自动浮现的纯白吸顶导航栏 ==================== -->
+  <!-- 滚动下拉时自动浮现的纯白吸顶导航栏 -->
   <div id="sticky-navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transform -translate-y-full transition-transform duration-300">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
       <a href="#hero" class="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
@@ -185,10 +176,9 @@
     </div>
   </div>
 
-  <!-- ==================== 顶部紫罗兰-靛蓝品牌主视觉区（保持不变） ==================== -->
+  <!-- 顶部品牌渐变全幅主视觉区 -->
   <div class="hero-banner-gradient text-white pb-20">
     <div class="hero-pattern-overlay">
-      <!-- 顶部融合导航栏 -->
       <header class="w-full border-b border-white/10 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#hero" class="text-xl font-bold tracking-tight text-white flex items-center gap-2 group">
@@ -196,7 +186,6 @@
             <span>Jayden<span class="text-indigo-200 font-normal">.dev</span></span>
           </a>
           
-          <!-- 桌面端导航菜单 -->
           <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-indigo-100">
             <a href="#whoami" class="hover:text-white transition-colors">关于我</a>
             <a href="#skills" class="hover:text-white transition-colors">技术矩阵</a>
@@ -233,7 +222,6 @@
 
       <!-- Hero 主视觉内容 -->
       <section id="hero" class="max-w-6xl mx-auto px-6 pt-12 pb-8 flex flex-col lg:flex-row items-center justify-between gap-12">
-        <!-- 左侧文案区 -->
         <div class="lg:w-6/12 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 text-xs font-medium">
             <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
@@ -249,7 +237,6 @@
             我是 <strong>Jayden Xin</strong>，专注服务器系统集成测试 (SIT)、Linux 集群自动化运维与 Python 测试框架开发。
           </p>
 
-          <!-- 一体化快捷检索直达栏 -->
           <div class="bg-white/15 backdrop-blur-md p-2 rounded-2xl border border-white/25 max-w-lg shadow-xl">
             <form onsubmit="quickJumpLinuxSearch(event)" class="flex flex-col sm:flex-row gap-2">
               <div class="relative flex-grow">
@@ -280,7 +267,6 @@
 
         <!-- 右侧立体叠层卡片展示区 -->
         <div class="lg:w-6/12 w-full relative">
-          <!-- 背景装饰悬浮卡片 1 -->
           <div class="hidden sm:block absolute -top-6 -right-3 w-64 bg-white/95 text-slate-800 rounded-xl p-4 shadow-2xl transform rotate-3 border border-white/40 z-0 select-none">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
               <span class="text-[11px] font-bold text-indigo-600 font-mono">SIT_HEALTH_CHECK</span>
@@ -293,14 +279,13 @@
             </div>
           </div>
 
-          <!-- 背景装饰悬浮卡片 2 -->
           <div class="hidden sm:block absolute -bottom-5 -left-4 w-56 bg-indigo-950/95 text-indigo-100 rounded-xl p-3.5 shadow-2xl transform -rotate-3 border border-indigo-400/30 z-0 select-none">
             <div class="text-[10px] font-mono text-indigo-300 mb-1">OPENBMC / IPMI</div>
             <div class="text-xs font-mono text-lime-300">$ wedge_power.sh reset -s</div>
             <div class="text-[10px] text-indigo-200/80 mt-1">Cold AC Cycle Verified ✓</div>
           </div>
 
-          <!-- 前景主交互终端窗口 -->
+          <!-- 前景主交互终端窗口（块状闪烁光标在这里闪烁） -->
           <div onclick="focusTerminal()" class="relative z-10 bg-[#0f172a] rounded-2xl border border-white/20 overflow-hidden showcase-card-shadow cursor-text flex flex-col h-[365px]">
             <div class="bg-[#1e293b] px-4 py-2.5 border-b border-slate-700/80 flex items-center justify-between select-none">
               <div class="flex items-center gap-1.5">
@@ -337,31 +322,35 @@
 
               <div id="terminal-history" class="space-y-2"></div>
 
-              <div class="flex items-center gap-1.5 text-indigo-400 font-semibold pt-1 relative">
-             <span class="select-none">$</span>
-             <div class="relative flex-grow flex items-center">
-               <input 
-                 type="text" 
-                 id="terminal-input" 
-                 oninput="document.getElementById('bash-blink-cursor').style.display = this.value ? 'none' : 'inline-block'"
-                 class="w-full bg-transparent outline-none border-none text-white font-mono text-xs sm:text-[13px] p-0 m-0 focus:ring-0 font-normal caret-indigo-400" 
-                 autocomplete="off" 
-                 autocorrect="off" 
-                 autocapitalize="off" 
-                 spellcheck="false" 
-               />
-               <span id="bash-blink-cursor" class="pointer-events-none absolute left-0 inline-block w-2 h-4 bg-indigo-400 term-cursor"></span>
-             </div>
-           </div>
+              <!-- 活跃输入行（带块状闪烁光标） -->
+              <div class="flex items-center gap-1.5 text-indigo-400 font-semibold pt-1">
+                <span class="select-none">$</span>
+                <div class="relative flex-grow flex items-center">
+                  <input 
+                    type="text" 
+                    id="terminal-input" 
+                    oninput="document.getElementById('bash-blink-cursor').style.display = this.value ? 'none' : 'inline-block'"
+                    class="w-full bg-transparent outline-none border-none text-white font-mono text-xs sm:text-[13px] p-0 m-0 focus:ring-0 font-normal caret-indigo-400" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    spellcheck="false" 
+                  />
+                  <span id="bash-blink-cursor" class="pointer-events-none absolute left-0 inline-block w-2 h-4 bg-indigo-400 term-cursor"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   </div>
 
-  <!-- ==================== 中间纯白清爽内容区（全部改为纯白亮色风格） ==================== -->
+  <!-- 中间纯白清爽内容区 -->
   <main class="flex-grow bg-white w-full relative z-10">
     <div class="max-w-6xl mx-auto px-6 space-y-24 py-16">
 
-      <!-- 2. 关于我 (Who am I) -->
+      <!-- 2. 关于我 (Who am I) - 已移除多余闪烁光标 -->
       <section id="whoami" class="space-y-6">
         <div class="text-center max-w-2xl mx-auto space-y-2">
           <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 font-bold">About Engineer</span>
@@ -390,8 +379,8 @@
               <span class="px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-mono font-medium">26 岁</span>
               <span class="px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200/80 text-xs font-semibold">系统集成与研发工程师</span>
             </div>
-            <div class="relative min-h-[84px] sm:min-h-[68px]">
-              <span id="bio-cursor" class="inline-block w-1.5 h-4 bg-indigo-600 ml-1 align-middle animate-pulse"></span>
+            <div>
+              <p id="bio-text" class="text-slate-600 leading-relaxed text-sm sm:text-[15px]"></p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
               <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/70">
@@ -465,7 +454,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- 项目 1 -->
           <div onclick="openArticleCard(this)" 
                data-title="UniDiag: 服务器软硬件自动化诊断框架"
                data-body="### 项目定位
@@ -499,7 +487,6 @@
             </div>
           </div>
 
-          <!-- 项目 2 -->
           <div onclick="openArticleCard(this)" 
                data-title="自动化网络与固件部署流水线"
                data-body="### 项目定位
@@ -532,7 +519,7 @@
         </div>
       </section>
 
-      <!-- 5. 博客文章 (Blog - 一闪一闪 NEW 徽章) -->
+      <!-- 5. 博客文章 (Blog) -->
       <section id="blog" class="space-y-8 pt-10 border-t border-slate-100">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -545,7 +532,6 @@
         </div>
 
         <div class="space-y-4">
-          <!-- 文章 1 -->
           <div onclick="openArticleById('sit-guide')" 
                class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
             <div class="space-y-1.5 pr-4">
@@ -565,7 +551,6 @@
             </span>
           </div>
 
-          <!-- 文章 2 -->
           <div onclick="openArticleById('uefi-pcddxe')" 
                class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
             <div class="space-y-1.5 pr-4">
@@ -579,7 +564,6 @@
             </span>
           </div>
 
-          <!-- 文章 3 -->
           <div onclick="openArticleById('ubuntu-tftp')" 
                class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
             <div class="space-y-1.5 pr-4">
@@ -617,7 +601,6 @@
           </div>
         </div>
 
-        <!-- 提交留言卡片 -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input 
@@ -649,7 +632,6 @@
           </div>
         </div>
 
-        <!-- 留言列表展示区 -->
         <div id="comments-container" class="space-y-3 pt-2">
           <div class="text-center py-8 text-xs text-slate-400">
             <i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto mb-2 text-indigo-600"></i>
@@ -661,25 +643,11 @@
     </div>
   </main>
 
-  <!-- ==================== 底部专业多栏巨型页脚（紫蓝渐变保持不变） ==================== -->
-  <!-- 社交图标行（内嵌 GitHub 官方标准 SVG 图标） -->
-              <li class="pt-2 flex items-center gap-3 text-white">
-                <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                  </svg>
-                </a>
-                <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <i data-lucide="mail" class="w-4 h-4"></i>
-                </a>
-                <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <i data-lucide="message-square" class="w-4 h-4"></i>
-                </a>
-              </li>
+  <!-- 底部专业多栏巨型页脚 -->
+  <footer id="contact" class="footer-banner-gradient text-white relative z-10">
     <div class="hero-pattern-overlay">
       <div class="max-w-6xl mx-auto px-6 py-16 space-y-12">
         
-        <!-- 顶部行动召唤栏 -->
         <div class="text-center max-w-3xl mx-auto space-y-5">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             需要探讨服务器底层架构或自动化测试方案？
@@ -731,15 +699,18 @@
               <li><a href="javascript:void(0)" onclick="openArticleById('sit-guide')" class="hover:text-white transition-colors">SIT 集成测试指南</a></li>
               <li><a href="javascript:void(0)" onclick="openArticleById('uefi-pcddxe')" class="hover:text-white transition-colors">UEFI PcdDxe 排错</a></li>
               <li><a href="javascript:void(0)" onclick="openArticleById('ubuntu-tftp')" class="hover:text-white transition-colors">Ubuntu TFTP 配置</a></li>
+              <!-- GitHub 官方 SVG 图标 + 邮箱 + 留言板 -->
               <li class="pt-2 flex items-center gap-3 text-white">
-                <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors">
-                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                  </svg>
                 </a>
-                <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors">
-                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
                 </a>
-                <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors">
-                  <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
                 </a>
               </li>
             </ul>
@@ -772,7 +743,7 @@
           </div>
         </div>
 
-       <!-- 标准网站底部版权声明 -->
+        <!-- 标准网站底部版权声明 -->
         <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span>Copyright © 2026 Jayden Xin. All Rights Reserved.</span>
@@ -787,6 +758,8 @@
             <a href="mailto:2226273411@qq.com" class="hover:text-white transition-colors">联系支持</a>
           </div>
         </div>
+      </div>
+    </div>
   </footer>
 
   <!-- Markdown 文章阅读弹窗 Modal -->
@@ -859,7 +832,6 @@
   <script>
     lucide.createIcons();
 
-    // 滚动下拉时自动浮现纯白吸顶导航条
     window.addEventListener('scroll', () => {
       const stickyNav = document.getElementById('sticky-navbar');
       if (!stickyNav) return;
@@ -985,6 +957,7 @@
     const termInput = document.getElementById('terminal-input');
     const termHistory = document.getElementById('terminal-history');
     const termScreen = document.getElementById('terminal-screen');
+    const blinkCursor = document.getElementById('bash-blink-cursor');
     const cmdHistory = [];
     let historyIndex = -1;
 
@@ -1013,7 +986,8 @@
         }
         if (cmd === 'clear') {
           termHistory.innerHTML = '';
-          this.value = 'document.getElementById('bash-blink-cursor').style.display = 'inline-block';
+          this.value = '';
+          if (blinkCursor) blinkCursor.style.display = 'inline-block';
           return;
         }
         let output = '';
@@ -1043,10 +1017,12 @@
         `;
         termHistory.appendChild(line);
         this.value = '';
+        if (blinkCursor) blinkCursor.style.display = 'inline-block';
         termScreen.scrollTop = termScreen.scrollHeight;
       } else if (e.key === 'ArrowUp' && historyIndex > 0) {
         historyIndex--;
         this.value = cmdHistory[historyIndex];
+        if (blinkCursor) blinkCursor.style.display = this.value ? 'none' : 'inline-block';
         e.preventDefault();
       } else if (e.key === 'ArrowDown') {
         if (historyIndex < cmdHistory.length - 1) {
@@ -1056,12 +1032,16 @@
           historyIndex = cmdHistory.length;
           this.value = '';
         }
+        if (blinkCursor) blinkCursor.style.display = this.value ? 'none' : 'inline-block';
         e.preventDefault();
       } else if (e.key === 'Tab') {
         e.preventDefault();
         const current = this.value.trim().toLowerCase();
         const match = Object.keys(commands).find(c => c.startsWith(current));
-        if (match) this.value = match;
+        if (match) {
+          this.value = match;
+          if (blinkCursor) blinkCursor.style.display = 'none';
+        }
       }
     });
 
