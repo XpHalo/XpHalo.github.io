@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux 命令大全与服务器诊断手册 | Jayden.dev</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#06b6d4',
+            darkBg: '#090d16',
+            darkCard: '#111827',
+            darkBorder: '#1f2937'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-grid {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+    .dark .bg-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 font-sans selection:bg-brand selection:text-black min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkBg/85 border-b border-slate-200 dark:border-darkBorder">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 group">
+          <span class="text-brand group-hover:scale-110 transition-transform">&lt;/&gt;</span>
+          <span>Jayden<span class="text-brand">.dev</span></span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <span class="text-sm font-mono text-brand font-semibold">Linux Command CheatSheet</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-darkBorder bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:text-brand transition-all cursor-pointer" title="切换主题">
+          <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
+        </button>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-brand text-slate-700 dark:text-slate-200 rounded-xl text-xs sm:text-sm transition-all font-semibold">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>返回主页</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容区 -->
+  <main class="flex-grow max-w-6xl mx-auto px-6 py-10 space-y-8 bg-grid w-full">
+
+    <!-- 标题与搜索框 -->
+    <section class="space-y-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950/60 border border-brand/30 text-cyan-700 dark:text-brand text-xs font-mono">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          <span>Linux & Server SIT Diagnostic Reference</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Linux 常用命令与服务器底层诊断大全
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          涵盖系统管理、文本处理、网络排查以及服务器 SIT 硬件压测（CPU / 内存 / PCIe / NVMe / BMC）高频命令详解，支持实时检索与一键复制。
+        </p>
+      </div>
+
+      <!-- 搜索栏 + 统计 -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div class="relative flex-grow">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="cmd-search"
+            oninput="filterCommands()"
+            placeholder="输入命令名、参数或功能描述检索（例如：lspci、fio、awk、端口、内存、BMC）..."
+            class="w-full bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl pl-12 pr-10 py-3.5 text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-brand shadow-sm transition-all"
+          />
+          <button onclick="clearSearch()" id="clear-btn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="px-4 py-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl text-xs font-mono text-slate-500 flex items-center justify-center gap-2 flex-shrink-0">
+          <span>匹配结果:</span>
+          <strong id="result-count" class="text-brand text-sm">0</strong>
+          <span>条</span>
+        </div>
+      </div>
+
+      <!-- 分类过滤标签 -->
+      <div id="category-tabs" class="flex flex-wrap gap-2">
+        <!-- 由 JS 自动生成 -->
+      </div>
+    </section>
+
+    <!-- 命令卡片列表 -->
+    <section id="cmd-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- 由 JS 自动渲染 -->
+    </section>
+
+  </main>
+
+  <!-- Toast 复制成功提示 -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-brand text-slate-950 font-bold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4"></i>
+    <span id="toast-text">命令已复制到剪贴板！</span>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-slate-200 dark:border-darkBorder py-8 text-center text-xs text-slate-500 font-mono">
+    Coded with ❤️ by <strong class="text-slate-700 dark:text-slate-300">Jayden Xin</strong> · Linux Command Reference
+  </footer>
+
+  <script>
+    // 完整 Linux & 服务器诊断命令数据库
+    const commandDB = [
+      // === 1. 文件与目录操作 ===
+      {
+        cmd: "ls",
+        category: "文件与目录",
+        summary: "列出目录内容及文件属性",
+        detail: "查看当前或指定目录下的文件列表、权限、大小及修改时间。",
+        examples: [
+          { code: "ls -lah", desc: "显示所有文件（含隐藏文件），以 KB/MB 易读格式展示详细信息" },
+          { code: "ls -lt", desc: "按修改时间倒序排列，最新修改的文件排在最前面" }
+        ]
+      },
+      {
+        cmd: "find",
+        category: "文件与目录",
+        summary: "按名称、大小、时间或权限递归搜索文件",
+        detail: "在指定目录树下精确查找文件或目录，常配合 -exec 或 xargs 批量处理。",
+        examples: [
+          { code: "find /var/log -name '*.log' -mtime -1", desc: "查找 /var/log 下最近 24 小时内修改过的所有 .log 文件" },
+          { code: "find / -type f -size +500M 2>/dev/null", desc: "全局搜索大于 500MB 的大文件并屏蔽权限报错" }
+        ]
+      },
+      {
+        cmd: "tar / unzip",
+        category: "文件与目录",
+        summary: "归档打包与解压压缩包",
+        detail: "处理 .tar.gz、.tar.xz、.zip 等常见固件包与源码压缩包。",
+        examples: [
+          { code: "tar -zxvf package.tar.gz -C /opt/", desc: "解压 .tar.gz 压缩包到指定目录 /opt/" },
+          { code: "tar -zcvf backup.tar.gz ./dir/", desc: "将目录打包并压缩为 backup.tar.gz" },
+          { code: "unzip -o firmware.zip", desc: "强制覆盖解压 zip 文件" }
+        ]
+      },
+      {
+        cmd: "chmod / chown",
+        category: "文件与目录",
+        summary: "修改文件访问权限与所有者",
+        detail: "赋予脚本可执行权限，或修复服务目录的属主权限问题。",
+        examples: [
+          { code: "chmod +x install.sh && ./install.sh", desc: "为脚本添加执行权限并运行" },
+          { code: "chown -R root:root /srv/tftp", desc: "递归修改目录及子文件的所属用户和用户组" }
+        ]
+      },
+      {
+        cmd: "scp / rsync",
+        category: "文件与目录",
+        summary: "跨主机安全文件传输与增量同步",
+        detail: "基于 SSH 协议在本地与远程服务器之间拷贝固件镜像或测试日志。",
+        examples: [
+          { code: "scp -r root@10.204.83.92:/mnt/data/fw ./", desc: "从远程服务器递归拉取整个目录到本地" },
+          { code: "rsync -avz --progress ./logs/ root@10.204.83.92:/backup/", desc: "带进度条增量同步文件夹（支持断点续传）" }
+        ]
+      },
+
+      // === 2. 文本处理与日志分析 ===
+      {
+        cmd: "grep",
+        category: "文本与日志",
+        summary: "强大的文本模式匹配与关键字搜索工具",
+        detail: "从海量系统日志或命令输出中快速过滤出错误、警告或指定硬件信息。",
+        examples: [
+          { code: "grep -rnE 'Error|Fail|ASSERT' /var/log/", desc: "递归搜索包含 Error/Fail/ASSERT 的行并显示行号" },
+          { code: "dmesg | grep -i -C 3 'pcie'", desc: "忽略大小写搜索 pcie 关键字，并显示前后各 3 行上下文" }
+        ]
+      },
+      {
+        cmd: "awk",
+        category: "文本与日志",
+        summary: "按列切割与格式化提取结构化文本数据",
+        detail: "Shell 自动化脚本中最核心的数据提取工具，按分隔符提取指定列并支持条件运算。",
+        examples: [
+          { code: "awk '/chk_en/ {print $(NF-1)}' phydiag.log", desc: "匹配包含 chk_en 的行并提取倒数第二列（如 SNR 数值）" },
+          { code: "df -h | awk '$5+0 > 80 {print $1, $5}'", desc: "筛选磁盘使用率超过 80% 的分区并打印名称和使用率" }
+        ]
+      },
+      {
+        cmd: "sed",
+        category: "文本与日志",
+        summary: "流式文本批量替换、删除与插入",
+        detail: "无需打开编辑器，直接通过脚本批量修改配置文件或 YAML 模板中的 IP 参数。",
+        examples: [
+          { code: "sed -i 's/10.204.83.104/10.204.83.105/g' test.yaml", desc: "原地全局替换配置文件中的旧 IP 为新 IP" },
+          { code: "sed -n '10,30p' /var/log/messages", desc: "仅打印日志文件的第 10 行到第 30 行" }
+        ]
+      },
+      {
+        cmd: "tail / head / less",
+        category: "文本与日志",
+        summary: "实时追踪日志尾部或分页查看大文件",
+        detail: "监控后台自动化任务实时输出或检索数百 MB 的系统日志。",
+        examples: [
+          { code: "tail -f /var/log/syslog", desc: "实时动态刷新输出日志最新追加的内容" },
+          { code: "head -n 20 file.txt", desc: "查看文件前 20 行内容" }
+        ]
+      },
+
+      // === 3. 进程与系统监控 ===
+      {
+        cmd: "ps / pgrep / kill",
+        category: "进程与系统",
+        summary: "查看运行中进程状态并发送终止信号",
+        detail: "排查后台压测进程是否存活，或强制结束卡死的测试脚本。",
+        examples: [
+          { code: "ps -ef | grep python3", desc: "查看所有正在运行的 python3 进程及完整启动参数" },
+          { code: "kill -9 <PID>", desc: "向指定 PID 发送 SIGKILL 信号强制终止进程" }
+        ]
+      },
+      {
+        cmd: "top / htop",
+        category: "进程与系统",
+        summary: "实时动态监控 CPU、内存占用与系统负载",
+        detail: "压测期间实时观察各 CPU 核心负载（%us / %sy / %wa）及内存消耗。",
+        examples: [
+          { code: "top -H -p <PID>", desc: "查看指定进程内部所有线程的实时 CPU 占用情况" }
+        ]
+      },
+      {
+        cmd: "systemctl / journalctl",
+        category: "进程与系统",
+        summary: "管理 Systemd 系统服务与查询系统日志",
+        detail: "控制服务的启动、停止、开机自启，以及排查服务启动失败原因。",
+        examples: [
+          { code: "systemctl restart tftpd-hpa && systemctl status tftpd-hpa", desc: "重启 TFTP 服务并检查运行状态" },
+          { code: "systemctl disable --now pmlogger.service", desc: "立即停止服务并取消开机自启" },
+          { code: "journalctl -u sshd -n 50 --no-pager", desc: "查看 sshd 服务最近 50 条日志" }
+        ]
+      },
+      {
+        cmd: "dmesg",
+        category: "进程与系统",
+        summary: "打印 Linux 内核环形缓冲区启动与硬件驱动日志",
+        detail: "服务器 SIT 测试必查命令，用于捕获硬件识别异常、PCIe 降速、驱动报错及内核 Panic。",
+        examples: [
+          { code: "dmesg -T | grep -iE 'err|fail|warn|ecc|mce'", desc: "带人类可读时间戳过滤内核硬件错误与警告" },
+          { code: "dmesg -C", desc: "清空当前内核日志缓冲区（常用于重启压测前清零基线）" }
+        ]
+      },
+
+      // === 4. 网络配置与排错 ===
+      {
+        cmd: "ip addr / ip route",
+        category: "网络与互联",
+        summary: "查看与配置网卡 IP 地址、链路状态及路由表",
+        detail: "替代传统 ifconfig/route 的现代 Linux 网络配置核心工具。",
+        examples: [
+          { code: "ip -4 addr show", desc: "仅显示所有网卡的 IPv4 地址信息" },
+          { code: "ip route get 10.204.83.92", desc: "查询访问目标 IP 具体走哪张网卡和网关" }
+        ]
+      },
+      {
+        cmd: "ss / netstat",
+        category: "网络与互联",
+        summary: "查看系统监听端口与 TCP/UDP 网络连接状态",
+        detail: "排查 Web 平台端口（如 81 端口）是否正常监听或被占用。",
+        examples: [
+          { code: "ss -tlnp | grep :81", desc: "查看 81 端口的 TCP 监听地址（0.0.0.0 或 127.0.0.1）及对应进程" },
+          { code: "ss -s", desc: "汇总统计当前系统各类 Socket 连接总数" }
+        ]
+      },
+      {
+        cmd: "ethtool",
+        category: "网络与互联",
+        summary: "查询与配置高速网卡链路速率、光模块及硬件计数",
+        detail: "服务器网卡 SIT 测试核心工具，可读取网卡固件版本、光模块 DOM 温度/光功率及丢包寄存器。",
+        examples: [
+          { code: "ethtool eth0", desc: "查看网卡协商速率（如 100000Mb/s）、双工模式及 Link detected 状态" },
+          { code: "ethtool -i eth0", desc: "查看网卡驱动名称、驱动版本及网卡 Firmware 版本" },
+          { code: "ethtool -m eth0", desc: "读取光模块（QSFP28/OSFP）温度、电压与收发光功率" },
+          { code: "ethtool -S eth0 | grep -iE 'err|drop|crc'", desc: "检查网卡硬件底层错包、CRC 校验失败与丢包计数" }
+        ]
+      },
+      {
+        cmd: "iperf3",
+        category: "网络与互联",
+        summary: "高性能网络带宽吞吐量与稳定性压测工具",
+        detail: "在两台服务器之间进行 TCP/UDP 满载打流测试，验证 25G/100G/400G 网卡实际吞吐。",
+        examples: [
+          { code: "iperf3 -s -p 5201", desc: "在服务端启动 iperf3 监听进程" },
+          { code: "iperf3 -c 192.168.1.10 -P 8 -t 60", desc: "客户端开 8 线程向服务端持续打流压测 60 秒" }
+        ]
+      },
+
+      // === 5. 硬件诊断与服务器 SIT 压测 ===
+      {
+        cmd: "lspci",
+        category: "服务器 SIT 诊断",
+        summary: "枚举所有 PCIe 总线设备拓扑与链路协商速率",
+        detail: "检查 NVMe 硬盘、网卡、GPU、FPGA 是否完整识别，以及 PCIe 链路是否发生降速或降宽。",
+        examples: [
+          { code: "lspci -tv", desc: "以树状拓扑结构展示所有 PCIe 根端口与下挂设备" },
+          { code: "lspci -vvv -s 05:00.0 | grep -E 'LnkCap:|LnkSta:'", desc: "对比设备最大支持速率（LnkCap）与实际协商速率（LnkSta）" }
+        ]
+      },
+      {
+        cmd: "dmidecode",
+        category: "服务器 SIT 诊断",
+        summary: "从 SMBIOS/DMI 表读取主板、BIOS、CPU 及内存插槽硬件信息",
+        detail: "核对整机 BOM 清单、BIOS 版本号以及每根内存条的槽位、容量、频率与厂商 SN。",
+        examples: [
+          { code: "dmidecode -s bios-version", desc: "直接输出当前系统运行的 BIOS 版本号" },
+          { code: "dmidecode -t memory | grep -E 'Size:|Speed:|Locator:|Manufacturer:'", desc: "列出所有内存插槽的在位容量、运行速率与厂商信息" }
+        ]
+      },
+      {
+        cmd: "nvme / smartctl / lsblk",
+        category: "服务器 SIT 诊断",
+        summary: "NVMe/SATA 硬盘健康度（SMART）、温度与分区查看",
+        detail: "检查在位硬盘数量、固件版本、Media Error 媒体错误计数及剩余寿命。",
+        examples: [
+          { code: "nvme list", desc: "列出所有识别到的 NVMe 固态硬盘设备节点、型号、容量与固件版本" },
+          { code: "nvme smart-log /dev/nvme0", desc: "查看指定 NVMe 盘的温度、磨损度与关键错误计数" },
+          { code: "lsblk -d -o NAME,MODEL,SIZE,ROTA", desc: "精简列出所有块设备及其型号、容量与介质类型" }
+        ]
+      },
+      {
+        cmd: "fio",
+        category: "服务器 SIT 诊断",
+        summary: "企业级存储与磁盘 I/O 性能及稳定性压力测试工具",
+        detail: "服务器硬盘 SIT 验收必备工具，支持顺序读写带宽与 4K 随机 IOPS 满载烤机。",
+        examples: [
+          { code: "fio --name=randread --filename=/dev/nvme0n1 --ioengine=libaio --direct=1 --rw=randread --bs=4k --iodepth=64 --numjobs=4 --runtime=60 --group_reporting", desc: "对裸盘执行 60 秒 4K 随机读 IOPS 基准测试（注意：写测试会破坏数据）" }
+        ]
+      },
+      {
+        cmd: "stress-ng",
+        category: "服务器 SIT 诊断",
+        summary: "CPU 浮点/整数运算与内存子系统满载烤机工具",
+        detail: "用于服务器整机散热、供电功耗墙及满载稳定性（Burn-in）压力测试。",
+        examples: [
+          { code: "stress-ng --cpu 0 --vm 4 --vm-bytes 80% --timeout 3600s", desc: "拉满全部 CPU 核心并占用 80% 内存持续烤机 1 小时" }
+        ]
+      },
+      {
+        cmd: "ipmitool",
+        category: "服务器 SIT 诊断",
+        summary: "BMC 带外管理、传感器监控、SEL 日志与远程电源控制",
+        detail: "通过带内（/dev/ipmi0）或带外网络（lanplus）控制服务器上下电及读取硬件告警事件。",
+        examples: [
+          { code: "ipmitool sel elist", desc: "查看 BMC 系统事件日志（排查硬件过温、电压异常、ECC 报错的铁证）" },
+          { code: "ipmitool sensor list", desc: "读取整机所有温度、风扇转速（RPM）与电压传感器读数" },
+          { code: "ipmitool -I lanplus -H <BMC_IP> -U admin -P <密码> power cycle", desc: "远程对目标服务器执行冷重启（Power Cycle）" }
+        ]
+      }
+    ];
+
+    let activeCategory = "全部";
+
+    // 初始化主题
+    function initTheme() {
+      const saved = localStorage.getItem('theme');
+      const isDark = saved !== 'light';
+      setTheme(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(!isDark);
+    }
+
+    function setTheme(isDark) {
+      const icon = document.getElementById('theme-icon');
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        icon.setAttribute('data-lucide', 'sun');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        icon.setAttribute('data-lucide', 'moon');
+        localStorage.setItem('theme', 'light');
+      }
+      lucide.createIcons();
+    }
+
+    // 渲染分类标签
+    function renderCategories() {
+      const categories = ["全部", ...new Set(commandDB.map(item => item.category))];
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        const activeClass = isActive
+          ? "bg-brand text-slate-950 font-bold border-brand shadow-md shadow-cyan-500/20"
+          : "bg-white dark:bg-darkCard text-slate-600 dark:text-slate-300 border-slate-200 dark:border-darkBorder hover:border-brand/50";
+        return `
+          <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-xl border text-xs transition-all cursor-pointer ${activeClass}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      filterCommands();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('cmd-search');
+      input.value = '';
+      filterCommands();
+      input.focus();
+    }
+
+    // 检索并渲染命令卡片
+    function filterCommands() {
+      const query = document.getElementById('cmd-search').value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clear-btn');
+      if (query.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const filtered = commandDB.filter(item => {
+        const matchCat = activeCategory === "全部" || item.category === activeCategory;
+        if (!matchCat) return false;
+        if (!query) return true;
+
+        const inCmd = item.cmd.toLowerCase().includes(query);
+        const inSummary = item.summary.toLowerCase().includes(query);
+        const inDetail = item.detail.toLowerCase().includes(query);
+        const inExamples = item.examples.some(ex =>
+          ex.code.toLowerCase().includes(query) || ex.desc.toLowerCase().includes(query)
+        );
+        return inCmd || inSummary || inDetail || inExamples;
+      });
+
+      document.getElementById('result-count').innerText = filtered.length;
+      const grid = document.getElementById('cmd-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-white dark:bg-darkCard rounded-2xl border border-dashed border-slate-300 dark:border-darkBorder space-y-2">
+            <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto"></i>
+            <p class="text-sm text-slate-500">未找到与 "<span class="text-brand font-bold">${escapeHtml(query)}</span>" 匹配的命令，请尝试更换关键词。</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/50 p-6 flex flex-col justify-between space-y-4 shadow-sm transition-all">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-lg sm:text-xl font-mono font-extrabold text-brand">${escapeHtml(item.cmd)}</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">
+                ${escapeHtml(item.category)}
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(item.summary)}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(item.detail)}</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">常用示例 (点击右侧图标复制)</div>
+            ${item.examples.map(ex => `
+              <div class="bg-slate-50 dark:bg-[#080d16] rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <code class="text-xs font-mono text-cyan-700 dark:text-cyan-300 break-all select-all">${escapeHtml(ex.code)}</code>
+                  <button onclick="copyCmd(this)" data-cmd="${escapeAttr(ex.code)}" title="复制命令" class="p-1.5 rounded-lg text-slate-400 hover:text-brand hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors flex-shrink-0 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(ex.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function copyCmd(btn) {
+      const code = btn.getAttribute('data-cmd');
+      navigator.clipboard.writeText(code).then(() => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').innerText = `已复制: ${code.slice(0, 32)}${code.length > 32 ? '...' : ''}`;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    initTheme();
+    renderCategories();
+    filterCommands();
+  </script>
+</body>
+</html>
