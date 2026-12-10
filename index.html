@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jayden Xin | Systems Engineer & Full-stack Developer</title>
+  <!-- 浏览器标签页专属 JX 图标 (Favicon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%234F46E5'/><path d='M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9' stroke='%23A3E635' stroke-width='3.5' stroke-linecap='round'/><path d='M21 13L30 27M30 13L21 27' stroke='white' stroke-width='3.5' stroke-linecap='round'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -20,9 +22,11 @@
     }
   </script>
   <style>
+    /* 修复点击导航栏跳转时标题被遮挡的问题 */
     html {
-      scroll-padding-top: 84px; /* 为顶部 56px 吸顶导航栏预留 28px 呼吸留白 */
+      scroll-padding-top: 84px;
     }
+
     .hero-banner-gradient {
       background: linear-gradient(135deg, #4338ca 0%, #5b21b6 48%, #3b82f6 100%);
       position: relative;
@@ -155,12 +159,17 @@
     })();
   </script>
 
-  <!-- 滚动下拉时自动浮现的纯白吸顶导航栏 -->
+  <!-- 滚动下拉时自动浮现的纯白吸顶导航栏 (已内置专属 JX 矢量 Logo) -->
   <div id="sticky-navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transform -translate-y-full transition-transform duration-300">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#hero" class="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 font-mono text-xs font-bold">&lt;/&gt;</span> 
-        <span>Jayden<span class="text-slate-400 font-normal">.dev</span></span>
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <svg class="w-8 h-8 rounded-lg shadow-sm group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#4F46E5"/>
+          <path d="M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+          <path d="M21 13L30 27M30 13L21 27" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="31" cy="10" r="2" fill="#A3E635"/>
+        </svg>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">Jayden<span class="text-indigo-600">.dev</span></span>
       </a>
       <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600">
         <a href="#whoami" class="hover:text-indigo-600 transition-colors">关于我</a>
@@ -184,9 +193,19 @@
     <div class="hero-pattern-overlay">
       <header class="w-full border-b border-white/10 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#hero" class="text-xl font-bold tracking-tight text-white flex items-center gap-2 group">
-            <span class="px-2 py-0.5 rounded-lg bg-white/15 text-white font-mono text-sm group-hover:bg-white/25 transition-colors">&lt;/&gt;</span> 
-            <span>Jayden<span class="text-indigo-200 font-normal">.dev</span></span>
+          <!-- 左上角专属 JX 定制矢量 Logo -->
+          <a href="#hero" class="flex items-center gap-2.5 group">
+            <svg class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="white" fill-opacity="0.16"/>
+              <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="white" stroke-opacity="0.35" stroke-width="1.5"/>
+              <path d="M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+              <path d="M21 13L30 27M30 13L21 27" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="31" cy="10" r="2" fill="#A3E635"/>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="text-lg font-extrabold tracking-tight text-white">Jayden<span class="text-lime-300">.dev</span></span>
+              <span class="text-[9px] font-mono text-indigo-200 tracking-widest uppercase mt-0.5">Systems & SIT</span>
+            </div>
           </a>
           
           <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-indigo-100">
@@ -288,7 +307,7 @@
             <div class="text-[10px] text-indigo-200/80 mt-1">Cold AC Cycle Verified ✓</div>
           </div>
 
-          <!-- 前景主交互终端窗口（块状闪烁光标在这里闪烁） -->
+          <!-- 前景主交互终端窗口 -->
           <div onclick="focusTerminal()" class="relative z-10 bg-[#0f172a] rounded-2xl border border-white/20 overflow-hidden showcase-card-shadow cursor-text flex flex-col h-[365px]">
             <div class="bg-[#1e293b] px-4 py-2.5 border-b border-slate-700/80 flex items-center justify-between select-none">
               <div class="flex items-center gap-1.5">
@@ -353,7 +372,7 @@
   <main class="flex-grow bg-white w-full relative z-10">
     <div class="max-w-6xl mx-auto px-6 space-y-24 py-16">
 
-      <!-- 2. 关于我 (Who am I) - 已移除多余闪烁光标 -->
+      <!-- 2. 关于我 (Who am I) -->
       <section id="whoami" class="space-y-6">
         <div class="text-center max-w-2xl mx-auto space-y-2">
           <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 font-bold">About Engineer</span>
