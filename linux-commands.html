@@ -1,121 +1,188 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth dark">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Linux 命令大全与服务器诊断手册 | Jayden.dev</title>
+  <!-- 浏览器标签页专属 JX 图标 (Favicon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%234F46E5'/><path d='M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9' stroke='%23A3E635' stroke-width='3.5' stroke-linecap='round'/><path d='M21 13L30 27M30 13L21 27' stroke='white' stroke-width='3.5' stroke-linecap='round'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-          brand: '#0ea5e9',
-          darkBg: '#0f172a',
-          darkCard: '#162033',
-          darkBorder: '#26334d'
-            }
+            brand: '#4f46e5',
+            brandViolet: '#7c3aed'
           }
         }
       }
     }
   </script>
-  
+  <style>
+    .hero-banner-gradient {
+      background: linear-gradient(135deg, #4338ca 0%, #5b21b6 48%, #3b82f6 100%);
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+    }
+    .hero-pattern-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .footer-banner-gradient {
+      background: linear-gradient(135deg, #3730a3 0%, #581c87 55%, #1d4ed8 100%);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 font-sans selection:bg-brand selection:text-black min-h-screen flex flex-col transition-colors duration-300">
+<body class="bg-white text-slate-800 font-sans selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col relative">
 
-  <!-- 顶部导航栏 -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-darkBg/85 border-b border-slate-200 dark:border-darkBorder">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-4">
-        <a href="index.html" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 group">
-          <span class="text-brand group-hover:scale-110 transition-transform">&lt;/&gt;</span>
-          <span>Jayden<span class="text-brand">.dev</span></span>
-        </a>
-        <span class="text-slate-300 dark:text-slate-700">/</span>
-        <span class="text-sm font-mono text-brand font-semibold">Linux Command CheatSheet</span>
-      </div>
+  <!-- 清除旧版遗留的暗黑缓存 -->
+  <script>
+    localStorage.removeItem('theme');
+    document.documentElement.classList.remove('dark');
+  </script>
 
-      <div class="flex items-center gap-3">
-        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-darkBorder bg-slate-100 dark:bg-darkCard text-slate-700 dark:text-slate-300 hover:text-brand transition-all cursor-pointer" title="切换主题">
-          <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
-        </button>
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-brand text-slate-700 dark:text-slate-200 rounded-xl text-xs sm:text-sm transition-all font-semibold">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span>返回主页</span>
-        </a>
-      </div>
+  <!-- ==================== 顶部品牌渐变横幅（与主站完全统一） ==================== -->
+  <div class="hero-banner-gradient text-white pb-16">
+    <div class="hero-pattern-overlay">
+      <header class="w-full border-b border-white/10 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <!-- 左上角专属 JX 定制矢量 Logo -->
+          <div class="flex items-center gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+              <svg class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="10" fill="white" fill-opacity="0.16"/>
+                <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="white" stroke-opacity="0.35" stroke-width="1.5"/>
+                <path d="M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+                <path d="M21 13L30 27M30 13L21 27" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="31" cy="10" r="2" fill="#A3E635"/>
+              </svg>
+              <div class="flex flex-col leading-none">
+                <span class="text-lg font-extrabold tracking-tight text-white">Jayden<span class="text-lime-300">.dev</span></span>
+                <span class="text-[9px] font-mono text-indigo-200 tracking-widest uppercase mt-0.5">Systems & SIT</span>
+              </div>
+            </a>
+            <span class="hidden sm:inline text-white/30">/</span>
+            <span class="hidden sm:inline text-xs font-mono text-indigo-100 bg-white/15 px-2.5 py-1 rounded-md">Linux Command CheatSheet</span>
+          </div>
+
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-indigo-900 hover:bg-indigo-50 rounded-lg text-xs sm:text-sm transition-all font-bold shadow-md">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>返回主页</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- 顶部标题与一体化搜索框 -->
+      <section class="max-w-6xl mx-auto px-6 pt-10 pb-6 space-y-6">
+        <div class="max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 text-xs font-mono">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-lime-300"></i>
+            <span>Linux & Server SIT Diagnostic Reference</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Linux 常用命令与服务器底层诊断大全
+          </h1>
+          <p class="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
+            涵盖系统管理、文本日志过滤、网络排错以及服务器 SIT 硬件压测（CPU / 内存 / PCIe / NVMe / BMC）高频命令详解，支持实时检索与一键复制。
+          </p>
+        </div>
+
+        <!-- 玻璃拟态搜索容器 -->
+        <div class="bg-white/15 backdrop-blur-md p-2 rounded-2xl border border-white/25 max-w-3xl shadow-xl flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+          <div class="relative flex-grow">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="cmd-search"
+              oninput="filterCommands()"
+              placeholder="输入命令名、参数或功能描述检索（例如：lspci、fio、awk、端口、内存、BMC）..."
+              class="w-full bg-white text-slate-800 placeholder-slate-400 rounded-xl pl-10 pr-10 py-3 text-sm outline-none font-medium"
+            />
+            <button onclick="clearSearch()" id="clear-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="px-4 py-3 bg-indigo-950/75 text-white rounded-xl text-xs font-mono flex items-center justify-center gap-1.5 flex-shrink-0">
+            <span>匹配结果:</span>
+            <strong id="result-count" class="text-lime-300 text-sm">0</strong>
+            <span>条</span>
+          </div>
+        </div>
+      </section>
     </div>
-  </header>
+  </div>
 
-  <!-- 主体内容区 -->
-  <main class="flex-grow max-w-6xl mx-auto px-6 py-10 space-y-8 bg-grid w-full">
-
-    <!-- 标题与搜索框 -->
-    <section class="space-y-6">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950/60 border border-brand/30 text-cyan-700 dark:text-brand text-xs font-mono">
-          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-          <span>Linux & Server SIT Diagnostic Reference</span>
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-          Linux 常用命令与服务器底层诊断大全
-        </h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400">
-          涵盖系统管理、文本处理、网络排查以及服务器 SIT 硬件压测（CPU / 内存 / PCIe / NVMe / BMC）高频命令详解，支持实时检索与一键复制。
-        </p>
-      </div>
-
-      <!-- 搜索栏 + 统计 -->
-      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-        <div class="relative flex-grow">
-          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-          <input
-            type="text"
-            id="cmd-search"
-            oninput="filterCommands()"
-            placeholder="输入命令名、参数或功能描述检索（例如：lspci、fio、awk、端口、内存、BMC）..."
-            class="w-full bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl pl-12 pr-10 py-3.5 text-sm text-slate-900 dark:text-slate-100 outline-none focus:border-brand shadow-sm transition-all"
-          />
-          <button onclick="clearSearch()" id="clear-btn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer">
-            <i data-lucide="x-circle" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <div class="px-4 py-3 bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl text-xs font-mono text-slate-500 flex items-center justify-center gap-2 flex-shrink-0">
-          <span>匹配结果:</span>
-          <strong id="result-count" class="text-brand text-sm">0</strong>
-          <span>条</span>
-        </div>
-      </div>
-
+  <!-- ==================== 中间纯白清爽内容区 ==================== -->
+  <main class="flex-grow bg-white w-full relative z-10">
+    <div class="max-w-6xl mx-auto px-6 py-12 space-y-8">
+      
       <!-- 分类过滤标签 -->
-      <div id="category-tabs" class="flex flex-wrap gap-2">
-        <!-- 由 JS 自动生成 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div id="category-tabs" class="flex flex-wrap gap-2">
+          <!-- 由 JS 自动生成 -->
+        </div>
+        <span class="text-xs text-slate-400 font-mono">点击命令右侧图标即可一键复制</span>
       </div>
-    </section>
 
-    <!-- 命令卡片列表 -->
-    <section id="cmd-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- 由 JS 自动渲染 -->
-    </section>
+      <!-- 命令卡片列表 -->
+      <section id="cmd-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 由 JS 自动渲染 -->
+      </section>
 
+    </div>
   </main>
 
   <!-- Toast 复制成功提示 -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-brand text-slate-950 font-bold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm flex items-center gap-2">
-    <i data-lucide="check-circle" class="w-4 h-4"></i>
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white border border-slate-700 font-medium px-4 py-2.5 rounded-xl shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 text-xs sm:text-sm flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-lime-400"></i>
     <span id="toast-text">命令已复制到剪贴板！</span>
   </div>
 
-  <!-- 页脚 -->
-  <footer class="border-t border-slate-200 dark:border-darkBorder py-8 text-center text-xs text-slate-500 font-mono">
-    Coded with ❤️ by <strong class="text-slate-700 dark:text-slate-300">Jayden Xin</strong> · Linux Command Reference
+  <!-- 浮动返回顶部按钮 -->
+  <a href="#" class="fixed bottom-6 left-6 p-2.5 rounded-xl bg-white/95 border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-500 transition-all shadow-md backdrop-blur-md z-40" title="回到顶部">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </a>
+
+  <!-- ==================== 底部品牌渐变页脚（与主站统一） ==================== -->
+  <footer class="footer-banner-gradient text-white relative z-10 mt-10">
+    <div class="hero-pattern-overlay">
+      <div class="max-w-6xl mx-auto px-6 py-10 space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-8 h-8 rounded-lg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="10" fill="white" fill-opacity="0.16"/>
+              <path d="M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9" stroke="#A3E635" stroke-width="3" stroke-linecap="round"/>
+              <path d="M21 13L30 27M30 13L21 27" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="font-bold text-white text-sm">Jayden.dev · Linux & SIT 命令手册</div>
+              <div class="text-xs text-indigo-200/80">服务器硬件底层诊断与系统运维随身速查库</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-2 rounded-lg bg-white/15 hover:bg-white/25 text-white transition-colors inline-flex items-center justify-center">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+            <a href="index.html" class="px-4 py-2 bg-white text-indigo-900 hover:bg-indigo-50 rounded-lg text-xs font-bold transition-all shadow-sm">
+              返回个人主页
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80">
+          <span>Copyright © 2026 Jayden Xin. All Rights Reserved.</span>
+          <a href="https://www.jaydenxin.com" class="hover:text-white transition-colors">www.Jaydenxin.com</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // 完整 Linux & 服务器诊断命令数据库
     const commandDB = [
       // === 1. 文件与目录操作 ===
       {
@@ -363,43 +430,16 @@
 
     let activeCategory = "全部";
 
-    // 初始化主题
-    function initTheme() {
-      const saved = localStorage.getItem('theme');
-      const isDark = saved !== 'light';
-      setTheme(isDark);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.contains('dark');
-      setTheme(!isDark);
-    }
-
-    function setTheme(isDark) {
-      const icon = document.getElementById('theme-icon');
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-        icon.setAttribute('data-lucide', 'sun');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        icon.setAttribute('data-lucide', 'moon');
-        localStorage.setItem('theme', 'light');
-      }
-      lucide.createIcons();
-    }
-
-    // 渲染分类标签
     function renderCategories() {
       const categories = ["全部", ...new Set(commandDB.map(item => item.category))];
       const container = document.getElementById('category-tabs');
       container.innerHTML = categories.map(cat => {
         const isActive = cat === activeCategory;
         const activeClass = isActive
-          ? "bg-brand text-slate-950 font-bold border-brand shadow-md shadow-cyan-500/20"
-          : "bg-white dark:bg-darkCard text-slate-600 dark:text-slate-300 border-slate-200 dark:border-darkBorder hover:border-brand/50";
+          ? "bg-indigo-600 text-white font-bold border-indigo-600 shadow-sm"
+          : "bg-white text-slate-600 border-slate-200 hover:border-indigo-400 hover:text-indigo-600";
         return `
-          <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-xl border text-xs transition-all cursor-pointer ${activeClass}">
+          <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-full border text-xs transition-all cursor-pointer ${activeClass}">
             ${cat}
           </button>
         `;
@@ -419,7 +459,6 @@
       input.focus();
     }
 
-    // 检索并渲染命令卡片
     function filterCommands() {
       const query = document.getElementById('cmd-search').value.toLowerCase().trim();
       const clearBtn = document.getElementById('clear-btn');
@@ -448,9 +487,9 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full text-center py-16 bg-white dark:bg-darkCard rounded-2xl border border-dashed border-slate-300 dark:border-darkBorder space-y-2">
+          <div class="col-span-full text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-2">
             <i data-lucide="search-x" class="w-8 h-8 text-slate-400 mx-auto"></i>
-            <p class="text-sm text-slate-500">未找到与 "<span class="text-brand font-bold">${escapeHtml(query)}</span>" 匹配的命令，请尝试更换关键词。</p>
+            <p class="text-sm text-slate-500">未找到与 "<span class="text-indigo-600 font-bold">${escapeHtml(query)}</span>" 匹配的命令，请尝试更换关键词。</p>
           </div>
         `;
         lucide.createIcons();
@@ -458,29 +497,29 @@
       }
 
       grid.innerHTML = filtered.map(item => `
-        <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-darkBorder hover:border-brand/50 p-6 flex flex-col justify-between space-y-4 shadow-sm transition-all">
+        <div class="bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-xl p-6 flex flex-col justify-between space-y-4 transition-all">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="text-lg sm:text-xl font-mono font-extrabold text-brand">${escapeHtml(item.cmd)}</h2>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">
+              <h2 class="text-lg sm:text-xl font-mono font-extrabold text-indigo-600">${escapeHtml(item.cmd)}</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 text-[11px] font-semibold">
                 ${escapeHtml(item.category)}
               </span>
             </div>
-            <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(item.summary)}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(item.detail)}</p>
+            <p class="text-sm font-bold text-slate-900">${escapeHtml(item.summary)}</p>
+            <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(item.detail)}</p>
           </div>
 
-          <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">常用示例 (点击右侧图标复制)</div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">常用示例</div>
             ${item.examples.map(ex => `
-              <div class="bg-slate-50 dark:bg-[#080d16] rounded-xl p-3 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <code class="text-xs font-mono text-cyan-700 dark:text-cyan-300 break-all select-all">${escapeHtml(ex.code)}</code>
-                  <button onclick="copyCmd(this)" data-cmd="${escapeAttr(ex.code)}" title="复制命令" class="p-1.5 rounded-lg text-slate-400 hover:text-brand hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors flex-shrink-0 cursor-pointer">
+                  <code class="text-xs font-mono text-indigo-700 font-semibold break-all select-all">${escapeHtml(ex.code)}</code>
+                  <button onclick="copyCmd(this)" data-cmd="${escapeAttr(ex.code)}" title="复制命令" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors flex-shrink-0 cursor-pointer">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(ex.desc)}</p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(ex.desc)}</p>
               </div>
             `).join('')}
           </div>
@@ -490,14 +529,16 @@
       lucide.createIcons();
     }
 
+    let toastTimer = null;
     function copyCmd(btn) {
       const code = btn.getAttribute('data-cmd');
       navigator.clipboard.writeText(code).then(() => {
         const toast = document.getElementById('toast');
         document.getElementById('toast-text').innerText = `已复制: ${code.slice(0, 32)}${code.length > 32 ? '...' : ''}`;
-        toast.classList.remove('translate-y-20', 'opacity-0');
-        setTimeout(() => {
-          toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
         }, 2000);
       });
     }
@@ -512,9 +553,9 @@
       return String(str).replace(/"/g, '&quot;');
     }
 
-    initTheme();
     renderCategories();
     filterCommands();
+
     // 支持从主页快捷搜索框带参数 ?q= 自动检索
     const urlQuery = new URLSearchParams(window.location.search).get('q');
     if (urlQuery) {
@@ -522,6 +563,5 @@
       filterCommands();
     }
   </script>
-  
 </body>
 </html>
