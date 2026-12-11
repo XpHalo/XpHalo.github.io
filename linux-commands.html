@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linux 命令大全与服务器诊断手册 | Jayden.dev</title>
-  <!-- 浏览器标签页专属 JX 图标 (Favicon) -->
+  <title>Linux 全量命令大全与服务器诊断手册 | Jayden.dev</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%234F46E5'/><path d='M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9' stroke='%23A3E635' stroke-width='3.5' stroke-linecap='round'/><path d='M21 13L30 27M30 13L21 27' stroke='white' stroke-width='3.5' stroke-linecap='round'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -37,18 +36,16 @@
 </head>
 <body class="bg-white text-slate-800 font-sans selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col relative">
 
-  <!-- 清除旧版遗留的暗黑缓存 -->
   <script>
     localStorage.removeItem('theme');
     document.documentElement.classList.remove('dark');
   </script>
 
-  <!-- ==================== 顶部品牌渐变横幅（与主站完全统一） ==================== -->
+  <!-- 顶部品牌渐变横幅 -->
   <div class="hero-banner-gradient text-white pb-16">
     <div class="hero-pattern-overlay">
       <header class="w-full border-b border-white/10 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <!-- 左上角专属 JX 定制矢量 Logo -->
           <div class="flex items-center gap-3">
             <a href="index.html" class="flex items-center gap-2.5 group">
               <svg class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -64,7 +61,7 @@
               </div>
             </a>
             <span class="hidden sm:inline text-white/30">/</span>
-            <span class="hidden sm:inline text-xs font-mono text-indigo-100 bg-white/15 px-2.5 py-1 rounded-md">Linux Command CheatSheet</span>
+            <span class="hidden sm:inline text-xs font-mono text-indigo-100 bg-white/15 px-2.5 py-1 rounded-md">Linux Full Reference</span>
           </div>
 
           <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-indigo-900 hover:bg-indigo-50 rounded-lg text-xs sm:text-sm transition-all font-bold shadow-md">
@@ -79,17 +76,16 @@
         <div class="max-w-3xl space-y-3">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-indigo-100 text-xs font-mono">
             <i data-lucide="terminal" class="w-3.5 h-3.5 text-lime-300"></i>
-            <span>Linux & Server SIT Diagnostic Reference</span>
+            <span>Complete Linux CLI & Server SIT Diagnostic Manual</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Linux 常用命令与服务器底层诊断大全
+            Linux 全量命令大全与服务器诊断手册
           </h1>
           <p class="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
-            涵盖系统管理、文本日志过滤、网络排错以及服务器 SIT 硬件压测（CPU / 内存 / PCIe / NVMe / BMC）高频命令详解，支持实时检索与一键复制。
+            收录 8 大分类、60+ 核心指令（涵盖文件权限、三剑客、进程监控、磁盘分区、网络抓包、SSH 密钥及服务器 SIT 硬件压测），支持实时检索与一键复制。
           </p>
         </div>
 
-        <!-- 玻璃拟态搜索容器 -->
         <div class="bg-white/15 backdrop-blur-md p-2 rounded-2xl border border-white/25 max-w-3xl shadow-xl flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
           <div class="relative flex-grow">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -97,7 +93,7 @@
               type="text"
               id="cmd-search"
               oninput="filterCommands()"
-              placeholder="输入命令名、参数或功能描述检索（例如：lspci、fio、awk、端口、内存、BMC）..."
+              placeholder="输入命令名、参数或功能检索（如：awk、tcpdump、fio、chmod、进程、端口）..."
               class="w-full bg-white text-slate-800 placeholder-slate-400 rounded-xl pl-10 pr-10 py-3 text-sm outline-none font-medium"
             />
             <button onclick="clearSearch()" id="clear-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
@@ -105,16 +101,16 @@
             </button>
           </div>
           <div class="px-4 py-3 bg-indigo-950/75 text-white rounded-xl text-xs font-mono flex items-center justify-center gap-1.5 flex-shrink-0">
-            <span>匹配结果:</span>
+            <span>匹配命令:</span>
             <strong id="result-count" class="text-lime-300 text-sm">0</strong>
-            <span>条</span>
+            <span>组</span>
           </div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- ==================== 中间纯白清爽内容区 ==================== -->
+  <!-- 中间纯白清爽内容区 -->
   <main class="flex-grow bg-white w-full relative z-10">
     <div class="max-w-6xl mx-auto px-6 py-12 space-y-8">
       
@@ -123,7 +119,7 @@
         <div id="category-tabs" class="flex flex-wrap gap-2">
           <!-- 由 JS 自动生成 -->
         </div>
-        <span class="text-xs text-slate-400 font-mono">点击命令右侧图标即可一键复制</span>
+        <span class="text-xs text-slate-400 font-mono flex-shrink-0">点击命令右侧图标一键复制</span>
       </div>
 
       <!-- 命令卡片列表 -->
@@ -145,7 +141,7 @@
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </a>
 
-  <!-- ==================== 底部品牌渐变页脚（与主站统一） ==================== -->
+  <!-- 底部品牌渐变页脚 -->
   <footer class="footer-banner-gradient text-white relative z-10 mt-10">
     <div class="hero-pattern-overlay">
       <div class="max-w-6xl mx-auto px-6 py-10 space-y-6">
@@ -157,7 +153,7 @@
               <path d="M21 13L30 27M30 13L21 27" stroke="white" stroke-width="3" stroke-linecap="round"/>
             </svg>
             <div>
-              <div class="font-bold text-white text-sm">Jayden.dev · Linux & SIT 命令手册</div>
+              <div class="font-bold text-white text-sm">Jayden.dev · Linux 全量命令与 SIT 手册</div>
               <div class="text-xs text-indigo-200/80">服务器硬件底层诊断与系统运维随身速查库</div>
             </div>
           </div>
@@ -183,174 +179,375 @@
   </footer>
 
   <script>
+    // 全量 Linux 命令与服务器 SIT 诊断数据库（8 大分类）
     const commandDB = [
-      // === 1. 文件与目录操作 ===
+      // ==================== 1. 文件与目录管理 ====================
       {
         cmd: "ls",
         category: "文件与目录",
-        summary: "列出目录内容及文件属性",
-        detail: "查看当前或指定目录下的文件列表、权限、大小及修改时间。",
+        summary: "列出目录内容及文件详细属性",
+        detail: "查看当前或指定目录下的文件列表、权限位、硬链接数、属主、大小及修改时间。",
         examples: [
-          { code: "ls -lah", desc: "显示所有文件（含隐藏文件），以 KB/MB 易读格式展示详细信息" },
-          { code: "ls -lt", desc: "按修改时间倒序排列，最新修改的文件排在最前面" }
+          { code: "ls -lah", desc: "显示所有文件（含以 . 开头的隐藏文件），以 KB/MB/GB 易读格式展示" },
+          { code: "ls -lt --time-style=long-iso", desc: "按修改时间倒序排列，并以标准 ISO 时间格式显示" },
+          { code: "ls -d */", desc: "仅列出当前目录下的子文件夹" }
+        ]
+      },
+      {
+        cmd: "cd / pwd",
+        category: "文件与目录",
+        summary: "切换工作目录与打印当前绝对路径",
+        detail: "在目录树之间快速跳转，支持返回上一次目录或主目录。",
+        examples: [
+          { code: "cd -", desc: "快速切换回上一次所在的工作目录" },
+          { code: "pwd -P", desc: "显示解析软链接后的真实物理绝对路径" }
+        ]
+      },
+      {
+        cmd: "cp / mv / rm",
+        category: "文件与目录",
+        summary: "复制、移动（重命名）与删除文件或目录",
+        detail: "日常文件操作三剑客，批量操作建议加 -v 显示进度或 -i 防止误删。",
+        examples: [
+          { code: "cp -rp /opt/diag /backup/diag_$(date +%F)", desc: "递归复制目录并保留原有权限与时间戳（带日期后缀）" },
+          { code: "mv old_name.sh new_name.sh", desc: "移动文件或原地重命名" },
+          { code: "rm -rf ./tmp_logs/*", desc: "强制递归清空指定目录下的所有临时文件（慎用）" }
+        ]
+      },
+      {
+        cmd: "mkdir / touch / ln",
+        category: "文件与目录",
+        summary: "创建多级目录、空文件及软硬链接",
+        detail: "构建测试输出目录结构，或为库文件/工具创建符号链接（软链接）。",
+        examples: [
+          { code: "mkdir -p /var/log/sit/{cpu,mem,nvme,nic}", desc: "一次性递归创建多层嵌套测试日志目录" },
+          { code: "ln -s /usr/local/python3/bin/python3 /usr/bin/python3", desc: "创建符号链接（软链接），常用于指定默认程序版本" }
         ]
       },
       {
         cmd: "find",
         category: "文件与目录",
         summary: "按名称、大小、时间或权限递归搜索文件",
-        detail: "在指定目录树下精确查找文件或目录，常配合 -exec 或 xargs 批量处理。",
+        detail: "在指定目录树下精确查找文件，常配合 -exec 或 xargs 批量执行删除或替换。",
         examples: [
           { code: "find /var/log -name '*.log' -mtime -1", desc: "查找 /var/log 下最近 24 小时内修改过的所有 .log 文件" },
-          { code: "find / -type f -size +500M 2>/dev/null", desc: "全局搜索大于 500MB 的大文件并屏蔽权限报错" }
+          { code: "find / -type f -size +500M 2>/dev/null", desc: "全局搜索大于 500MB 的大文件并屏蔽权限拒绝报错" },
+          { code: "find ./ -name '*.sh' -exec chmod +x {} +", desc: "批量找到所有 .sh 脚本并赋予可执行权限" }
         ]
       },
       {
-        cmd: "tar / unzip",
+        cmd: "which / whereis / locate",
         category: "文件与目录",
-        summary: "归档打包与解压压缩包",
-        detail: "处理 .tar.gz、.tar.xz、.zip 等常见固件包与源码压缩包。",
+        summary: "定位可执行命令路径与系统文件位置",
+        detail: "排查环境变量 PATH 中究竟调用了哪个目录下的命令或二进制文件。",
+        examples: [
+          { code: "which -a python3", desc: "列出环境变量 PATH 中所有匹配的 python3 可执行文件路径" },
+          { code: "whereis nginx", desc: "查找 nginx 的二进制文件、源码及 man 手册位置" }
+        ]
+      },
+      {
+        cmd: "tar / gzip / unzip / xz",
+        category: "文件与目录",
+        summary: "归档打包与多种格式压缩包解压",
+        detail: "处理 .tar.gz、.tar.xz、.tar.bz2、.zip 等固件包、驱动源码与日志归档。",
         examples: [
           { code: "tar -zxvf package.tar.gz -C /opt/", desc: "解压 .tar.gz 压缩包到指定目录 /opt/" },
-          { code: "tar -zcvf backup.tar.gz ./dir/", desc: "将目录打包并压缩为 backup.tar.gz" },
-          { code: "unzip -o firmware.zip", desc: "强制覆盖解压 zip 文件" }
+          { code: "tar -Jxvf kernel-src.tar.xz", desc: "解压高压缩比的 .tar.xz 归档包" },
+          { code: "tar -zcvf logs_$(date +%F).tar.gz ./logs/", desc: "将目录打包并压缩为带日期的 .tar.gz 文件" },
+          { code: "unzip -o firmware.zip -d ./fw_dir/", desc: "强制覆盖解压 zip 文件到指定文件夹" }
         ]
       },
       {
-        cmd: "chmod / chown",
+        cmd: "chmod / chown / chattr",
         category: "文件与目录",
-        summary: "修改文件访问权限与所有者",
-        detail: "赋予脚本可执行权限，或修复服务目录的属主权限问题。",
+        summary: "修改文件访问权限、属主及防误删属性",
+        detail: "赋予脚本执行权限，修复 TFTP/Web 服务目录属主，或锁定关键配置文件。",
         examples: [
-          { code: "chmod +x install.sh && ./install.sh", desc: "为脚本添加执行权限并运行" },
-          { code: "chown -R root:root /srv/tftp", desc: "递归修改目录及子文件的所属用户和用户组" }
+          { code: "chmod 755 run_sit.sh && ./run_sit.sh", desc: "设置脚本权限为 rwxr-xr-x 并立即运行" },
+          { code: "chown -R www-data:www-data /var/www/html", desc: "递归修改目录及子文件的所属用户与用户组" },
+          { code: "chattr +i /etc/resolv.conf", desc: "添加不可修改属性（连 root 也无法直接覆盖，用 -i 解除）" }
         ]
       },
       {
-        cmd: "scp / rsync",
+        cmd: "scp / rsync / sftp",
         category: "文件与目录",
-        summary: "跨主机安全文件传输与增量同步",
-        detail: "基于 SSH 协议在本地与远程服务器之间拷贝固件镜像或测试日志。",
+        summary: "跨主机安全文件传输与高速增量同步",
+        detail: "基于 SSH 协议在本地与远程服务器之间传输固件镜像或批量同步测试结果。",
         examples: [
-          { code: "scp -r root@10.204.83.92:/mnt/data/fw ./", desc: "从远程服务器递归拉取整个目录到本地" },
-          { code: "rsync -avz --progress ./logs/ root@10.204.83.92:/backup/", desc: "带进度条增量同步文件夹（支持断点续传）" }
+          { code: "scp -P 22 -r root@10.204.83.92:/mnt/data/fw ./", desc: "从远程服务器递归拉取整个目录到本地" },
+          { code: "rsync -avz --progress ./logs/ root@10.204.83.92:/backup/", desc: "带进度条断点续传增量同步文件夹" }
         ]
       },
 
-      // === 2. 文本处理与日志分析 ===
+      // ==================== 2. 文本查看与三剑客 ====================
       {
-        cmd: "grep",
-        category: "文本与日志",
-        summary: "强大的文本模式匹配与关键字搜索工具",
-        detail: "从海量系统日志或命令输出中快速过滤出错误、警告或指定硬件信息。",
+        cmd: "cat / tac / nl",
+        category: "文本与三剑客",
+        summary: "输出文件全文、倒序输出或带行号显示",
+        detail: "快速查看短配置文件内容，或利用 cat <<EOF 在脚本中自动生成配置文件。",
         examples: [
-          { code: "grep -rnE 'Error|Fail|ASSERT' /var/log/", desc: "递归搜索包含 Error/Fail/ASSERT 的行并显示行号" },
-          { code: "dmesg | grep -i -C 3 'pcie'", desc: "忽略大小写搜索 pcie 关键字，并显示前后各 3 行上下文" }
+          { code: "nl -ba /etc/ssh/sshd_config", desc: "显示文件全部内容并为每一行（含空行）加上行号" },
+          { code: "cat << 'EOF' > config.yaml\nhost: 10.204.83.104\nEOF", desc: "在 Shell 脚本中多行写入配置文件（加单引号防止变量展开）" }
+        ]
+      },
+      {
+        cmd: "head / tail / less",
+        category: "文本与三剑客",
+        summary: "查看文件首尾内容、实时追踪日志与分页检索",
+        detail: "监控后台自动化测试任务实时日志流，或快速翻阅数百 MB 的系统日志。",
+        examples: [
+          { code: "tail -f /var/log/syslog", desc: "实时动态刷新输出日志最新追加的内容（Ctrl+C 退出）" },
+          { code: "tail -n 100 -F app.log", desc: "输出最后 100 行并持续追踪（即使日志被切割重建也能继续追踪）" },
+          { code: "head -n 30 report.csv", desc: "查看文件前 30 行内容" }
+        ]
+      },
+      {
+        cmd: "grep / egrep",
+        category: "文本与三剑客",
+        summary: "正则表达式文本搜索与多关键字过滤",
+        detail: "日志排错核心利器，支持递归搜索、忽略大小写、反向排除及显示上下文行。",
+        examples: [
+          { code: "grep -rnE 'Error|Fail|ASSERT|Critical' /var/log/", desc: "递归搜索包含多个错误关键字的行并显示文件名与行号" },
+          { code: "dmesg | grep -i -C 3 'pcie'", desc: "忽略大小写匹配 pcie，并同时打印前后各 3 行上下文" },
+          { code: "grep -vE '^#|^$' /etc/nginx/nginx.conf", desc: "过滤掉注释行（#开头）和空行，仅看有效配置" }
         ]
       },
       {
         cmd: "awk",
-        category: "文本与日志",
-        summary: "按列切割与格式化提取结构化文本数据",
-        detail: "Shell 自动化脚本中最核心的数据提取工具，按分隔符提取指定列并支持条件运算。",
+        category: "文本与三剑客",
+        summary: "按列提取数据、格式化输出与统计运算",
+        detail: "Shell 自动化脚本中最强大的结构化文本处理语言，支持自定义分隔符与条件过滤。",
         examples: [
-          { code: "awk '/chk_en/ {print $(NF-1)}' phydiag.log", desc: "匹配包含 chk_en 的行并提取倒数第二列（如 SNR 数值）" },
-          { code: "df -h | awk '$5+0 > 80 {print $1, $5}'", desc: "筛选磁盘使用率超过 80% 的分区并打印名称和使用率" }
+          { code: "awk '/chk_en/ {print $(NF-1)}' phydiag.log", desc: "匹配包含 chk_en 的行并提取倒数第二列（如 SerDes SNR 数值）" },
+          { code: "df -h | awk '$5+0 > 80 {print $1, $5}'", desc: "筛选磁盘使用率大于 80% 的分区并打印设备名与百分比" },
+          { code: "awk -F':' '{print $1, $7}' /etc/passwd", desc: "指定冒号为分隔符，打印系统用户名与默认登录 Shell" }
         ]
       },
       {
         cmd: "sed",
-        category: "文本与日志",
-        summary: "流式文本批量替换、删除与插入",
-        detail: "无需打开编辑器，直接通过脚本批量修改配置文件或 YAML 模板中的 IP 参数。",
+        category: "文本与三剑客",
+        summary: "流式文本批量替换、删除与指定行提取",
+        detail: "无需打开编辑器，直接在自动化部署脚本中批量修改 IP、端口或注释配置项。",
         examples: [
-          { code: "sed -i 's/10.204.83.104/10.204.83.105/g' test.yaml", desc: "原地全局替换配置文件中的旧 IP 为新 IP" },
-          { code: "sed -n '10,30p' /var/log/messages", desc: "仅打印日志文件的第 10 行到第 30 行" }
+          { code: "sed -i 's/10.204.83.104/10.204.83.105/g' test.yaml", desc: "原地全局替换配置文件中的所有旧 IP 为新 IP" },
+          { code: "sed -n '50,120p' /var/log/messages", desc: "仅提取并打印日志文件的第 50 行到第 120 行" },
+          { code: "sed -i '/^$/d' config.txt", desc: "原地删除文件中的所有空行" }
         ]
       },
       {
-        cmd: "tail / head / less",
-        category: "文本与日志",
-        summary: "实时追踪日志尾部或分页查看大文件",
-        detail: "监控后台自动化任务实时输出或检索数百 MB 的系统日志。",
+        cmd: "cut / sort / uniq / wc",
+        category: "文本与三剑客",
+        summary: "字段切割、排序、去重统计与行数计算",
+        detail: "常通过管道（|）串联使用，快速统计日志中各错误类型或 IP 的出现频次。",
         examples: [
-          { code: "tail -f /var/log/syslog", desc: "实时动态刷新输出日志最新追加的内容" },
-          { code: "head -n 20 file.txt", desc: "查看文件前 20 行内容" }
+          { code: "sort access.log | uniq -c | sort -nr | head -n 10", desc: "统计出现次数最多的前 10 条重复记录并按频次降序排列" },
+          { code: "wc -l error_list.txt", desc: "统计文件总行数（即错误条目总数）" },
+          { code: "cut -d',' -f1,3 devices.csv", desc: "按逗号分隔提取 CSV 文件的第 1 列和第 3 列" }
+        ]
+      },
+      {
+        cmd: "diff / md5sum / sha256sum",
+        category: "文本与三剑客",
+        summary: "对比文件差异与校验固件镜像哈希完整性",
+        detail: "刷写 BIOS/BMC/Kernel 固件前必须校验哈希值，防止传输损坏导致变砖。",
+        examples: [
+          { code: "diff -u baseline.log current.log", desc: "以统一格式对比两次测试配置快照的差异" },
+          { code: "sha256sum bios_v2.1.bin", desc: "计算固件镜像的 SHA256 校验值与官方发布值比对" }
         ]
       },
 
-      // === 3. 进程与系统监控 ===
+      // ==================== 3. 进程与系统监控 ====================
       {
-        cmd: "ps / pgrep / kill",
+        cmd: "ps / pgrep / pstree",
         category: "进程与系统",
-        summary: "查看运行中进程状态并发送终止信号",
-        detail: "排查后台压测进程是否存活，或强制结束卡死的测试脚本。",
+        summary: "查看当前运行进程快照、PID 与进程树层级",
+        detail: "排查压测脚本或后台守护进程是否存活，查看完整启动参数。",
         examples: [
-          { code: "ps -ef | grep python3", desc: "查看所有正在运行的 python3 进程及完整启动参数" },
-          { code: "kill -9 <PID>", desc: "向指定 PID 发送 SIGKILL 信号强制终止进程" }
+          { code: "ps -ef | grep python3", desc: "以完整格式列出所有 python3 进程（含父进程 PPID 与参数）" },
+          { code: "ps aux --sort=-%mem | head -n 10", desc: "按内存占用率从高到低列出前 10 个最耗内存的进程" },
+          { code: "pstree -p <PID>", desc: "以树状结构展示指定进程及其派生出的所有子进程/线程" }
         ]
       },
       {
         cmd: "top / htop",
         category: "进程与系统",
-        summary: "实时动态监控 CPU、内存占用与系统负载",
-        detail: "压测期间实时观察各 CPU 核心负载（%us / %sy / %wa）及内存消耗。",
+        summary: "实时动态监控 CPU、内存负载与线程状态",
+        detail: "整机满载烤机期间实时观察各 CPU 核心负载（%us 用户态 / %sy 内核态 / %wa IO等待）。",
         examples: [
-          { code: "top -H -p <PID>", desc: "查看指定进程内部所有线程的实时 CPU 占用情况" }
+          { code: "top -H -p <PID>", desc: "查看指定进程内部各个线程的实时 CPU 占用率" },
+          { code: "top -b -n 1 > cpu_snapshot.txt", desc: "以批处理非交互模式抓取一次系统负载快照保存到文件" }
+        ]
+      },
+      {
+        cmd: "kill / pkill / killall",
+        category: "进程与系统",
+        summary: "向进程发送信号（优雅停止或强制终止）",
+        detail: "常用信号：SIGTERM (15) 优雅退出，SIGINT (2) 等同 Ctrl+C，SIGKILL (9) 强制杀死。",
+        examples: [
+          { code: "kill -15 <PID>", desc: "请求进程优雅退出并释放资源（推荐首选）" },
+          { code: "kill -9 <PID>", desc: "强制立即终止无响应的僵尸/卡死进程" },
+          { code: "pkill -f 'stress-ng'", desc: "按完整命令行关键字批量终止所有匹配的压测进程" }
+        ]
+      },
+      {
+        cmd: "nohup / tmux / screen",
+        category: "进程与系统",
+        summary: "后台持久运行任务（SSH 断开不中断）",
+        detail: "运行 12~48 小时整机 Burn-in 烤机脚本必备，防止网络波动断开 SSH 导致测试中断。",
+        examples: [
+          { code: "nohup ./burnin_48h.sh > burnin.log 2>&1 &", desc: "将脚本放入后台运行并把标准输出与错误重定向到日志文件" },
+          { code: "tmux new -s sit_test", desc: "新建名为 sit_test 的持久化终端会话（Ctrl+B 后按 D 脱离，tmux a -t sit_test 恢复）" }
         ]
       },
       {
         cmd: "systemctl / journalctl",
         category: "进程与系统",
-        summary: "管理 Systemd 系统服务与查询系统日志",
-        detail: "控制服务的启动、停止、开机自启，以及排查服务启动失败原因。",
+        summary: "管理 Systemd 系统服务与查询结构化服务日志",
+        detail: "控制服务的启停、开机自启，以及排查服务启动报错原因。",
         examples: [
-          { code: "systemctl restart tftpd-hpa && systemctl status tftpd-hpa", desc: "重启 TFTP 服务并检查运行状态" },
+          { code: "systemctl restart tftpd-hpa && systemctl status tftpd-hpa", desc: "重启 TFTP 服务并立即检查运行状态" },
           { code: "systemctl disable --now pmlogger.service", desc: "立即停止服务并取消开机自启" },
-          { code: "journalctl -u sshd -n 50 --no-pager", desc: "查看 sshd 服务最近 50 条日志" }
+          { code: "journalctl -u sshd -n 50 --no-pager", desc: "查看 sshd 服务最近 50 条系统日志" }
         ]
       },
       {
         cmd: "dmesg",
         category: "进程与系统",
-        summary: "打印 Linux 内核环形缓冲区启动与硬件驱动日志",
-        detail: "服务器 SIT 测试必查命令，用于捕获硬件识别异常、PCIe 降速、驱动报错及内核 Panic。",
+        summary: "打印 Linux 内核环形缓冲区硬件与驱动日志",
+        detail: "服务器 SIT 测试必查命令，用于捕获硬件识别异常、PCIe 链路降速、ECC/MCE 硬件报错。",
         examples: [
-          { code: "dmesg -T | grep -iE 'err|fail|warn|ecc|mce'", desc: "带人类可读时间戳过滤内核硬件错误与警告" },
+          { code: "dmesg -T | grep -iE 'err|fail|warn|ecc|mce|pcie'", desc: "带人类可读时间戳过滤内核硬件错误与警告" },
           { code: "dmesg -C", desc: "清空当前内核日志缓冲区（常用于重启压测前清零基线）" }
         ]
       },
-
-      // === 4. 网络配置与排错 ===
       {
-        cmd: "ip addr / ip route",
+        cmd: "free / vmstat / iostat / uptime",
+        category: "进程与系统",
+        summary: "系统内存余量、虚拟内存切换与磁盘 I/O 统计",
+        detail: "全面评估系统当前运行压力、Swap 使用情况与磁盘读写延迟（await）。",
+        examples: [
+          { code: "free -h", desc: "以易读单位显示物理内存总量、已用、可用（available）及 Swap 情况" },
+          { code: "vmstat 1 5", desc: "每隔 1 秒采样一次 CPU 上下文切换、中断及内存换页，共输出 5 次" },
+          { code: "iostat -xz 1", desc: "每秒刷新一次各块设备的详细 IOPS、吞吐量与 %util 繁忙度" }
+        ]
+      },
+      {
+        cmd: "crontab",
+        category: "进程与系统",
+        summary: "配置 Linux 周期性定时任务",
+        detail: "用于定时执行服务器健康巡检脚本、自动清理过期测试日志。",
+        examples: [
+          { code: "crontab -l", desc: "列出当前用户的所有定时任务" },
+          { code: "crontab -e", desc: "编辑定时任务（格式：分 时 日 月 星期 命令）" }
+        ]
+      },
+
+      // ==================== 4. 磁盘与文件系统 ====================
+      {
+        cmd: "df / du",
+        category: "磁盘与文件系统",
+        summary: "查看文件系统磁盘空间占用与目录体积统计",
+        detail: "排查服务器根目录爆满或定位占用空间最大的测试镜像目录。",
+        examples: [
+          { code: "df -hT", desc: "显示各挂载点磁盘总容量、已用/可用空间及文件系统类型（ext4/xfs）" },
+          { code: "du -sh ./* | sort -hr", desc: "统计当前目录下每个子文件夹的总大小并按从大到小排序" }
+        ]
+      },
+      {
+        cmd: "lsblk / blkid",
+        category: "磁盘与文件系统",
+        summary: "列出所有块设备树状拓扑、UUID 与文件系统类型",
+        detail: "核对整机识别到的 NVMe/SATA/SAS 硬盘数量、分区结构及旋转介质属性。",
+        examples: [
+          { code: "lsblk -d -o NAME,MODEL,SERIAL,SIZE,ROTA", desc: "精简列出所有物理磁盘的设备名、型号、序列号、容量及是否机械盘（0为SSD）" },
+          { code: "blkid", desc: "查看所有磁盘分区的 UUID 与 PARTUUID（配置 /etc/fstab 自动挂载必备）" }
+        ]
+      },
+      {
+        cmd: "fdisk / parted / mkfs / mount",
+        category: "磁盘与文件系统",
+        summary: "磁盘分区、格式化文件系统与挂载卸载",
+        detail: "初始化新接入的数据盘或挂载临时测试存储分区。",
+        examples: [
+          { code: "fdisk -l", desc: "列出系统识别到的所有磁盘及分区表详细信息" },
+          { code: "mkfs.ext4 /dev/nvme1n1p1", desc: "将指定分区格式化为 ext4 文件系统" },
+          { code: "mount /dev/nvme1n1p1 /mnt/test_disk && umount /mnt/test_disk", desc: "挂载分区到指定目录及安全卸载" }
+        ]
+      },
+      {
+        cmd: "dd",
+        category: "磁盘与文件系统",
+        summary: "底层块设备按字节拷贝、制作启动盘与裸写测试",
+        detail: "常用于制作系统镜像盘、擦除磁盘前几个扇区分区表或生成指定大小测试文件。",
+        examples: [
+          { code: "dd if=/dev/zero of=/tmp/test_1g.bin bs=1M count=1024 oflag=direct", desc: "绕过内存缓存直接写入生成 1GB 测试文件并测出顺序写速度" },
+          { code: "dd if=/dev/zero of=/dev/sdb bs=1M count=10", desc: "清空目标磁盘前 10MB 数据以彻底擦除分区表（务必核对盘符）" }
+        ]
+      },
+
+      // ==================== 5. 网络配置与排错 ====================
+      {
+        cmd: "ip addr / ip route / ip link",
         category: "网络与互联",
-        summary: "查看与配置网卡 IP 地址、链路状态及路由表",
-        detail: "替代传统 ifconfig/route 的现代 Linux 网络配置核心工具。",
+        summary: "查看与配置网卡 IP 地址、物理链路状态及路由表",
+        detail: "替代传统 ifconfig/route 的现代 Linux 网络配置标准工具集。",
         examples: [
           { code: "ip -4 addr show", desc: "仅显示所有网卡的 IPv4 地址信息" },
-          { code: "ip route get 10.204.83.92", desc: "查询访问目标 IP 具体走哪张网卡和网关" }
+          { code: "ip link set eth0 up", desc: "手动启用指定物理网卡接口" },
+          { code: "ip route get 10.204.83.92", desc: "查询访问目标 IP 具体从哪张网卡和网关发出" }
         ]
       },
       {
         cmd: "ss / netstat",
         category: "网络与互联",
         summary: "查看系统监听端口与 TCP/UDP 网络连接状态",
-        detail: "排查 Web 平台端口（如 81 端口）是否正常监听或被占用。",
+        detail: "排查 Web 服务端口（如 81/8000 端口）是否正常监听或被哪个进程占用。",
         examples: [
-          { code: "ss -tlnp | grep :81", desc: "查看 81 端口的 TCP 监听地址（0.0.0.0 或 127.0.0.1）及对应进程" },
-          { code: "ss -s", desc: "汇总统计当前系统各类 Socket 连接总数" }
+          { code: "ss -tlnp | grep :81", desc: "查看 81 端口的 TCP 监听地址（0.0.0.0 或 127.0.0.1）及对应进程 PID" },
+          { code: "ss -ant | awk '{print $1}' | sort | uniq -c", desc: "统计当前各类 TCP 连接状态（ESTABLISHED / TIME-WAIT 等）数量" }
+        ]
+      },
+      {
+        cmd: "ping / traceroute / mtr / dig",
+        category: "网络与互联",
+        summary: "网络连通性测试、路由跳数追踪与 DNS 解析",
+        detail: "快速定位跨子网通信丢包节点或 DNS 域名解析异常。",
+        examples: [
+          { code: "ping -c 5 -i 0.2 10.204.83.92", desc: "以 0.2 秒间隔快速发送 5 个 ICMP 测试包检测连通性与延迟" },
+          { code: "mtr -r -c 20 10.204.83.92", desc: "结合 ping 与 traceroute，输出到目标主机的每一跳丢包率报告" },
+          { code: "dig +short www.jaydenxin.com", desc: "精简查询域名解析出的最终 IP 地址" }
+        ]
+      },
+      {
+        cmd: "curl / wget",
+        category: "网络与互联",
+        summary: "命令行 HTTP/HTTPS 请求调试、API 测试与文件下载",
+        detail: "测试 BMC Redfish RESTful API 接口、检查 Web 服务状态码及下载固件包。",
+        examples: [
+          { code: "curl -I -s http://10.204.83.104:81 | head -n 5", desc: "仅获取 HTTP 响应头，快速验证 Web 服务是否返回 200 OK" },
+          { code: "curl -k -u admin:Password https://<BMC_IP>/redfish/v1/Systems/1", desc: "调用服务器 BMC Redfish API 获取系统硬件状态 JSON" },
+          { code: "wget -c http://mirror.local/ubuntu.iso", desc: "支持断点续传下载大镜像文件" }
+        ]
+      },
+      {
+        cmd: "tcpdump",
+        category: "网络与互联",
+        summary: "命令行网络数据包抓取与协议分析",
+        detail: "排查 PXE/TFTP 引导失败、DHCP 无法获取 IP 或跨网段丢包问题的终极手段。",
+        examples: [
+          { code: "tcpdump -i eth0 port 69 -nn -vv", desc: "在 eth0 网卡抓取 UDP 69 端口的 TFTP 传输数据包" },
+          { code: "tcpdump -i any host 10.204.83.92 -w capture.pcap", desc: "抓取与指定 IP 通信的所有数据包并保存为 pcap 文件（可用 Wireshark 打开）" }
         ]
       },
       {
         cmd: "ethtool",
         category: "网络与互联",
         summary: "查询与配置高速网卡链路速率、光模块及硬件计数",
-        detail: "服务器网卡 SIT 测试核心工具，可读取网卡固件版本、光模块 DOM 温度/光功率及丢包寄存器。",
+        detail: "服务器网卡 SIT 测试核心工具，可读取网卡固件版本、光模块温度/光功率及底层丢包寄存器。",
         examples: [
           { code: "ethtool eth0", desc: "查看网卡协商速率（如 100000Mb/s）、双工模式及 Link detected 状态" },
           { code: "ethtool -i eth0", desc: "查看网卡驱动名称、驱动版本及网卡 Firmware 版本" },
-          { code: "ethtool -m eth0", desc: "读取光模块（QSFP28/OSFP）温度、电压与收发光功率" },
+          { code: "ethtool -m eth0", desc: "读取光模块（QSFP28/OSFP）温度、电压与收发光功率（DOM 信息）" },
           { code: "ethtool -S eth0 | grep -iE 'err|drop|crc'", desc: "检查网卡硬件底层错包、CRC 校验失败与丢包计数" }
         ]
       },
@@ -364,13 +561,78 @@
           { code: "iperf3 -c 192.168.1.10 -P 8 -t 60", desc: "客户端开 8 线程向服务端持续打流压测 60 秒" }
         ]
       },
+      {
+        cmd: "ufw / firewall-cmd / iptables",
+        category: "网络与互联",
+        summary: "Linux 防火墙端口放行与规则管理",
+        detail: "解决服务已监听但外部设备无法访问（被本机防火墙拦截）的问题。",
+        examples: [
+          { code: "ufw status && ufw allow 81/tcp", desc: "Ubuntu 系统查看防火墙状态并放行 TCP 81 端口" },
+          { code: "iptables -L -n --line-numbers", desc: "列出当前内核所有 iptables 过滤规则及序号" }
+        ]
+      },
 
-      // === 5. 硬件诊断与服务器 SIT 压测 ===
+      // ==================== 6. 用户、权限与安全 ====================
+      {
+        cmd: "useradd / usermod / passwd",
+        category: "用户与安全",
+        summary: "创建系统用户、管理用户组与修改密码",
+        detail: "为测试团队创建独立账号并分配 sudo 或特定设备组权限。",
+        examples: [
+          { code: "useradd -m -s /bin/bash sit_user && passwd sit_user", desc: "创建带主目录且默认 Shell 为 bash 的用户并设置密码" },
+          { code: "usermod -aG sudo,dialout sit_user", desc: "将用户追加到 sudo 管理员组与 dialout 串口调试组" }
+        ]
+      },
+      {
+        cmd: "ssh / ssh-keygen / ssh-copy-id",
+        category: "用户与安全",
+        summary: "远程安全登录与配置 SSH 免密公钥认证",
+        detail: "自动化测试框架批量控制多台服务器（如 Paramiko/Ansible）前必须配置免密登录。",
+        examples: [
+          { code: "ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519", desc: "一键无交互生成高强度 Ed25519 SSH 密钥对" },
+          { code: "ssh-copy-id root@10.204.83.92", desc: "将本机公钥自动分发到目标服务器，实现免密 SSH 登录" },
+          { code: "ssh -o StrictHostKeyChecking=no root@10.204.83.92 'uptime'", desc: "跳过首次连接指纹确认弹窗，直接远程执行单条命令" }
+        ]
+      },
+
+      // ==================== 7. 软件包与环境管理 ====================
+      {
+        cmd: "apt / dpkg",
+        category: "软件包与环境",
+        summary: "Debian / Ubuntu 系列软件包安装与离线包管理",
+        detail: "在 Ubuntu 测试机上安装诊断工具或手动安装本地 .deb 离线包。",
+        examples: [
+          { code: "apt update && apt install -y fio nvme-cli ethtool ipmitool", desc: "刷新软件源并一键安装服务器 SIT 核心诊断工具包" },
+          { code: "dpkg -i package.deb", desc: "离线安装本地下载的 .deb 软件包" }
+        ]
+      },
+      {
+        cmd: "yum / dnf / rpm",
+        category: "软件包与环境",
+        summary: "RHEL / CentOS / Rocky / OpenEuler 软件包管理",
+        detail: "在红帽系服务器操作系统上安装依赖库或查询已安装 RPM 包版本。",
+        examples: [
+          { code: "dnf install -y pciutils dmidecode stress-ng", desc: "安装 lspci、dmidecode 与压测工具" },
+          { code: "rpm -qa | grep -i kernel", desc: "查询系统当前已安装的所有内核相关 RPM 包版本" }
+        ]
+      },
+      {
+        cmd: "export / env / alias / source",
+        category: "软件包与环境",
+        summary: "环境变量配置、命令别名与即时生效加载",
+        detail: "配置代理、自定义路径或将常用复杂巡检命令简化为短别名。",
+        examples: [
+          { code: "export PATH=$PATH:/opt/sit_tools/bin", desc: "将自定义测试工具目录临时加入系统环境变量 PATH" },
+          { code: "alias ll='ls -alF' && source ~/.bashrc", desc: "设置命令别名并重新加载配置文件使其立即生效" }
+        ]
+      },
+
+      // ==================== 8. 服务器 SIT 硬件诊断 ====================
       {
         cmd: "lspci",
         category: "服务器 SIT 诊断",
         summary: "枚举所有 PCIe 总线设备拓扑与链路协商速率",
-        detail: "检查 NVMe 硬盘、网卡、GPU、FPGA 是否完整识别，以及 PCIe 链路是否发生降速或降宽。",
+        detail: "检查 NVMe 硬盘、网卡、GPU、FPGA 是否完整识别，以及 PCIe 链路是否发生降速（如 Gen4 降为 Gen3）或降宽。",
         examples: [
           { code: "lspci -tv", desc: "以树状拓扑结构展示所有 PCIe 根端口与下挂设备" },
           { code: "lspci -vvv -s 05:00.0 | grep -E 'LnkCap:|LnkSta:'", desc: "对比设备最大支持速率（LnkCap）与实际协商速率（LnkSta）" }
@@ -379,7 +641,7 @@
       {
         cmd: "dmidecode",
         category: "服务器 SIT 诊断",
-        summary: "从 SMBIOS/DMI 表读取主板、BIOS、CPU 及内存插槽硬件信息",
+        summary: "从 SMBIOS/DMI 表读取主板、BIOS、CPU 及内存插槽信息",
         detail: "核对整机 BOM 清单、BIOS 版本号以及每根内存条的槽位、容量、频率与厂商 SN。",
         examples: [
           { code: "dmidecode -s bios-version", desc: "直接输出当前系统运行的 BIOS 版本号" },
@@ -387,14 +649,24 @@
         ]
       },
       {
-        cmd: "nvme / smartctl / lsblk",
+        cmd: "lscpu / numactl",
         category: "服务器 SIT 诊断",
-        summary: "NVMe/SATA 硬盘健康度（SMART）、温度与分区查看",
-        detail: "检查在位硬盘数量、固件版本、Media Error 媒体错误计数及剩余寿命。",
+        summary: "查看 CPU 架构、NUMA 节点拓扑与核心绑核调度",
+        detail: "验证双路/多路服务器 NUMA 节点内存分布与超线程开启状态。",
+        examples: [
+          { code: "lscpu | grep -E 'Model name|Socket|Thread|NUMA'", desc: "精简查看 CPU 型号、物理插槽数、超线程数及 NUMA 节点分布" },
+          { code: "numactl --hardware", desc: "查看每个 NUMA 节点绑定的 CPU 核心列表、本地内存容量及跨节点跳数距离" }
+        ]
+      },
+      {
+        cmd: "nvme / smartctl",
+        category: "服务器 SIT 诊断",
+        summary: "NVMe/SATA 硬盘 SMART 健康度、温度与介质错误检查",
+        detail: "检查在位硬盘数量、固件版本、Media Error 媒体错误计数及剩余磨损寿命。",
         examples: [
           { code: "nvme list", desc: "列出所有识别到的 NVMe 固态硬盘设备节点、型号、容量与固件版本" },
           { code: "nvme smart-log /dev/nvme0", desc: "查看指定 NVMe 盘的温度、磨损度与关键错误计数" },
-          { code: "lsblk -d -o NAME,MODEL,SIZE,ROTA", desc: "精简列出所有块设备及其型号、容量与介质类型" }
+          { code: "smartctl -a /dev/sda", desc: "读取 SATA/SAS 硬盘的完整 SMART 健康属性与通电时间" }
         ]
       },
       {
@@ -403,7 +675,7 @@
         summary: "企业级存储与磁盘 I/O 性能及稳定性压力测试工具",
         detail: "服务器硬盘 SIT 验收必备工具，支持顺序读写带宽与 4K 随机 IOPS 满载烤机。",
         examples: [
-          { code: "fio --name=randread --filename=/dev/nvme0n1 --ioengine=libaio --direct=1 --rw=randread --bs=4k --iodepth=64 --numjobs=4 --runtime=60 --group_reporting", desc: "对裸盘执行 60 秒 4K 随机读 IOPS 基准测试（注意：写测试会破坏数据）" }
+          { code: "fio --name=randread --filename=/dev/nvme0n1 --ioengine=libaio --direct=1 --rw=randread --bs=4k --iodepth=64 --numjobs=4 --runtime=60 --group_reporting", desc: "对裸盘执行 60 秒 4K 随机读 IOPS 基准测试（注意：写测试会破坏盘内数据）" }
         ]
       },
       {
@@ -425,6 +697,16 @@
           { code: "ipmitool sensor list", desc: "读取整机所有温度、风扇转速（RPM）与电压传感器读数" },
           { code: "ipmitool -I lanplus -H <BMC_IP> -U admin -P <密码> power cycle", desc: "远程对目标服务器执行冷重启（Power Cycle）" }
         ]
+      },
+      {
+        cmd: "sensors / edac-util / rasdaemon",
+        category: "服务器 SIT 诊断",
+        summary: "主板温度传感器读取与内存 ECC 纠错计数监控",
+        detail: "烤机压测期间监控 CPU/PCH 实时温度及内存可纠正错误（CE）计数。",
+        examples: [
+          { code: "sensors", desc: "读取内核 hwmon 驱动暴露的所有 CPU 核心温度与风扇转速" },
+          { code: "edac-util -v", desc: "查看各内存通道的 CE（可纠正）与 UE（不可纠正）ECC 错误计数" }
+        ]
       }
     ];
 
@@ -439,7 +721,7 @@
           ? "bg-indigo-600 text-white font-bold border-indigo-600 shadow-sm"
           : "bg-white text-slate-600 border-slate-200 hover:border-indigo-400 hover:text-indigo-600";
         return `
-          <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-full border text-xs transition-all cursor-pointer ${activeClass}">
+          <button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full border text-xs transition-all cursor-pointer ${activeClass}">
             ${cat}
           </button>
         `;
@@ -556,7 +838,6 @@
     renderCategories();
     filterCommands();
 
-    // 支持从主页快捷搜索框带参数 ?q= 自动检索
     const urlQuery = new URLSearchParams(window.location.search).get('q');
     if (urlQuery) {
       document.getElementById('cmd-search').value = urlQuery;
