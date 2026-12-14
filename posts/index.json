@@ -1,1 +1,42 @@
-
+[
+  {
+    "id": "pfr-bmc-bios",
+    "title": "PFR、BMC 与 BIOS 的信任根关系及锁死（Lockdown）排查",
+    "shortTitle": "PFR/BMC/BIOS 信任根",
+    "summary": "深度解析服务器信任根启动链、SPI Mux 总线过滤机制与 PFR Lockdown 锁死恢复方案",
+    "tag": "Firmware & Security",
+    "date": "2026-12-14",
+    "file": "posts/pfr-bmc-bios.md",
+    "isNew": true
+  },
+  {
+    "id": "sit-guide",
+    "title": "服务器 SIT（系统集成测试）核心技能与实战指南",
+    "shortTitle": "SIT 集成测试指南",
+    "summary": "涵盖 Shell/Python 分工、六大硬件模块压测工具链、BIOS/BMC 排错与自动化脚本实战",
+    "tag": "Server SIT",
+    "date": "2026-12-09",
+    "file": "posts/sit-guide.md",
+    "isNew": false
+  },
+  {
+    "id": "uefi-pcddxe",
+    "title": "服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查",
+    "shortTitle": "UEFI PcdDxe 排错",
+    "summary": "深度解析固件刷写后 NVRAM 变量残留、ABL 交接卡死与 CMOS 恢复方案",
+    "tag": "BIOS / UEFI",
+    "date": "2026-11-28",
+    "file": "posts/uefi-pcddxe.md",
+    "isNew": false
+  },
+  {
+    "id": "ubuntu-tftp",
+    "title": "在 Ubuntu 系统规范配置与排查 TFTP 服务的要点",
+    "shortTitle": "Ubuntu TFTP 配置",
+    "summary": "详解 tftpd-hpa 权限陷阱、锁定根目录机制与跨网段传输排错",
+    "tag": "Linux Ops",
+    "date": "2026-11-15",
+    "file": "posts/ubuntu-tftp.md",
+    "isNew": false
+  }
+]
