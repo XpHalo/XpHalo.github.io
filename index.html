@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jayden Xin | Systems Engineer & Full-stack Developer</title>
-  <!-- 浏览器标签页专属 JX 图标 (Favicon) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%234F46E5'/><path d='M15 12V23.5C15 26.2614 12.7614 28.5 10 28.5H9' stroke='%23A3E635' stroke-width='3.5' stroke-linecap='round'/><path d='M21 13L30 27M30 13L21 27' stroke='white' stroke-width='3.5' stroke-linecap='round'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -22,7 +21,6 @@
     }
   </script>
   <style>
-    /* 修复点击导航栏跳转时标题被遮挡的问题 */
     html {
       scroll-padding-top: 84px;
     }
@@ -85,6 +83,13 @@
       padding-left: 0.65rem;
       border-left: 3px solid #4f46e5;
       color: #0f172a;
+    }
+    .md-content h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 1.1rem;
+      margin-bottom: 0.45rem;
+      color: #1e293b;
     }
     .md-content p { margin-bottom: 0.75rem; line-height: 1.75; color: #334155; }
     .md-content ul, .md-content ol { padding-left: 1.35rem; margin-bottom: 0.9rem; color: #334155; }
@@ -159,7 +164,7 @@
     })();
   </script>
 
-  <!-- 滚动下拉时自动浮现的纯白吸顶导航栏 (已内置专属 JX 矢量 Logo) -->
+  <!-- 滚动下拉时自动浮现的纯白吸顶导航栏 -->
   <div id="sticky-navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transform -translate-y-full transition-transform duration-300">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-2.5 group">
@@ -193,7 +198,6 @@
     <div class="hero-pattern-overlay">
       <header class="w-full border-b border-white/10 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <!-- 左上角专属 JX 定制矢量 Logo -->
           <a href="#hero" class="flex items-center gap-2.5 group">
             <svg class="w-9 h-9 rounded-xl shadow-md group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="40" height="40" rx="10" fill="white" fill-opacity="0.16"/>
@@ -282,7 +286,7 @@
               <span>了解工程师背景 &darr;</span>
             </a>
             <a href="#blog" class="hover:text-white flex items-center gap-1 font-medium underline underline-offset-4">
-              <span>查看 SIT 实战指南 &rarr;</span>
+              <span>查看技术随笔 &rarr;</span>
             </a>
           </div>
         </div>
@@ -344,7 +348,7 @@
 
               <div id="terminal-history" class="space-y-2"></div>
 
-              <!-- 活跃输入行（带块状闪烁光标） -->
+              <!-- 活跃输入行 -->
               <div class="flex items-center gap-1.5 text-indigo-400 font-semibold pt-1">
                 <span class="select-none">$</span>
                 <div class="relative flex-grow flex items-center">
@@ -541,7 +545,7 @@
         </div>
       </section>
 
-      <!-- 5. 博客文章 (Blog) -->
+      <!-- 5. 博客文章 (Blog - 自动从 posts/index.json 与 posts/*.md 加载) -->
       <section id="blog" class="space-y-8 pt-10 border-t border-slate-100">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -550,53 +554,13 @@
               技术随笔 (Blog)
             </h2>
           </div>
-          <span class="text-xs text-slate-400 font-mono">Markdown 渲染 • 点击阅读全文</span>
+          <span class="text-xs text-slate-400 font-mono">独立 Markdown 驱动 • 点击阅读全文</span>
         </div>
 
-        <div class="space-y-4">
-          <div onclick="openArticleById('sit-guide')" 
-               class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
-            <div class="space-y-1.5 pr-4">
-              <div class="flex items-center gap-2.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-mono font-bold tracking-wider badge-flash">
-                  <span class="w-1.5 h-1.5 rounded-full bg-lime-300"></span>
-                  NEW
-                </span>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                  服务器 SIT（系统集成测试）核心技能与实战指南
-                </h3>
-              </div>
-              <p class="text-xs text-slate-500">涵盖 Shell/Python 分工、六大硬件模块压测工具链、BIOS/BMC 排错与自动化脚本实战</p>
-            </div>
-            <span class="text-xs font-mono text-indigo-600 font-semibold flex items-center gap-1 flex-shrink-0 group-hover:translate-x-1 transition-transform">
-              阅读全文 &rarr;
-            </span>
-          </div>
-
-          <div onclick="openArticleById('uefi-pcddxe')" 
-               class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
-            <div class="space-y-1.5 pr-4">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查
-              </h3>
-              <p class="text-xs text-slate-500">深度解析固件刷写后 NVRAM 变量残留、ABL 交接卡死与 CMOS 恢复方案</p>
-            </div>
-            <span class="text-xs font-mono text-slate-400 group-hover:text-indigo-600 flex items-center gap-1 flex-shrink-0 group-hover:translate-x-1 transition-transform">
-              阅读全文 &rarr;
-            </span>
-          </div>
-
-          <div onclick="openArticleById('ubuntu-tftp')" 
-               class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
-            <div class="space-y-1.5 pr-4">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                在 Ubuntu 系统规范配置与排查 TFTP 服务的要点
-              </h3>
-              <p class="text-xs text-slate-500">详解 tftpd-hpa 权限陷阱、锁定根目录机制与跨网段传输排错</p>
-            </div>
-            <span class="text-xs font-mono text-slate-400 group-hover:text-indigo-600 flex items-center gap-1 flex-shrink-0 group-hover:translate-x-1 transition-transform">
-              阅读全文 &rarr;
-            </span>
+        <div id="blog-list-container" class="space-y-4">
+          <div class="text-center py-8 text-xs text-slate-400">
+            <i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto mb-2 text-indigo-600"></i>
+            正在加载技术文章列表...
           </div>
         </div>
       </section>
@@ -717,25 +681,22 @@
 
           <div class="space-y-3">
             <h4 class="font-bold text-white tracking-wide">技术随笔</h4>
-            <ul class="space-y-2 text-indigo-200/90 text-xs">
-              <li><a href="javascript:void(0)" onclick="openArticleById('sit-guide')" class="hover:text-white transition-colors">SIT 集成测试指南</a></li>
-              <li><a href="javascript:void(0)" onclick="openArticleById('uefi-pcddxe')" class="hover:text-white transition-colors">UEFI PcdDxe 排错</a></li>
-              <li><a href="javascript:void(0)" onclick="openArticleById('ubuntu-tftp')" class="hover:text-white transition-colors">Ubuntu TFTP 配置</a></li>
-              <!-- GitHub 官方 SVG 图标 + 邮箱 + 留言板 -->
-              <li class="pt-2 flex items-center gap-3 text-white">
-                <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                  </svg>
-                </a>
-                <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <i data-lucide="mail" class="w-4 h-4"></i>
-                </a>
-                <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
-                  <i data-lucide="message-square" class="w-4 h-4"></i>
-                </a>
-              </li>
+            <ul id="footer-blog-links" class="space-y-2 text-indigo-200/90 text-xs">
+              <li><a href="#blog" class="hover:text-white transition-colors">浏览全部文章</a></li>
             </ul>
+            <div class="pt-1 flex items-center gap-3 text-white">
+              <a href="https://github.com/XpHalo" target="_blank" title="GitHub" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+              </a>
+              <a href="mailto:2226273411@qq.com" title="Email" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </a>
+              <a href="#guestbook" title="Guestbook" class="p-1.5 rounded bg-white/15 hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
 
           <div class="space-y-3">
@@ -750,7 +711,7 @@
             <h4 class="font-bold text-white tracking-wide">硬件领域</h4>
             <ul class="space-y-2 text-indigo-200/90 text-xs">
               <li><span class="text-indigo-200/80">UEFI / BIOS 调试</span></li>
-              <li><span class="text-indigo-200/80">OpenBMC 带外管理</span></li>
+              <li><span class="text-indigo-200/80">OpenBMC / PFR 信任根</span></li>
               <li><span class="text-indigo-200/80">PCIe / NVMe / DDR</span></li>
             </ul>
           </div>
@@ -765,7 +726,6 @@
           </div>
         </div>
 
-        <!-- 标准网站底部版权声明 -->
         <div class="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span>Copyright © 2026 Jayden Xin. All Rights Reserved.</span>
@@ -790,7 +750,10 @@
       <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-800 p-2 rounded-lg hover:bg-slate-100 transition-all cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 pr-10"></h3>
+      <div class="space-y-1 pr-10">
+        <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900"></h3>
+        <p id="modal-meta" class="text-xs font-mono text-slate-400 hidden"></p>
+      </div>
       <div id="modal-body" class="md-content text-slate-600 text-sm leading-relaxed py-4 border-t border-slate-200 max-h-[65vh] overflow-y-auto font-sans"></div>
       <div class="pt-2 flex justify-end">
         <button onclick="closeModal()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer">
@@ -831,24 +794,6 @@
   <a href="#hero" class="fixed bottom-6 left-6 p-2.5 rounded-xl bg-white/95 border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-500 transition-all shadow-md backdrop-blur-md z-40" title="回到顶部">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </a>
-
-  <!-- 结构化 JSON 文章库 -->
-  <script id="blog-data" type="application/json">
-  {
-    "sit-guide": {
-      "title": "服务器 SIT（系统集成测试）核心技能与实战指南",
-      "markdown": "服务器 **SIT（System Integration Test，系统集成测试）** 的核心工作是验证整机在集成状态下（硬件 + BIOS + BMC + OS + 驱动）的功能完整性、性能基准以及长期压力稳定性。\n\n## 一、 编程语言要求：Shell 与 Python 都要会吗？\n\n**结论：两个都必须会，但分工和深度要求不同。**\n\n* **Shell（必备基础，要求熟练）**：直接操作 Linux 底层命令、拉起压测工具、批量巡检、文本日志过滤（`grep` / `awk` / `sed`）及后台进程监控。需熟练掌握循环、条件判断、管道重定向及状态码（`$?`）捕获。\n* **Python（自动化进阶，掌握常用库）**：对接自动化测试框架（如 `pytest`）、解析 YAML/JSON 配置、通过 SSH / Redfish / IPMI 并发控制多台测试机并自动生成报告。重点掌握 `subprocess`、`paramiko`、`requests` 和 `re` 模块。\n\n## 二、 核心测试部件与 OS 下常用诊断压测工具\n\n| 测试模块 | 重点关注指标与异常现象 | OS 下常用诊断与压测工具 |\n| :--- | :--- | :--- |\n| **CPU** | 核心/线程数、主频与睿频、功耗墙降频（Throttle）、MCE 硬件报错 | `lscpu`、`dmidecode -t processor`、`stress-ng`、`linpack`、`turbostat`、`rasdaemon` |\n| **内存（Memory）** | 容量与插槽拓扑、运行频率/通道数、CE 与 UE ECC 错误 | `dmidecode -t memory`、`numactl --hardware`、`memtester`、`stream`、`edac-util` |\n| **硬盘与存储** | 认盘数量、PCIe 协商速率/宽度（是否降速）、SMART 健康度、IOPS 带宽 | `lsblk`、`lspci -vvv`（查 `LnkSta`）、`nvme-cli`、`smartctl`、`storcli`、**`fio`** |\n| **网卡与互联** | Link Up/Down 状态、协商速率（25G/100G/400G）、光模块温光功率 | `ethtool`（`-i` / `-m` / `-S`）、`ip link`、**`iperf3`** |\n| **GPU / PCIe 卡** | PCIe 拓扑枚举、显存与算力稳定性、温度与 ECC 计数 | `lspci -t`、`nvidia-smi`（及 `dcgmi`）、`amd-smi` |\n| **散热与电源** | 风扇调速策略（FSC）、进出风口温度、冗余电源切换与功耗 | `ipmitool sensor` / `sdr`、`sensors`（`lm-sensors`） |\n\n## 三、 BIOS 与 BMC 必备知识\n\n* **BIOS 关键设置**：UEFI/Legacy 启动模式、PXE 引导、Secure Boot 开关、超线程（HT/SMT）、虚拟化（VT-x / SR-IOV / IOMMU）、C-State/P-State 节能策略、PCIe 拆分（Bifurcation）、串口重定向（Console Redirection）以及开机自检 POST Code 排错。\n* **BMC 带外管理**：熟练使用 `ipmitool` 进行远程上下电（`chassis power cycle`）、查看系统事件日志（`sel elist`）、传感器监控以及 SOL 串口重定向；了解现代服务器常用的 **Redfish API** 与固件带外升级流程。\n\n## 四、 脚本编写核心实战场景\n\n1. **整机组合烤机脚本（Burn-in）**：并发拉起 `stress-ng`（CPU/内存）+ `fio`（全盘读写）+ `iperf3`（网卡打流）运行 12~48 小时，定时采集温度、频率与硬件错误计数。\n2. **重启压力测试（Reboot / AC / DC Cycle）**：循环重启 100~500 次，每次启动后自动比对 CPU 核数、内存容量、硬盘/网卡数量与 PCIe 协商速率，校验 `dmesg` 与 BMC SEL 是否存在新增报错。\n3. **硬件配置与固件版本自动核对**：一键收集整机各部件型号、SN 及固件版本（BIOS / BMC / NIC / NVMe FW），与 BOM 清单比对并输出自动化测试报告。\n\n> **学习路线建议**：先在 Linux 终端把上述基础查询与压测命令逐一敲熟；再用 Shell 写出硬件巡检与 Reboot 50 次循环比对脚本；最后进阶用 Python + pytest 实现多机远程自动化与报告输出。"
-    },
-    "uefi-pcddxe": {
-      "title": "服务器 UEFI DXE 阶段 PcdDxe 断言死锁原因与排查",
-      "markdown": "在更新 AMD 或 Intel 架构服务器 BIOS 固件时，若底层 ABL 初始化（如 `ABL General ABL Complete Completed`）通过后系统卡死在 DXE 阶段并输出如下断言：\n\n```\n[PcdDxe]: ASSERT: (GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)\n```\n\n## 核心原因分析\n\n1. **NVRAM 变量偏移冲突**：SPI Flash 中的 NVRAM 区域残留了旧版固件变量，新版本 BIOS 的 PCD 数据结构与旧变量发生偏移冲突，导致 DXE 驱动断言失败。\n2. **刷机参数未清除配置**：使用刷写工具时勾选了“保留 NVRAM（Preserve NVRAM）”导致旧参数未被擦除。\n\n## 自救与恢复方法\n\n* **整机完全断电冷重启**：执行整机完全掉电（如 OpenBMC 下的 `wedge_power.sh reset -s` 或拔掉电源线放电），短接主板 `CLR_CMOS` 跳线。\n* **强制覆盖重刷 BIOS**：通过 BMC 带外工具（如 `flashrom` 或带外升级接口）重刷完整 BIOS 镜像，刷写时务必取消勾选保留配置选项。"
-    },
-    "ubuntu-tftp": {
-      "title": "在 Ubuntu 系统规范配置与排查 TFTP 服务的要点",
-      "markdown": "TFTP（Trivial File Transfer Protocol）协议运行于 **UDP 69** 端口，对目录权限与根路径映射配置极其严苛。\n\n## 排错与配置避坑要点\n\n1. **服务参数配置**：编辑 `/etc/default/tftpd-hpa`，确保 `TFTP_OPTIONS` 包含 `--secure --create` 参数，允许客户端上传与安全访问。\n2. **切勿拼接服务端根路径**：若服务端根目录配置为 `/srv/tftp`，客户端下载文件应执行 `get test.bin`；若误写成 `get /srv/tftp/test.bin` 则会拼接成 `/srv/tftp/srv/tftp/test.bin` 并抛出 `File not found`。\n3. **目录权限与防火墙放行**：递归授予目录读写权限并放行 UDP 69 端口：\n\n```bash\nchmod -R 777 /srv/tftp\nsystemctl restart tftpd-hpa\n```"
-    }
-  }
-  </script>
 
   <!-- 核心交互逻辑脚本 -->
   <script>
@@ -895,15 +840,100 @@
       }, 2400);
     }
 
-    const blogDatabase = JSON.parse(document.getElementById('blog-data').textContent);
+    // ==================== 独立 Markdown 文章加载引擎 ====================
+    let postsManifest = [];
+    const markdownCache = {};
 
-    function openArticleById(id) {
-      const article = blogDatabase[id];
-      if (!article) return;
-      openMarkdownModal(article.title, article.markdown);
+    async function loadBlogManifest() {
+      const listContainer = document.getElementById('blog-list-container');
+      const footerLinks = document.getElementById('footer-blog-links');
+      try {
+        const res = await fetch('posts/index.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        postsManifest = await res.json();
+
+        if (!postsManifest || postsManifest.length === 0) {
+          listContainer.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 border border-dashed border-slate-200 rounded-2xl">暂无技术文章，请在 posts/ 目录下添加 .md 文件。</div>`;
+          return;
+        }
+
+        // 渲染主体博客列表卡片
+        listContainer.innerHTML = postsManifest.map((post, idx) => `
+          <div onclick="openPostByIndex(${idx})" 
+               class="bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-indigo-500 hover:shadow-lg transition-all flex justify-between items-center cursor-pointer group">
+            <div class="space-y-1.5 pr-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                ${post.isNew ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-mono font-bold tracking-wider badge-flash">
+                    <span class="w-1.5 h-1.5 rounded-full bg-lime-300"></span>
+                    NEW
+                  </span>
+                ` : ''}
+                ${post.tag ? `
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-mono font-semibold">
+                    ${escapeHtml(post.tag)}
+                  </span>
+                ` : ''}
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  ${escapeHtml(post.title)}
+                </h3>
+              </div>
+              <p class="text-xs text-slate-500">${escapeHtml(post.summary || '')}</p>
+            </div>
+            <span class="text-xs font-mono ${post.isNew ? 'text-indigo-600 font-semibold' : 'text-slate-400 group-hover:text-indigo-600'} flex items-center gap-1 flex-shrink-0 group-hover:translate-x-1 transition-transform">
+              阅读全文 &rarr;
+            </span>
+          </div>
+        `).join('');
+
+        // 同步更新页脚前 3 篇文章快捷链接
+        if (footerLinks) {
+          footerLinks.innerHTML = postsManifest.slice(0, 3).map((post, idx) => `
+            <li>
+              <a href="javascript:void(0)" onclick="openPostByIndex(${idx})" class="hover:text-white transition-colors line-clamp-1">
+                ${escapeHtml(post.shortTitle || post.title)}
+              </a>
+            </li>
+          `).join('');
+        }
+      } catch (err) {
+        listContainer.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 border border-dashed border-slate-200 rounded-2xl">文章列表加载失败（请确认仓库中已创建 <code>posts/index.json</code> 并部署到服务器）。</div>`;
+      }
+    }
+
+    async function openPostByIndex(idx) {
+      const post = postsManifest[idx];
+      if (!post) return;
+
+      document.getElementById('modal-title').innerText = post.title;
+      const metaEl = document.getElementById('modal-meta');
+      if (post.date || post.tag) {
+        metaEl.innerText = [post.date, post.tag].filter(Boolean).join('  ·  ');
+        metaEl.classList.remove('hidden');
+      } else {
+        metaEl.classList.add('hidden');
+      }
+
+      const bodyEl = document.getElementById('modal-body');
+      bodyEl.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">正在加载文章内容...</div>`;
+      document.getElementById('article-modal').classList.remove('hidden');
+
+      try {
+        let mdText = markdownCache[post.file];
+        if (!mdText) {
+          const res = await fetch(post.file + '?t=' + Date.now());
+          if (!res.ok) throw new Error('无法读取文件: ' + post.file);
+          mdText = await res.text();
+          markdownCache[post.file] = mdText;
+        }
+        bodyEl.innerHTML = window.marked ? marked.parse(mdText) : mdText;
+      } catch (err) {
+        bodyEl.innerHTML = `<p class="text-rose-500 text-xs">加载文章失败：${escapeHtml(err.message)}</p>`;
+      }
     }
 
     function openArticleCard(el) {
+      document.getElementById('modal-meta').classList.add('hidden');
       openMarkdownModal(el.getAttribute('data-title'), el.getAttribute('data-body'));
     }
 
@@ -932,8 +962,8 @@
       }
     });
 
-    const bioContent = "你好！我是 Jayden Xin。主要从事服务器系统集成测试 (SIT)、Linux 集群运维与自动化测试工具链研发。平时专注于编写高执行效率的 Shell 自动化脚本与 Python 测试框架，对硬件底层（PCIe / NVMe / DDR / UEFI / OpenBMC）异常定位及自动化验证具有扎实的实战经验。";
-    const highlightKeywords = ["Jayden Xin", "服务器系统集成测试 (SIT)", "Linux 集群运维", "Shell 自动化脚本", "Python 测试框架", "PCIe / NVMe / DDR / UEFI / OpenBMC"];
+    const bioContent = "你好！我是 Jayden Xin。主要从事服务器系统集成测试 (SIT)、Linux 集群运维与自动化测试工具链研发。平时专注于编写高执行效率的 Shell 自动化脚本与 Python 测试框架，对硬件底层（PCIe / NVMe / DDR / UEFI / OpenBMC / PFR）异常定位及自动化验证具有扎实的实战经验。";
+    const highlightKeywords = ["Jayden Xin", "服务器系统集成测试 (SIT)", "Linux 集群运维", "Shell 自动化脚本", "Python 测试框架", "PCIe / NVMe / DDR / UEFI / OpenBMC / PFR"];
     let bioIndex = 0;
     let hasTyped = false;
 
@@ -991,8 +1021,8 @@
       'help': () => `Available commands:\n  <span class="text-indigo-400 font-semibold">whoami</span>       - Engineer profile\n  <span class="text-lime-400 font-semibold">linux</span>        - Open Linux & SIT command cheat sheet\n  <span class="text-indigo-400 font-semibold">ls</span>           - List workspace files\n  <span class="text-indigo-400 font-semibold">cat &lt;file&gt;</span>   - Read file (tech_focus.json)\n  <span class="text-indigo-400 font-semibold">status</span>       - System status\n  <span class="text-indigo-400 font-semibold">contact</span>      - Contact info\n  <span class="text-indigo-400 font-semibold">goto &lt;sec&gt;</span>   - Jump to section (whoami, skills, projects, blog, guestbook)\n  <span class="text-indigo-400 font-semibold">clear</span>        - Clear terminal`,
       'whoami': () => `Jayden Xin • 26 • Server SIT & Systems Engineer`,
       'linux': () => { window.open('linux-commands.html', '_blank'); return `<span class="text-lime-400">Opening linux-commands.html in new tab...</span>`; },
-      'ls': () => `<span class="text-indigo-300">linux-commands.html</span>   <span class="text-lime-400">tech_focus.json</span>   sit_runner.py   deploy.sh`,
-      'cat tech_focus.json': () => `{\n  "stack": ["Python", "Shell", "Linux Internals"],\n  "hardware": ["UEFI/BIOS", "OpenBMC", "PCIe/NVMe/DDR"]\n}`,
+      'ls': () => `<span class="text-indigo-300">posts/</span>   <span class="text-indigo-300">linux-commands.html</span>   <span class="text-lime-400">tech_focus.json</span>   sit_runner.py`,
+      'cat tech_focus.json': () => `{\n  "stack": ["Python", "Shell", "Linux Internals"],\n  "hardware": ["UEFI/BIOS", "OpenBMC", "PFR", "PCIe/NVMe/DDR"]\n}`,
       'status': () => `<span class="text-lime-400">● Systems Nominal: Ready for Collaboration</span>`,
       'contact': () => `Email: 2226273411@qq.com | GitHub: github.com/XpHalo`,
       'clear': () => 'CLEAR_SCREEN'
@@ -1200,6 +1230,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadBlogManifest();
       loadComments();
     });
   </script>
